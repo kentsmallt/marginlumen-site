@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroBounce vs Apify Email Verifier: Bulk Verification Cost Calculator | MarginLumen</title>
+<meta name="description" content="Compare bulk email verification cost from 1,000 to 500,000 emails per month: Apify Pay-Per-Event MX, SPF and DMARC checks at $0.50 per 1,000 vs ZeroBounce and NeverBounce credit packs.">
+<link rel="canonical" href="https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="ZeroBounce vs Apify Email Verifier: Bulk Verification Cost Calculator | MarginLumen">
+<meta property="og:description" content="Compare bulk email verification cost from 1,000 to 500,000 emails per month: Apify Pay-Per-Event MX, SPF and DMARC checks at $0.50 per 1,000 vs ZeroBounce and NeverBounce credit packs.">
+<meta property="og:url" content="https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "ZeroBounce vs Apify Email Verifier: Bulk Verification Cost Calculator", "url": "https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/", "description": "Compare bulk email verification cost from 1,000 to 500,000 emails per month: Apify Pay-Per-Event MX, SPF and DMARC checks at $0.50 per 1,000 vs ZeroBounce and NeverBounce credit packs.", "inLanguage": "en", "dateModified": "2026-12-26", "isPartOf": {"@type": "WebSite", "name": "MarginLumen", "url": "https://marginlumen.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MarginLumen", "item": "https://marginlumen.com/"}, {"@type": "ListItem", "position": 2, "name": "Funnel & Email Stack Cost Comparison", "item": "https://marginlumen.com/compare/funnel-stack-cost/"}, {"@type": "ListItem", "position": 3, "name": "ZeroBounce vs Apify email verifier", "item": "https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the Apify email verifier check whether a mailbox exists?", "acceptedAnswer": {"@type": "Answer", "text": "No. It checks syntax, domain typos, disposable domains, MX records, SPF and DMARC using DNS. It does not ping mailboxes over SMTP and cannot resolve catch-all domains, so use it as a pre-filter before an SMTP-level verifier."}}, {"@type": "Question", "name": "How much does the Apify email verifier cost?", "acceptedAnswer": {"@type": "Answer", "text": "It is Pay-Per-Event at $0.0005 per completed verification, which is $0.50 per 1,000, with no monthly subscription for the Actor. Malformed inputs, NXDOMAIN and DNS timeouts are not charged."}}, {"@type": "Question", "name": "Why is ZeroBounce more expensive per email?", "acceptedAnswer": {"@type": "Answer", "text": "ZeroBounce sells mailbox-level validation and deliverability tools, priced in credit packs. Its pay-as-you-go tiers on 2026-12-26 ranged from $0.0195 per credit at 2,000 credits down to about $0.0044 per credit at 500,000 credits."}}, {"@type": "Question", "name": "Who publishes the Apify Actor?", "acceptedAnswer": {"@type": "Answer", "text": "The Actor is published by the MarginLumen developer (0xnut6). This page has no affiliate links."}}]}]}</script>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--ok:#047857}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+header nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+header nav a{color:var(--muted);font-size:15px}
+main{padding:36px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:0 0 18px}
+h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,36px);line-height:1.2;letter-spacing:-.01em}
+.meta,.lead{color:var(--muted)}
+.lead{font-size:18px;margin:0 0 22px}
+h2{margin:26px 0 8px;font-size:21px}
+h3{margin:0 0 6px;font-size:18px}
+p,li{color:var(--muted)}
+ul,ol{padding-left:20px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+pre{background:#0b1220;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.tool p{flex:1;margin:0 0 12px;font-size:15px}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2ff;color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:6px 0 4px}
+.calc label{display:block;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:4px}
+.calc input,.calc select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.result{border:1px solid var(--line);border-radius:12px;padding:16px;background:#f8fafc}
+.result h3{margin:0 0 4px}
+.result .price{display:block;font-size:28px;font-weight:700;color:var(--ink);line-height:1.2}
+.result p{margin:6px 0 0;font-size:14px}
+.savings{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#ecfdf5;color:#065f46;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.two h3{margin-top:0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<nav aria-label="Breadcrumb" class="meta"><a href="/">MarginLumen</a> › <a href="/compare/funnel-stack-cost/">Compare</a> › ZeroBounce vs Apify email verifier</nav>
+<h1>ZeroBounce vs Apify email verifier: bulk verification cost</h1>
+<p class="lead">Compare the monthly cost of cleaning 1,000 to 500,000 emails with a $0.50-per-1,000 DNS-layer pre-filter on Apify versus SaaS credit packs from ZeroBounce and NeverBounce. Prices read on 2026-12-26.</p>
+<div class="card">
+<p>No affiliate links on this page. The Apify Actor below is built and published by the MarginLumen developer (Kent, @0xnut6), so we have a direct interest in it. ZeroBounce and NeverBounce prices are shown for comparison only.</p>
+<p class="btns"><a class="btn primary" href="https://apify.com/0xnut6/apify-email-mx-verifier" rel="noopener" target="_blank">Open the Apify email verifier →</a> <a class="btn" href="https://kentsmallt.github.io/apify-n8n-templates/" rel="noopener" target="_blank">Free MIT n8n template →</a> <a class="btn" href="https://dev.to/kentsmallt/bulk-email-mx-spf-dmarc-typo-verification-in-n8n-for-0501k-zero-monthly-saas-31a4" rel="noopener" target="_blank">DEV.to walkthrough →</a></p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Bulk email verification cost calculator</h2>
+<p>Choose a monthly volume from 1,000 to 500,000 emails. The calculator compares the Apify Actor’s Pay-Per-Event price with ZeroBounce pay-as-you-go credit tiers and NeverBounce’s listed starting pay-as-you-go rate.</p>
+<form class="calc" id="vc" onsubmit="return false">
+<div><label for="volume">Emails per month</label><select id="volume">
+<option value="1000">1,000</option>
+<option value="2000">2,000</option>
+<option value="5000">5,000</option>
+<option value="10000" selected>10,000</option>
+<option value="25000">25,000</option>
+<option value="50000">50,000</option>
+<option value="100000">100,000</option>
+<option value="250000">250,000</option>
+<option value="500000">500,000</option>
+</select></div>
+<div><label for="custom">Or enter a volume (1,000–500,000)</label><input id="custom" type="number" min="1000" max="500000" step="1000" placeholder="e.g. 15000" inputmode="numeric"></div>
+</form>
+<div class="results" aria-live="polite">
+<div class="result"><h3>Apify email verifier</h3><span class="price" id="ap-price">$5.00/mo</span><p id="ap-note">$0.50 per 1,000 completed verifications · $60.00/yr · no monthly subscription</p></div>
+<div class="result"><h3>ZeroBounce pay-as-you-go</h3><span class="price" id="zb-price">$129.00/mo</span><p id="zb-note">10,000 credits at $0.0129 per credit · $1,548.00/yr</p></div>
+<div class="result"><h3>NeverBounce pay-as-you-go</h3><span class="price" id="nb-price">$80.00/mo</span><p id="nb-note">Starting rate $0.008 per credit · volume discounts not itemized · $960.00/yr</p></div>
+</div>
+<p class="savings" id="summary">At 10,000 emails/month: Apify $5.00 vs ZeroBounce pay-as-you-go $129.00 (estimate).</p>
+<p class="note">Estimates from public pricing read on 2026-12-26. The Apify figure counts the $0.0005 verify-result event on the Free tier price; Apify plan discounts, if any, are not applied. It assumes every row returns a completed verdict; malformed inputs, NXDOMAIN and DNS timeouts are not charged. ZeroBounce cost = volume × the per-credit price of the tier that contains that volume; below 2,000 credits the 2,000-credit minimum ($39) applies. NeverBounce uses its listed starting rate of $8 per 1,000 credits; its page advertises volume discounts down to $0.002 per credit at 2 million credits, but the intermediate tiers were not readable, so larger volumes may cost less than shown.</p>
+<noscript><p class="note">The calculator needs JavaScript. The price table below lists the same figures.</p></noscript>
+</div>
+
+<div class="card tablewrap">
+<h2 style="margin-top:0">Price comparison by monthly volume</h2>
+<table>
+<caption>Estimated monthly cost, USD. ZeroBounce pay-as-you-go tiers and NeverBounce starting rate read 2026-12-26.</caption>
+<thead><tr><th>Emails / month</th><th>Apify Actor ($0.50 / 1,000)</th><th>ZeroBounce pay-as-you-go</th><th>NeverBounce pay-as-you-go (starting rate)</th></tr></thead>
+<tbody>
+<tr><td>1,000</td><td>$0.50</td><td>$39.00 (2,000-credit minimum)</td><td>$8.00</td></tr>
+<tr><td>5,000</td><td>$2.50</td><td>$69.00</td><td>$40.00</td></tr>
+<tr><td>10,000</td><td>$5.00</td><td>$129.00</td><td>$80.00</td></tr>
+<tr><td>50,000</td><td>$25.00</td><td>$499.00</td><td>$400.00</td></tr>
+<tr><td>100,000</td><td>$50.00</td><td>$649.00</td><td>$800.00</td></tr>
+<tr><td>500,000</td><td>$250.00</td><td>$2,199.00</td><td>$4,000.00</td></tr>
+</tbody>
+</table>
+<p class="note">Other published options: ZeroBounce ONE subscription from $99/month (includes 10,000 validation credits plus warmup, inbox placement and monitoring tools); NeverBounce Growth $49/month for up to 10,000 emails. These bundles include features the Apify Actor does not provide.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Technical scope: what the Apify verifier checks</h2>
+<p><code>0xnut6/apify-email-mx-verifier</code> performs deterministic checks only:</p>
+<ul>
+<li>Syntax validation of each address.</li>
+<li>Common domain typo detection with suggestions (for example <code>gmial.com</code> → <code>gmail.com</code>).</li>
+<li>Disposable-domain detection, plus role-account flags such as <code>info@</code> or <code>sales@</code>.</li>
+<li>Live DNS MX records (with A-record fallback) to confirm the domain can receive mail.</li>
+<li>SPF and DMARC record and policy parsing for the domain.</li>
+</ul>
+<p><strong>It does not do SMTP mailbox pinging</strong> (no SMTP RCPT TO probe), so it cannot confirm that one specific mailbox exists, and it cannot resolve catch-all domains. ZeroBounce and NeverBounce sell mailbox-level validation. That is why the Apify Actor is best used as a cheap pre-filter: remove bad syntax, typos, disposable domains and domains with no mail server before you pay for SMTP-level verification or send an outbound campaign. A “deliverable” verdict from the Actor means the domain looks able to receive mail, not that the mailbox was confirmed.</p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Run it</h2>
+<p class="btns"><a class="btn primary" href="https://apify.com/0xnut6/apify-email-mx-verifier" rel="noopener" target="_blank">Apify Store: email MX verifier →</a> <a class="btn" href="https://kentsmallt.github.io/apify-n8n-templates/" rel="noopener" target="_blank">Free MIT n8n workflow template →</a> <a class="btn" href="https://dev.to/kentsmallt/bulk-email-mx-spf-dmarc-typo-verification-in-n8n-for-0501k-zero-monthly-saas-31a4" rel="noopener" target="_blank">DEV.to walkthrough →</a></p>
+<p>The DEV.to walkthrough shows bulk MX, SPF, DMARC and typo verification in n8n at $0.50 per 1,000 with no monthly SaaS subscription. Seller margin tools: <a href="/tools/">free profit calculators</a>.</p>
+</div>
+<h2>More stack cost comparisons</h2>
+<ul>
+<li><a href="/compare/funnel-stack-cost/">Funnel &amp; email stack cost comparison</a> (Systeme.io, Kajabi, ClickFunnels, Kit)</li>
+<li><a href="/compare/clickfunnels-vs-systeme-io-2026/">ClickFunnels vs Systeme.io (2026)</a></li>
+<li><a href="/compare/kajabi-vs-systeme-io-2026/">Kajabi vs Systeme.io (2026)</a></li>
+<li><a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs Apify email verifier</a></li>
+</ul>
+<p class="note">Planning comparison, not a quote. Confirm current prices on each vendor’s pricing page before buying.</p>
+<script>
+(function(){
+  var ZB=[
+    {min:2000,max:4999,p:0.0195},
+    {min:5000,max:9999,p:0.0138},
+    {min:10000,max:24999,p:0.0129},
+    {min:25000,max:49999,p:0.01096},
+    {min:50000,max:99999,p:0.00998},
+    {min:100000,max:249999,p:0.00649},
+    {min:250000,max:499999,p:0.005196},
+    {min:500000,max:999999,p:0.004398}
+  ];
+  function money(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function lim(n){return n.toLocaleString("en-US");}
+  function zbCost(n){
+    if(n<2000) return {cost:39,note:"2,000-credit minimum purchase"};
+    var t=ZB.find(function(x){return n>=x.min&&n<=x.max;})||ZB[ZB.length-1];
+    return {cost:n*t.p,note:lim(n)+" credits at $"+t.p+" per credit"};
+  }
+  function calc(n){
+    n=Math.min(500000,Math.max(1000,Math.round(n)));
+    var ap=n*0.0005, zb=zbCost(n), nb=n*0.008;
+    document.getElementById("ap-price").textContent=money(ap)+"/mo";
+    document.getElementById("ap-note").textContent="$0.50 per 1,000 completed verifications · "+money(ap*12)+"/yr · no monthly subscription";
+    document.getElementById("zb-price").textContent=money(zb.cost)+"/mo";
+    document.getElementById("zb-note").textContent=zb.note+" · "+money(zb.cost*12)+"/yr";
+    document.getElementById("nb-price").textContent=money(nb)+"/mo";
+    document.getElementById("nb-note").textContent="Starting rate $0.008 per credit · volume discounts not itemized · "+money(nb*12)+"/yr";
+    document.getElementById("summary").textContent="At "+lim(n)+" emails/month: Apify "+money(ap)+" vs ZeroBounce pay-as-you-go "+money(zb.cost)+" vs NeverBounce at its starting rate "+money(nb)+" (estimates).";
+  }
+  var sel=document.getElementById("volume"),cus=document.getElementById("custom");
+  sel.addEventListener("change",function(){cus.value="";calc(parseInt(sel.value,10));});
+  cus.addEventListener("input",function(){var v=parseInt(cus.value,10);if(isFinite(v))calc(v);});
+  calc(parseInt(sel.value,10));
+})();
+</script>
+<h2>FAQ</h2>
+<h3>Does the Apify email verifier check whether a mailbox exists?</h3>
+<p>No. It checks syntax, domain typos, disposable domains, MX records, SPF and DMARC using DNS. It does not ping mailboxes over SMTP and cannot resolve catch-all domains, so use it as a pre-filter before an SMTP-level verifier.</p>
+<h3>How much does the Apify email verifier cost?</h3>
+<p>It is Pay-Per-Event at $0.0005 per completed verification, which is $0.50 per 1,000, with no monthly subscription for the Actor. Malformed inputs, NXDOMAIN and DNS timeouts are not charged.</p>
+<h3>Why is ZeroBounce more expensive per email?</h3>
+<p>ZeroBounce sells mailbox-level validation and deliverability tools, priced in credit packs. Its pay-as-you-go tiers on 2026-12-26 ranged from $0.0195 per credit at 2,000 credits down to about $0.0044 per credit at 500,000 credits.</p>
+<h3>Who publishes the Apify Actor?</h3>
+<p>The Actor is published by the MarginLumen developer (0xnut6). This page has no affiliate links.</p>
+</div></main>
+<footer><div class="wrap"><span>© 2026 MarginLumen · marginlumen.com</span><span><a href="/tools/">Free tools</a> · <a href="/developers/">Developers</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></span></div></footer>
+</body>
+</html>

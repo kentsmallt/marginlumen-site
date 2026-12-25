@@ -32,6 +32,9 @@ MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas
 - [llms.txt Generator](https://marginlumen.com/tools/llms-txt-generator/): Generates llms.txt, AI-crawler robots.txt rules and JSON-LD.
 - [Taiwan Tariff & Landed Cost Calculator](https://marginlumen.com/tariff-calculator/): Landed cost, duty and recall lookup for cross-border sellers.
 - [Funnel & Email Stack Cost Comparison](https://marginlumen.com/compare/funnel-stack-cost/): Systeme.io, Kajabi, ClickFunnels and Kit list prices checked 2026-12-25. Contains a disclosed affiliate link.
+- [ClickFunnels vs Systeme.io (2026)](https://marginlumen.com/compare/clickfunnels-vs-systeme-io-2026/): In-browser total cost calculator by contacts, funnels, monthly email sends and courses, with plan limits checked 2026-12-26. Contains a disclosed affiliate link.
+- [Kajabi vs Systeme.io (2026)](https://marginlumen.com/compare/kajabi-vs-systeme-io-2026/): In-browser creator/course stack cost calculator by products, contacts and monthly revenue, plus where Kajabi still wins. Contains a disclosed affiliate link.
+- [ZeroBounce vs Apify Email Verifier](https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/): Bulk email verification cost from 1,000 to 500,000 emails/month; Apify Pay-Per-Event DNS-layer pre-filter (syntax, typo, disposable, MX, SPF, DMARC; no SMTP pinging) at $0.50 per 1,000 vs ZeroBounce and NeverBounce credit packs.
 
 ## Developers, API Access & Contact
 
@@ -87,15 +90,12 @@ MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas
 
 - [ShopSpy Shopify Inspector Pro — Lifetime License](https://nutty230.gumroad.com/l/shopspy-shopify-pro): USD 19 - Unlimited Shopify store theme, app and unit-profit ROAS inspection + CSV export in Chrome.
 - [CleanClip Markdown & Notion Clipper Pro — Lifetime License](https://nutty230.gumroad.com/l/cleanclip-notion-pro): USD 19 - Unlimited clean Markdown and Notion database web clipping with offline retry queue.
-- [ProLoop 30 — Seamless 1080p Commercial Motion Backgrounds Pack](https://nutty230.gumroad.com/l/proloop-30-motion-pack): USD 19 - 30 seamless 1080p commercial motion backgrounds for video creators and SaaS demos.
 - [E-Commerce Profit & CRO Command Kit](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit): USD 19 - Shopify & DTC net-margin simulator after ads/discounts/returns + 40-point CRO scorecard.
 - [SecretSweep CI Kit v1.0](https://nutty230.gumroad.com/l/secretsweep-ci-kit): USD 29 - Zero-dependency secret, API-key & PII leak scanner + git history forensics.
 - [MCP Guard Kit](https://nutty230.gumroad.com/l/mcp-guard-kit): USD 19 - Local MCP server security, tool-poisoning & secret-leak scanner.
 - [AgentCost Guard Kit](https://nutty230.gumroad.com/l/agentcost-guard-kit): USD 19 - Local cost & prompt-cache audit for Claude Code and Codex CLI.
 - [ViralMotion Pro v1.0](https://nutty230.gumroad.com/l/viralmotion-pro): USD 19 - 30 seamless 9:16 vertical creator B-roll loops (60fps) + 20 mastered transition SFX.
 - [Shorts Studio MCP Pro](https://nutty230.gumroad.com/l/shorts-studio-mcp-pro): USD 29 - Local FFmpeg auto-edit MCP server, CLI, 12 presets & n8n pipeline.
-- [2026 Solopreneur AI Automation Vault](https://nutty230.gumroad.com/l/solopreneur-ai-automation-vault): USD 24 - n8n workflows, Python CLIs & token-budget ROI studio.
-- [RivalBrief Pro](https://nutty230.gumroad.com/l/rivalbrief-pro): USD 9 - Automated SaaS competitor battlecard & pricing teardown kit.
 - [PolyEdge Pro](https://nutty230.gumroad.com/l/polyedge-pro): USD 15 - Live Polymarket spread, vig & NegRisk arbitrage Chrome extension.
 - [All-Access AI DevSecOps Pro Bundle](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle): USD 79 - All 7 Pro suites in one bundle (save USD 124).
 - [Full Gumroad Storefront](https://nutty230.gumroad.com/): All MarginLumen / 0xnut6 kits and licenses.

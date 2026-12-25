@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "manifest_type": "agent-discovery",
-  "status": "live",
+  "status": "partial_rollout",
   "status_note": "marginlumen.com is live and serves this manifest, llms.txt, openapi.json and the landing page. Live execution currently routes through the 5 public Apify Pay-Per-Event Actors listed under live_properties, while the direct /api/v1/* Cloudflare Worker endpoints on marginlumen.com are rolling out.",
   "provider": {
     "name": "MarginLumen",
@@ -138,12 +138,6 @@
         "url": "https://nutty230.gumroad.com/l/cleanclip-notion-pro"
       },
       {
-        "id": "proloop-30-motion-pack",
-        "name": "ProLoop 30 — Seamless 1080p Commercial Motion Backgrounds Pack",
-        "price_usd": 19,
-        "url": "https://nutty230.gumroad.com/l/proloop-30-motion-pack"
-      },
-      {
         "id": "ecommerce-profit-cro-kit",
         "name": "E-Commerce Profit & CRO Command Kit",
         "price_usd": 19,
@@ -178,18 +172,6 @@
         "name": "Shorts Studio MCP Pro",
         "price_usd": 29,
         "url": "https://nutty230.gumroad.com/l/shorts-studio-mcp-pro"
-      },
-      {
-        "id": "solopreneur-ai-automation-vault",
-        "name": "2026 Solopreneur AI Automation Vault",
-        "price_usd": 24,
-        "url": "https://nutty230.gumroad.com/l/solopreneur-ai-automation-vault"
-      },
-      {
-        "id": "rivalbrief-pro",
-        "name": "RivalBrief Pro",
-        "price_usd": 9,
-        "url": "https://nutty230.gumroad.com/l/rivalbrief-pro"
       },
       {
         "id": "polyedge-pro",
@@ -295,6 +277,18 @@
     {
       "name": "Funnel & Email Stack Cost Comparison",
       "url": "https://marginlumen.com/compare/funnel-stack-cost/"
+    },
+    {
+      "name": "ClickFunnels vs Systeme.io (2026)",
+      "url": "https://marginlumen.com/compare/clickfunnels-vs-systeme-io-2026/"
+    },
+    {
+      "name": "Kajabi vs Systeme.io (2026)",
+      "url": "https://marginlumen.com/compare/kajabi-vs-systeme-io-2026/"
+    },
+    {
+      "name": "ZeroBounce vs Apify Email Verifier",
+      "url": "https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/"
     }
   ]
 }
