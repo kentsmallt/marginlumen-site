@@ -16,7 +16,7 @@ const TOOL_ROUTES = new Set([
   "/api/v1/ecommerce/shopify-ada-audit",
 ]);
 
-const INTERNAL_OPEN_KEY = "ml_internal_open_" + crypto.randomUUID();
+const INTERNAL_OPEN_KEY = "ml_internal_open_access_v1";
 
 const UPGRADE = {
   bulk_and_scheduled_runs: "https://apify.com/0xnut6",
