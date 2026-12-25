@@ -305,3 +305,16 @@ test("HEAD /api/v1/catalog/tools -> 200 empty body", async () => {
   assert.equal(res.status, 200);
   assert.equal(await res.text(), "");
 });
+
+test("GET /api/v1/catalog/tools -> no stale X-API-Key/MTF copy and includes all done-for-you services", async () => {
+  const body = await expectJson(await call("https://marginlumen.com/api/v1/catalog/tools"), 200);
+  const raw = JSON.stringify(body);
+  assert.equal(/X-API-Key/i.test(raw), false, "catalog must not advertise stale X-API-Key requirement");
+  assert.equal(/MTF Regime/i.test(raw), false, "catalog must not list stale MTF Regime MACD+ADX Suite");
+  assert.ok(Array.isArray(body.done_for_you_services), "done_for_you_services array must be present");
+  assert.ok(body.done_for_you_services.length >= 8, "all live services must be synced into catalog");
+  const n8n = body.done_for_you_services.find((s) => s.id === "svc-n8n-fix-79");
+  const lead = body.done_for_you_services.find((s) => s.id === "svc-lead-dns-clean-99");
+  assert.equal(n8n?.checkout_url, "https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79");
+  assert.equal(lead?.checkout_url, "https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99");
+});

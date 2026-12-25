@@ -142,8 +142,22 @@ async function finalizeJson(response, { path, method, opened }) {
       if (tool && tool.channel === "marginlumen_api") {
         tool.pricing = OPEN_PRICING;
         tool.access = "free_open";
+      } else if (tool && tool.id === "gumroad-pro-kits") {
+        tool.name = "MarginLumen Digital Toolkits (Gumroad)";
+        tool.pricing = "$15-$49 one-time digital kits on Gumroad";
+        tool.description = "Self-serve digital toolkits: E-Commerce Profit & CRO Command Kit, ShopSpy Pro, CleanClip Pro, Polymarket Edge Kit.";
       }
     }
+    const existingIds = new Set(body.tools.map((t) => t && t.id));
+    for (const svc of DONE_FOR_YOU_SERVICES) {
+      if (!existingIds.has(svc.id)) body.tools.push({ ...svc });
+    }
+    body.done_for_you_services = DONE_FOR_YOU_SERVICES.map((s) => ({ ...s }));
+    body.counts = {
+      total: body.tools.length,
+      live: body.tools.filter((t) => t && t.status === "live").length,
+      done_for_you_services: DONE_FOR_YOU_SERVICES.length,
+    };
     body.access = { ...OPEN_BILLING, upgrade: { ...UPGRADE } };
   }
   if (opened && response.status === 200 && body && typeof body === "object" && !Array.isArray(body)) {
@@ -158,6 +172,144 @@ async function finalizeJson(response, { path, method, opened }) {
   body = scrubLegacyStrings(body);
   return new Response(JSON.stringify(body, null, 2), { status: response.status, headers });
 }
+
+const DONE_FOR_YOU_SERVICES = [
+  {
+    id: "svc-n8n-fix-79",
+    name: "n8n Workflow Fix or 2-App Automation Setup",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/services/#n8n",
+    checkout_url: "https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79",
+    contact_email: "support@marginlumen.com",
+    booking_mode: "instant_card_checkout",
+    status: "live",
+    price_usd: 79,
+    pricing: "$79 USD fixed (24h turnaround, instant card checkout on Gumroad)",
+    turnaround_sla: "24h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Debug a broken n8n workflow or build a 2-app automation, delivered as tested JSON with walkthrough and 100% money-back SLA.",
+  },
+  {
+    id: "svc-lead-dns-clean-99",
+    name: "1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/services/#lead-hygiene",
+    checkout_url: "https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99",
+    contact_email: "support@marginlumen.com",
+    booking_mode: "instant_card_checkout",
+    status: "live",
+    price_usd: 99,
+    pricing: "$99 USD fixed (24h turnaround, instant card checkout on Gumroad)",
+    turnaround_sla: "24h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Passive DNS/MX/SPF/DMARC hygiene, disposable & role-address flagging, and tiered risk scoring for up to 1,000 leads.",
+  },
+  {
+    id: "svc-shopify-express-79",
+    name: "Shopify Express Single-Store Margin Audit",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/services/#shopify-margin",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 79,
+    pricing: "$79 USD fixed (48h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "48h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Single-store Shopify true net-margin audit across SKUs after fees, shipping, discounts, and ad spend.",
+  },
+  {
+    id: "svc-shopify-margin-149",
+    name: "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/services/#shopify-margin",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 149,
+    pricing: "$149 USD fixed (48h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "48h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "SKU-level true net margin model plus live 3-competitor pricing & app-stack benchmark.",
+  },
+  {
+    id: "svc-aeo-geo-audit-149",
+    name: "AEO / GEO AI-Search Visibility Audit",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/services/#aeo-geo",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 149,
+    pricing: "$149 USD fixed (24h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "24h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Audit robots.txt AI crawlers, llms.txt, JSON-LD schema, and citation readiness for ChatGPT, Perplexity, and Claude.",
+  },
+  {
+    id: "svc-aeo-geo-fix-pr-499",
+    name: "AEO / GEO 24h Technical Fix PR",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/services/#aeo-geo",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 499,
+    pricing: "$499 USD fixed (24h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "24h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Ready-to-merge PR writing llms.txt, fixing robots.txt AI-crawler rules, and adding Organization/Product/FAQ JSON-LD.",
+  },
+  {
+    id: "svc-ls-migration-lite-299",
+    name: "Lemon Squeezy Checkout + Webhook Migration PR (Lite)",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/migrate/lemon-squeezy/#lite",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 299,
+    pricing: "$299 USD fixed (48h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "48h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Sandbox-tested PR migrating Lemon Squeezy checkout links and webhook signature verification to Paddle, Dodo Payments, or Creem.",
+  },
+  {
+    id: "svc-ls-migration-pro-599",
+    name: "Lemon Squeezy Full Subscriptions + Signing Secret Cutover (Pro)",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/migrate/lemon-squeezy/#pro",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 599,
+    pricing: "$599 USD fixed (48h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "48h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Full subscription lifecycle migration, webhook cutover, and zero-downtime runbook to Paddle, Dodo Payments, or Creem.",
+  },
+  {
+    id: "svc-ls-migration-license-799",
+    name: "Lemon Squeezy Dual-Track Legacy License Key Verification API",
+    channel: "done_for_you_service",
+    url: "https://marginlumen.com/migrate/lemon-squeezy/#license",
+    checkout_url: null,
+    contact_email: "support@marginlumen.com",
+    booking_mode: "email_scope_confirmation",
+    status: "live",
+    price_usd: 799,
+    pricing: "$799 USD fixed (48h turnaround, email support@marginlumen.com)",
+    turnaround_sla: "48h",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Dual-track license verification bridge keeping existing Lemon Squeezy license keys valid while issuing new keys on Paddle/Dodo/Creem.",
+  },
+];
 
 const JSON_CT = "application/json; charset=utf-8";
 

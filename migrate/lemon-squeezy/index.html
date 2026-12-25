@@ -276,6 +276,50 @@ table.sample-table th{background:#eef2ff}
     </div>
   </section>
 
+
+  <section id="open-source-proof">
+    <div class="wrap">
+      <h2>Inspect our open-source migration code before you book</h2>
+      <p class="sub">Don't take a landing page on faith. We maintain an MIT-licensed, zero-dependency Lemon Squeezy migration toolkit on GitHub with automated tests — inspect the code, run the scanner on your own repo, or hire us to ship the tested PR.</p>
+      <div class="grid" style="grid-template-columns:1fr;gap:18px;">
+        <article class="card">
+          <span class="tag time">Open-source · MIT License</span>
+          <h3>kentsmallt/lemonsqueezy-to-paddle-dodo-kit</h3>
+          <p class="meta">Zero-dependency repo scanner, Lemon Squeezy → Paddle / Dodo / Creem event mapper, SQLite dual-track license-key bridge, and Node 22 webhook adapter.</p>
+          <div class="btns" style="margin-top:12px;">
+            <a class="btn primary" href="https://github.com/kentsmallt/lemonsqueezy-to-paddle-dodo-kit" rel="noopener">Inspect toolkit on GitHub →</a>
+          </div>
+          <h4 style="margin-top:18px;">Sanitized webhook handler diff (Lemon Squeezy → Paddle / Dodo)</h4>
+          <pre style="background:#0b1020;color:#e5e7eb;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin-top:8px;"><code>--- a/api/webhooks/billing.ts  (Lemon Squeezy)
++++ b/api/webhooks/billing.ts  (Paddle / Dodo normalized adapter)
+@@ -1,14 +1,19 @@
+-const sig = req.headers["x-signature"];
+-if (!verifyHmacSha256(rawBody, process.env.LS_WEBHOOK_SECRET, sig)) {
++const provider = process.env.BILLING_PROVIDER; // "paddle" | "dodo" | "creem"
++const verified = verifyProviderWebhook({
++  provider,
++  rawBody,
++  headers: req.headers,
++  secret: process.env.BILLING_WEBHOOK_SECRET, // Paddle-Signature ts+h1 or Standard Webhooks
++});
++if (!verified.ok) {
+   return res.status(401).json({ error: "invalid_signature" });
+ }
+-const event = payload.meta.event_name;
+-if (event === "subscription_payment_success") {
+-  await activatePlan(payload.data.attributes.user_email, payload.data.id);
+-}
++const normalized = normalizeBillingEvent(provider, JSON.parse(rawBody));
++// Maps Paddle "transaction.completed" / Dodo "payment.succeeded" -> "billing.paid"
++if (normalized.type === "billing.paid") {
++  await activatePlan(normalized.customerEmail, normalized.subscriptionId);
++}</code></pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!--email_off-->
   <section id="packages">
     <div class="wrap">
       <h2>Fixed-price migration packages</h2>
@@ -396,6 +440,7 @@ table.sample-table th{background:#eef2ff}
     </div>
   </section>
 
+  <!--/email_off-->
   <section id="timeline">
     <div class="wrap">
       <h2>How the migration runs</h2>
@@ -416,7 +461,7 @@ table.sample-table th{background:#eef2ff}
     <div class="wrap">
       <div class="who">
         <h2>Who does the work</h2>
-        <p>Every migration is handled by <strong>Kent Chiang · <a href="https://x.com/0xnut6" rel="noopener">@0xnut6</a> · <a href="https://github.com/kentsmallt" rel="noopener">github.com/kentsmallt</a></strong>, the independent developer behind MarginLumen. Open-source tools: <a href="https://github.com/kentsmallt/ai-creator-tools" rel="noopener">github.com/kentsmallt/ai-creator-tools</a>.</p>
+        <p>Every migration is handled by <strong>Kent Chiang · <a href="https://x.com/0xnut6" rel="noopener">@0xnut6</a> · <a href="https://github.com/kentsmallt" rel="noopener">github.com/kentsmallt</a></strong>, the independent developer behind MarginLumen. Open-source tools: <a href="https://github.com/kentsmallt/lemonsqueezy-to-paddle-dodo-kit" rel="noopener">lemonsqueezy-to-paddle-dodo-kit</a> · <a href="https://github.com/kentsmallt/ai-creator-tools" rel="noopener">ai-creator-tools</a>.</p>
       </div>
     </div>
   </section>
