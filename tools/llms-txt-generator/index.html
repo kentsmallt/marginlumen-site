@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llms.txt Generator: Build llms.txt, AI Crawler Rules &amp; JSON-LD (Free)</title>
+<meta name="description" content="Free llms.txt generator. Enter your site name, URL and key pages to generate an llms.txt file, robots.txt rules for AI crawlers and Organization/WebSite JSON-LD, with copy and download buttons. Runs in your browser.">
+<link rel="canonical" href="https://marginlumen.com/tools/llms-txt-generator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="llms.txt Generator: Build llms.txt, AI Crawler Rules &amp; JSON-LD (Free)">
+<meta property="og:description" content="Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.">
+<meta property="og:url" content="https://marginlumen.com/tools/llms-txt-generator/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta name="twitter:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="llms.txt Generator: Build llms.txt, AI Crawler Rules &amp; JSON-LD (Free)">
+<meta name="twitter:description" content="Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--card2:#1b2440;--text:#e8eefc;--muted:#9fb0d0;--accent:#5eead4;--accent2:#818cf8;--danger:#fb7185;--warn:#fbbf24;--ok:#34d399;--border:#26304f;--radius:14px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#ffffff;--card2:#eef2fb;--text:#0f172a;--muted:#475569;--accent:#0d9488;--accent2:#4f46e5;--danger:#e11d48;--warn:#b45309;--ok:#047857;--border:#dbe2f0}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}
+header.site{border-bottom:1px solid var(--border);background:var(--card)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+.nav nav{display:flex;flex-wrap:wrap;gap:14px}.nav nav a{text-decoration:none;color:var(--muted);font-size:.92rem}.nav nav a:hover,.nav nav a[aria-current]{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;margin:.2em 0}
+h2{font-size:1.35rem;margin-top:1.8em}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card h3{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;resize:vertical}
+input[type=range]{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 140px}
+button,.btn{display:inline-block;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
+@media (prefers-color-scheme: light){button.primary,.btn.primary{color:#fff}}
+button:hover,.btn:hover{filter:brightness(1.08)}
+pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.84rem;min-height:80px;max-height:520px}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.out-head h3{margin:0}
+.small{font-size:.85rem;color:var(--muted)}
+.cta{margin-top:36px;border:1px solid var(--accent2);border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,rgba(129,140,248,.14),rgba(94,234,212,.10))}
+.cta h2{margin-top:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--border)}
+.sev-critical{color:#fff;background:#be123c;border-color:#be123c}.sev-high{color:var(--danger)}.sev-medium{color:var(--warn)}.sev-low{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.score{font-size:2.6rem;font-weight:800}
+.meter{height:12px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--border)}.meter>div{height:100%;width:0;transition:width .3s}
+.stage{position:relative;width:100%;max-width:320px;margin:0 auto}
+canvas#preview{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--border);background:#111}
+.checks label{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin-right:12px}
+.ok{color:var(--ok)}.bad{color:var(--danger)}
+.warnbox{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card2);border-radius:8px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:22px 20px;color:var(--muted);font-size:.88rem;text-align:center}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:600}
+
+/* Red-Team QA Round 3: prevent CSS Grid mobile overflow on long table/code cells */
+html,body{overflow-x:clip}
+.cols>*,.card{min-width:0}
+.card table{table-layout:fixed;width:100%;word-break:break-word}
+th,td{overflow-wrap:anywhere}
+
+/* Round 7: programmatic tools & comparison tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:12px 0;border:1px solid var(--border);border-radius:10px}
+.table-wrap table{margin:0;min-width:480px;table-layout:auto}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .k-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-val{font-size:1.45rem;font-weight:800;margin-top:4px;line-height:1.2}
+.kpi .k-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.pill-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card2);border:1px solid var(--border);color:var(--accent);margin-bottom:10px}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-sm{padding:6px 10px;font-size:.84rem;border-radius:8px}
+.dropzone{border:2px dashed var(--border);border-radius:10px;padding:14px;text-align:center;background:var(--card2);margin-bottom:10px;cursor:pointer}
+.dropzone.drag{border-color:var(--accent)}
+.breadcrumb{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media (max-width:720px){.honest-grid{grid-template-columns:1fr}}
+.tag-win{color:var(--ok);font-weight:700}
+.tag-warn{color:var(--warn);font-weight:700}
+
+.result-cta a.btn,.cta a.btn{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid var(--border);text-decoration:none;font-weight:600}
+.result-cta a.btn.primary,.cta a.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1020}
+.table-wrap,table{max-width:100%}
+table{display:table}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free llms.txt Generator & AI-Readiness Config Builder",
+  "url": "https://marginlumen.com/tools/llms-txt-generator/",
+  "description": "Generate llms.txt, robots.txt rules for GPTBot, ClaudeBot and PerplexityBot, and Organization/WebSite JSON-LD schema in real time. Free, client-side, copy or download.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MarginLumen",
+    "url": "https://marginlumen.com/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+
+<h1>llms.txt Generator</h1>
+<p class="lead">Create a standards-style <code>llms.txt</code> file, AI crawler rules for <code>robots.txt</code>, and Schema.org Organization/WebSite JSON-LD. Output updates as you type. Copy or download each file in one click.</p>
+<div class="cols">
+  <section class="card" aria-label="Inputs">
+    <label for="name">Site name</label><input id="name" type="text" value="Acme Analytics">
+    <label for="url">Site URL</label><input id="url" type="url" value="https://acme.example">
+    <label for="description">Short description (shown as the llms.txt blockquote)</label><textarea id="description" style="min-height:70px">Privacy-first product analytics for small SaaS teams.</textarea>
+    <label for="details">Optional details paragraph</label><textarea id="details" style="min-height:60px" placeholder="Extra context for AI models: what the site covers, who it is for."></textarea>
+    <label for="pages">Key pages (one per line: <code>Title | /path | optional description</code>, or just a URL)</label><textarea id="pages">Home | / | Overview of Acme Analytics
+Pricing | /pricing | Plans and limits
+Docs | /docs | API and SDK documentation
+Blog | /blog</textarea>
+    <label for="contact">Contact page (optional)</label><input id="contact" type="text" placeholder="/contact">
+    <label for="sameAs">Social profiles for JSON-LD sameAs (optional, space or comma separated)</label><input id="sameAs" type="text" placeholder="https://x.com/acme https://github.com/acme">
+    <h3>AI crawler policy</h3>
+    <table><thead><tr><th>Crawler</th><th>Policy</th></tr></thead><tbody><tr><td>GPTBot</td><td><select data-crawler="GPTBot" aria-label="GPTBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>OAI-SearchBot</td><td><select data-crawler="OAI-SearchBot" aria-label="OAI-SearchBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>ChatGPT-User</td><td><select data-crawler="ChatGPT-User" aria-label="ChatGPT-User policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>ClaudeBot</td><td><select data-crawler="ClaudeBot" aria-label="ClaudeBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>Claude-SearchBot</td><td><select data-crawler="Claude-SearchBot" aria-label="Claude-SearchBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>PerplexityBot</td><td><select data-crawler="PerplexityBot" aria-label="PerplexityBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>Google-Extended</td><td><select data-crawler="Google-Extended" aria-label="Google-Extended policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>CCBot</td><td><select data-crawler="CCBot" aria-label="CCBot policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr><tr><td>Bytespider</td><td><select data-crawler="Bytespider" aria-label="Bytespider policy"><option value="default">Default (follow *)</option><option value="allow">Allow</option><option value="block">Block</option></select></td></tr></tbody></table>
+  </section>
+  <section aria-label="Outputs">
+    <div class="card">
+      <div class="out-head"><h3>llms.txt</h3><div><button data-copy="out-llms">Copy</button> <button data-dl="out-llms" data-file="llms.txt">Download</button></div></div>
+      <pre id="out-llms" aria-live="polite"></pre>
+      <div class="out-head"><h3>robots.txt AI rules</h3><div><button data-copy="out-robots">Copy</button> <button data-dl="out-robots" data-file="robots.txt">Download</button></div></div>
+      <pre id="out-robots"></pre>
+      <div class="out-head"><h3>JSON-LD Organization / WebSite</h3><div><button data-copy="out-jsonld">Copy</button> <button data-dl="out-jsonld" data-file="schema-org.html">Download</button></div></div>
+      <pre id="out-jsonld"></pre>
+      <p class="small" id="status"></p>
+    </div>
+<aside class="result-cta ml-result-cta" id="mlResultCta" data-result-state="ready" aria-label="Next step based on your result" style="margin-top:16px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--card2)"><h3 style="margin:0 0 6px">Generated the files? Check how AI-search ready the live site is</h3><p class="small" style="margin:0 0 10px">This generator writes files for one site. The AI Search &amp; GEO Readiness Auditor on Apify checks a live site's llms.txt, robots.txt AI-crawler rules and structured data, and is billed Pay-Per-Event per audit result.</p><div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><a class="btn primary" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor?utm_source=marginlumen&amp;utm_medium=tool&amp;utm_campaign=llms-txt-generator" rel="noopener">Run the AI Search &amp; GEO Readiness Auditor on Apify →</a> <a class="btn" href="/developers/">MarginLumen API for agents →</a></div><p class="small" style="margin:10px 0 0">One-time purchase on Gumroad. See the <a href="/refund/">refund policy</a>.</p></aside>
+
+  </section>
+</div>
+<h2>How to publish</h2>
+<ol><li>Upload <code>llms.txt</code> to your site root so it is reachable at <code>https://yourdomain.com/llms.txt</code>.</li><li>Merge the AI crawler rules into your existing <code>robots.txt</code> (keep your own disallow rules).</li><li>Paste the JSON-LD snippet into the <code>&lt;head&gt;</code> of your homepage.</li></ol>
+<p class="small">Note: llms.txt and robots.txt are voluntary conventions. Allowing a crawler does not guarantee citation, and blocking only works for crawlers that honor robots.txt.</p>
+<aside class="cta"><h2>Want to audit 100+ competitor pages automatically?</h2><p>This generator configures one site. The AI Readiness &amp; GEO Auditor crawls many pages or competitor sites and reports llms.txt, robots.txt AI rules, structured data and AI-readiness signals in bulk.</p><div class="row" style="justify-content:flex-start"><a class="btn primary" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor?utm_source=marginlumen&utm_medium=llms-generator" rel="noopener">Run the AI Readiness &amp; GEO Auditor on Apify</a> <a class="btn" href="https://nutty230.gumroad.com/l/agentcost-guard-kit?utm_source=marginlumen&amp;utm_medium=llms-txt-generator" rel="noopener">AgentCost Guard Kit ($19)</a></div></aside><section class="faq"><h2>FAQ</h2><details><summary>What is llms.txt?</summary><p>A proposed plain-text Markdown file at the site root that gives large language models a concise summary of a site and links to its most important pages.</p></details><details><summary>Does blocking GPTBot remove me from ChatGPT search?</summary><p>OpenAI documents GPTBot as its training crawler and OAI-SearchBot as its search crawler, so set each one separately above.</p></details><details><summary>Is my data uploaded?</summary><p>No. Everything is generated locally in your browser.</p></details></section>
+<nav class="card" aria-label="Related tools" style="margin-top:20px"><h2 style="margin-top:0">Related free tools</h2><p><a href="/tools/mcp-config-security-checker/">MCP Config Security Checker</a> · <a href="/tariff-calculator/">Taiwan Tariff &amp; Landed Cost Calculator</a> · <a href="/developers/">MarginLumen API &amp; MCP for developers</a> · <a href="/tools/">All free tools</a></p></nav>
+</main>
+<footer>Free, 100% client-side tools: nothing you type or paste leaves your browser. · <a href="/tools/">All free tools</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a> · <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad store</a></footer>
+<script>
+/* llms.txt & AI-readiness generator core (client + Node) */
+(function (root) {
+  "use strict";
+  var CRAWLERS = [
+    { id: "GPTBot", label: "GPTBot (OpenAI training)" },
+    { id: "OAI-SearchBot", label: "OAI-SearchBot (ChatGPT search)" },
+    { id: "ChatGPT-User", label: "ChatGPT-User (user browsing)" },
+    { id: "ClaudeBot", label: "ClaudeBot (Anthropic)" },
+    { id: "Claude-SearchBot", label: "Claude-SearchBot (Anthropic search)" },
+    { id: "PerplexityBot", label: "PerplexityBot" },
+    { id: "Google-Extended", label: "Google-Extended (Gemini training)" },
+    { id: "CCBot", label: "CCBot (Common Crawl)" },
+    { id: "Bytespider", label: "Bytespider (ByteDance)" }
+  ];
+
+  function normUrl(u) {
+    u = String(u || "").trim();
+    if (!u) return "";
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    return u.replace(/\/+$/, "");
+  }
+  function absUrl(base, u) {
+    u = String(u || "").trim();
+    if (!u) return base;
+    if (/^https?:\/\//i.test(u)) return u;
+    return base + (u.charAt(0) === "/" ? u : "/" + u);
+  }
+  // key pages: one per line "Title | /path | optional description" or just a URL
+  function parsePages(text, base) {
+    return String(text || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (line) {
+      var parts = line.split("|").map(function (p) { return p.trim(); });
+      var title, url, desc = "";
+      if (parts.length === 1) {
+        url = parts[0];
+        title = url.replace(/^https?:\/\/[^/]+/i, "").replace(/^\/+|\/+$/g, "").split("/").pop() || "Home";
+        title = title.replace(/[-_]+/g, " ").replace(/\.\w+$/, "");
+        title = title.charAt(0).toUpperCase() + title.slice(1);
+      } else {
+        title = parts[0]; url = parts[1]; desc = parts.slice(2).join(" | ");
+      }
+      return { title: title, url: absUrl(base, url), desc: desc };
+    });
+  }
+  function mdEscape(s) { return String(s || "").replace(/([\[\]])/g, "\\$1"); }
+
+  function buildLlmsTxt(input) {
+    var base = normUrl(input.url);
+    var name = String(input.name || "").trim() || "My Website";
+    var lines = ["# " + name, ""];
+    if (input.description) { lines.push("> " + String(input.description).trim().replace(/\s*\n\s*/g, " "), ""); }
+    if (input.details) { lines.push(String(input.details).trim(), ""); }
+    var pages = parsePages(input.pages, base);
+    var sections = {};
+    var order = [];
+    pages.forEach(function (p) {
+      var sec = "Key pages";
+      if (!sections[sec]) { sections[sec] = []; order.push(sec); }
+      sections[sec].push(p);
+    });
+    order.forEach(function (sec) {
+      lines.push("## " + sec, "");
+      sections[sec].forEach(function (p) {
+        lines.push("- [" + mdEscape(p.title) + "](" + p.url + ")" + (p.desc ? ": " + p.desc : ""));
+      });
+      lines.push("");
+    });
+    if (input.contact) {
+      lines.push("## Optional", "", "- [Contact](" + absUrl(base, input.contact) + ")", "");
+    }
+    return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+
+  // policies: { GPTBot: "allow" | "block" | "default", ... }
+  function buildRobots(input) {
+    var base = normUrl(input.url);
+    var pol = input.policies || {};
+    var out = ["# robots.txt: AI crawler policy generated by AI Creator Tools Hub", "# Review before deploying. Blocking a crawler only works if the operator obeys robots.txt.", ""];
+    out.push("User-agent: *", "Allow: /", "");
+    CRAWLERS.forEach(function (c) {
+      var p = pol[c.id] || "default";
+      if (p === "default") return;
+      out.push("User-agent: " + c.id, p === "block" ? "Disallow: /" : "Allow: /", "");
+    });
+    if (base) {
+      try { var host = new URL(base); out.push("Sitemap: " + host.origin + "/sitemap.xml"); } catch (e) { out.push("Sitemap: " + base + "/sitemap.xml"); }
+    }
+    if (input.llmsLink !== false && base) out.push("# AI-readable site summary: " + base + "/llms.txt");
+    return out.join("\n").trim() + "\n";
+  }
+
+  function buildJsonLd(input) {
+    var base = normUrl(input.url);
+    var name = String(input.name || "").trim() || "My Website";
+    var org = { "@type": "Organization", "@id": base + "/#organization", name: name, url: base + "/" };
+    if (input.description) org.description = String(input.description).trim();
+    if (input.logo) org.logo = absUrl(base, input.logo);
+    var sameAs = String(input.sameAs || "").split(/[\s,]+/).filter(Boolean);
+    if (sameAs.length) org.sameAs = sameAs;
+    var site = { "@type": "WebSite", "@id": base + "/#website", name: name, url: base + "/", publisher: { "@id": base + "/#organization" } };
+    return JSON.stringify({ "@context": "https://schema.org", "@graph": [org, site] }, null, 2);
+  }
+  function jsonLdSnippet(input) { return '<script type="application/ld+json">\n' + buildJsonLd(input) + "\n<\\/script>"; }
+
+  function generateAll(input) {
+    return { llms: buildLlmsTxt(input), robots: buildRobots(input), jsonld: jsonLdSnippet(input) };
+  }
+
+  var api = { CRAWLERS: CRAWLERS, normUrl: normUrl, parsePages: parsePages, buildLlmsTxt: buildLlmsTxt, buildRobots: buildRobots, buildJsonLd: buildJsonLd, jsonLdSnippet: jsonLdSnippet, generateAll: generateAll };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.LlmsGen = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+<script>
+/* Shared copy/download helpers */
+(function () {
+  "use strict";
+  function textOf(id) { var el = document.getElementById(id); return el ? el.textContent : ""; }
+  window.HubUI = {
+    download: function (filename, text, type) {
+      var blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    },
+    copy: function (text, btn) {
+      function done() { if (btn) { var t = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = t; }, 1200); } }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+      function fallback() { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); }
+    },
+    esc: function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-copy],button[data-dl]");
+    if (!b) return;
+    if (b.hasAttribute("data-copy")) HubUI.copy(textOf(b.getAttribute("data-copy")), b);
+    else HubUI.download(b.getAttribute("data-file") || "download.txt", textOf(b.getAttribute("data-dl")));
+  });
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var ids = ["name", "url", "description", "details", "pages", "contact", "sameAs"];
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+  function render() {
+    var policies = {};
+    document.querySelectorAll("select[data-crawler]").forEach(function (s) { policies[s.getAttribute("data-crawler")] = s.value; });
+    var input = { policies: policies };
+    ids.forEach(function (id) { input[id] = val(id); });
+    var out = LlmsGen.generateAll(input);
+    document.getElementById("out-llms").textContent = out.llms;
+    document.getElementById("out-robots").textContent = out.robots;
+    document.getElementById("out-jsonld").textContent = out.jsonld;
+    var u = LlmsGen.normUrl(input.url);
+    var ok = false; try { ok = !!new URL(u).hostname.includes("."); } catch (e) {}
+    document.getElementById("status").textContent = ok ? "" : "Enter a valid site URL (e.g. https://example.com).";
+  }
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", render); });
+  document.querySelectorAll("select[data-crawler]").forEach(function (s) { s.addEventListener("change", render); });
+  render();
+})();
+
+</script>
+<aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+</body>
+</html>

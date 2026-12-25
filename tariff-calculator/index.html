@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧵</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢</title>
+<meta name="description" content="免費繁中工具：美國 $800 免稅暫停後，比較中華郵政與快遞的關稅與手續費，試算歐盟 €3 新制到岸成本，並用 CPSC 公開資料查詢美國產品召回。">
+<link rel="canonical" href="https://marginlumen.com/tariff-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢">
+<meta property="og:description" content="免費繁中工具：美國 $800 免稅暫停後，比較中華郵政與快遞的關稅與手續費，試算歐盟 €3 新制到岸成本，並用 CPSC 公開資料查詢美國產品召回。">
+<meta property="og:url" content="https://marginlumen.com/tariff-calculator/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢">
+<meta name="twitter:description" content="免費繁中工具：美國 $800 免稅暫停後，比較中華郵政與快遞的關稅與手續費，試算歐盟 €3 新制到岸成本，並用 CPSC 公開資料查詢美國產品召回。">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta name="twitter:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="theme-color" content="#0f172a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "SoftwareApplication"],
+  "name": "台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢",
+  "url": "https://marginlumen.com/tariff-calculator/",
+  "description": "Free bilingual landed-cost calculator for Taiwan cross-border sellers shipping to the US and EU, with a US CPSC recall lookup.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "inLanguage": ["zh-Hant", "en"],
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "AI Creator Tools Hub", "url": "https://kentsmallt.github.io/ai-creator-tools/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "美歐關稅到岸成本試算機＋CPSC 召回查詢", "item": "https://marginlumen.com/tariff-calculator/"}
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0ea5e9; --warn:#b45309; --line:#e2e8f0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; background:#f1f5f9; color:var(--ink); }
+  header { background:var(--bg); color:#fff; padding:28px 20px; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; color:#cbd5e1; max-width:860px; }
+  main { max-width:1040px; margin:20px auto; padding:0 16px; display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  label { display:block; font-size:14px; color:var(--muted); margin:10px 0 4px; }
+  input, select { width:100%; padding:9px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:15px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  table { width:100%; border-collapse:collapse; margin-top:8px; font-size:15px; }
+  td, th { padding:7px 4px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  td.num { text-align:right; white-space:nowrap; font-variant-numeric: tabular-nums; }
+  .total td { font-weight:700; font-size:17px; }
+  .warn { color:var(--warn); font-size:13px; margin:4px 0; }
+  .tabs button { border:1px solid #cbd5e1; background:#fff; padding:8px 14px; border-radius:999px; margin-right:6px; cursor:pointer; font-size:14px; }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .small { font-size:12px; color:var(--muted); }
+  .cta { display:inline-block; margin-top:12px; background:#0f172a; color:#fff; padding:10px 14px; border-radius:10px; text-decoration:none; font-size:14px; }
+  footer { max-width:1040px; margin:10px auto 30px; padding:0 16px; font-size:12px; color:var(--muted); }
+  .lang { float:right; }
+  .hubnav { background:#0b1220; color:#cbd5e1; font-size:14px; padding:10px 20px; }
+  .hubnav a { color:#7dd3fc; text-decoration:none; margin-right:14px; }
+  .guides { max-width:1040px; margin:16px auto 0; padding:0 16px; }
+  .guides .card { background:#fff; }
+  .guides ul { margin:8px 0 0; padding-left:20px; }
+  .recall { max-width:1040px; margin:16px auto 0; padding:0 16px; }
+  .recall input { width:100%; }
+  .recall button.go { margin-top:10px; background:#0f172a; color:#fff; border:0; padding:10px 14px; border-radius:10px; cursor:pointer; font-size:14px; }
+  .recall li { margin:6px 0; }
+  td, th { overflow-wrap:anywhere; }
+  h1, h2, h3, p, li { overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<nav class="hubnav" aria-label="Hub"><a href="../">← AI Creator Tools Hub 工具總覽</a><a href="https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/">美國關稅：郵局 vs 快遞</a><a href="https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/">歐盟 €3 新制教學</a></nav>
+<header>
+  <button class="lang" id="langBtn" type="button">English</button>
+  <h1 id="t_title">台灣賣家跨境到岸成本計算機</h1>
+  <p id="t_sub">美國 US$800 小額免稅已暫停、歐盟 €150 免關稅已於 2026/7/1 取消。輸入商品價值、原產地與稅號稅率，立刻比較郵寄與快遞的關稅＋手續費，並預先試算 2027 年可能上路的 15% 情境。</p>
+</header>
+<main>
+  <section class="card">
+    <div class="tabs">
+      <button type="button" id="tabUS" class="on">🇺🇸 美國</button>
+      <button type="button" id="tabEU">🇪🇺 歐盟</button>
+    </div>
+    <div id="usForm">
+      <div class="row">
+        <div><label id="l_value">商品價值（USD）</label><input id="usValue" type="number" min="0" step="0.01" value="100"></div>
+        <div><label id="l_ship">運費（USD）</label><input id="usShip" type="number" min="0" step="0.01" value="12"></div>
+      </div>
+      <div class="row">
+        <div><label id="l_origin">原產地</label>
+          <select id="origin"><option value="TW">台灣 Taiwan</option><option value="OTHER">其他（自行輸入總稅率）</option></select></div>
+        <div><label id="l_shipfrom">從哪裡寄出</label>
+          <select id="shipFrom"><option value="TW">台灣</option><option value="CN">中國大陸</option><option value="OTHER">其他</option></select></div>
+      </div>
+      <div class="row">
+        <div><label id="l_cat">商品類別</label>
+          <select id="cat">
+            <option value="general">一般商品（301 補到 10%）</option>
+            <option value="exempt_301">301 豁免清單（電腦、手機、多數晶片等）</option>
+            <option value="sec232_15">232：汽車零件、軟墊家具、櫥櫃（15%）</option>
+            <option value="sec232_metal_50">232：鋼、鋁、多數銅製品（50%）</option>
+          </select></div>
+        <div><label id="l_mfn">MFN 最惠國稅率（%）</label><input id="mfn" type="number" min="0" step="0.1" value="4"></div>
+      </div>
+      <div class="row">
+        <div><label id="l_user">其他原產地總稅率（%）</label><input id="userRate" type="number" min="0" step="0.1" value="37.5"></div>
+        <div><label id="l_scn">情境</label>
+          <select id="scenario"><option value="current">現行規則（2026/12/25）</option><option value="proposed_2027">2027 擬議：合計最高 15%（尚未生效）</option></select></div>
+      </div>
+      <div class="row">
+        <div><label id="l_cost">商品成本（USD，算毛利用）</label><input id="cost" type="number" min="0" step="0.01" value="40"></div>
+        <div><label id="l_price">售價（USD，賣家付稅 DDP）</label><input id="price" type="number" min="0" step="0.01" value="100"></div>
+      </div>
+    </div>
+    <div id="euForm" hidden>
+      <div class="row">
+        <div><label>商品價值（EUR）</label><input id="euValue" type="number" min="0" step="0.01" value="40"></div>
+        <div><label>運費（EUR）</label><input id="euShip" type="number" min="0" step="0.01" value="8"></div>
+      </div>
+      <div class="row">
+        <div><label>申報項目（declaration lines）</label><input id="euLines" type="number" min="1" step="1" value="3"></div>
+        <div><label>進口 VAT（%）</label><input id="euVat" type="number" min="0" step="0.1" value="19"></div>
+      </div>
+      <label>超過 €150 時的正常關稅稅率（%）</label><input id="euNormal" type="number" min="0" step="0.1" value="12">
+    </div>
+  </section>
+
+  <section class="card" id="result">
+    <h2 id="t_res" style="margin-top:0">試算結果</h2>
+    <div id="out"></div>
+    <!-- Affiliate slot: insert approved Easyship referral link only after the program accepts the account. No link is embedded in v1. -->
+    <a class="cta" id="cta" href="#sources">查看稅率來源與免責聲明</a>
+  </section>
+</main>
+
+<section class="recall" aria-label="CPSC recall lookup">
+  <div class="card">
+    <h2 style="margin-top:0">美國 CPSC 產品召回查詢</h2>
+    <p class="small">輸入英文商品名稱（例如 <code>portable charger</code>、<code>swing set</code>），比對美國消費品安全委員會（CPSC）公開召回資料。預設查詢 2026-11-01 之後的召回；若無法連線，改用本站保存的 2026-12-03 至 2026-12-17 召回快照。查詢字只送到 CPSC 公開 API，不會送到本站伺服器。</p>
+    <label for="recallQ">商品名稱（英文）</label>
+    <input id="recallQ" type="text" placeholder="portable charger" autocomplete="off">
+    <button class="go" id="recallBtn" type="button">查詢召回</button>
+    <div id="recallOut" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="guides" aria-label="繁中教學">
+  <div class="card">
+    <h2 style="margin-top:0">延伸閱讀：繁中教學</h2>
+    <ul>
+      <li><a href="https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/">美國小額關稅：中華郵政 vs 商業快遞（DHL／FedEx／UPS）怎麼選</a></li>
+      <li><a href="https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/">歐盟 €3 關稅新制：多 SKU、低單價包裹怎麼試算</a></li>
+      <li><a href="../">回到 AI Creator Tools Hub 看全部免費工具</a></li>
+    </ul>
+  </div>
+</section>
+<footer id="sources">
+  <p><strong>免責聲明：</strong>本工具僅供成本規劃估算，不是報關意見或報關行報價。稅率依「原產地」與美國 10 位數稅號決定，不是依寄出地。出貨或向買家報價前，請向物流商或報關行確認。</p>
+  <p>來源：<a href="https://airliftusa.com/tariff-updates/taiwan">Airlift USA 台灣關稅整理（2026-12-19）</a> ·
+  <a href="https://globaltaiwan.org/2026/12/ustrs-proposed-tariffs/">Global Taiwan Institute（2026-12-22）</a> ·
+  <a href="https://jumping.group/insights/us-de-minimis-end-taiwan-sellers">躍馬企業：台灣賣家寄美國關稅（2026-09-16）</a> ·
+  <a href="https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments">EU Access2Markets：€3 關稅（2026-06-30）</a></p>
+</footer>
+
+<script id="rates" type="application/json">{
+  "as_of": "2026-12-25",
+  "disclaimer": "Planning estimate only, not a customs ruling or broker quote. Rates follow country of ORIGIN and the 10-digit HTS line, not the country shipped from. Confirm with the carrier/broker before quoting a buyer.",
+  "us": {
+    "sources": [
+      "https://airliftusa.com/tariff-updates/taiwan (updated 2026-12-19, cites 54 primary sources)",
+      "https://globaltaiwan.org/2026/12/ustrs-proposed-tariffs/ (2026-12-22)",
+      "https://jumping.group/insights/us-de-minimis-end-taiwan-sellers (updated 2026-09-16)",
+      "https://shopwithin.co/duty-calculator/us/de-minimis (rules read 2026-12-02)"
+    ],
+    "de_minimis": "USD 800 exemption suspended for all countries since 2025-08-29; statutory repeal 2027-07-01. Duty applies from the first dollar.",
+    "origins": {
+      "TW": {
+        "label": "Taiwan",
+        "general": {
+          "mode": "top_up",
+          "floor": 0.1,
+          "note": "Section 301 (9903.05.75/76, since 2026-07-24) tops Column 1 up to 10% total"
+        },
+        "exempt_301": {
+          "mode": "mfn_only",
+          "note": "Computers, smartphones, most chips and other note 52(b)/52(j)(10) listed goods: MFN only"
+        },
+        "sec232_15": {
+          "mode": "fixed_total",
+          "total": 0.15,
+          "note": "Section 232 auto parts, upholstered furniture, cabinets: 15% total"
+        },
+        "sec232_metal_50": {
+          "mode": "fixed_total",
+          "total": 0.5,
+          "note": "Section 232 steel, aluminum, most copper: 50% of full customs value"
+        }
+      },
+      "OTHER": {
+        "label": "Other origin (user supplies the total duty rate)",
+        "general": {
+          "mode": "user_rate",
+          "note": "Enter the total duty rate for this origin and HTS line"
+        }
+      }
+    },
+    "scenarios": {
+      "current": {
+        "label": "Current rules (as of 2026-12-25)",
+        "tw_general_floor": 0.1
+      },
+      "proposed_2027": {
+        "label": "Proposed: USTR excess-capacity Section 301, not in force before 2027-01-25, combined up to 15%",
+        "tw_general_floor": 0.15
+      }
+    },
+    "fees": {
+      "chunghwa_post_import_processing_usd": 2,
+      "chunghwa_post_note": "Chunghwa Post US partner broker import processing fee, USD 2 per item, charged whether or not duty is due (commercial fee, not a US government fee).",
+      "courier_mpf_informal_usd": 2.77,
+      "courier_mpf_note": "Merchandise Processing Fee, automated informal entry, from 2026-10-01 (was 2.69). Courier entries; postal imports are exempt from MPF under 19 CFR 24.23(c)(1)(v).",
+      "courier_advancement_pct": 0.025,
+      "courier_advancement_min_usd": 17.5,
+      "courier_advancement_note": "Example carrier duty-advancement fee seen on FedEx quotes: 2.5% of duty owed, minimum USD 17.50 (shopwithin, rules read 2026-12-02). Carrier fees vary; override per quote.",
+      "informal_entry_limit_usd": 2500
+    }
+  },
+  "eu": {
+    "sources": [
+      "https://trade.ec.europa.eu/access-to-markets/en/news/eu-applies-eu3-customs-duty-item-low-value-e-commerce-consignments (30 June 2026)",
+      "https://jumping.group/insights/us-de-minimis-end-taiwan-sellers (notes a narrower reading: EUR 3 only for IOSS or postal)"
+    ],
+    "low_value_limit_eur": 150,
+    "flat_duty_per_line_eur": 3,
+    "flat_duty_window": "2026-07-01 to 2028-07-01 (temporary; normal tariff by classification afterwards unless extended)",
+    "note": "From 2026-07-01 the EUR 150 duty exemption is abolished. Temporary EUR 3 customs duty per declaration line for consignments with intrinsic value <= EUR 150 that are distance sales (B2C). Access2Markets says it applies regardless of VAT regime and declaration type; a Taiwan logistics source reads it as limited to IOSS or postal consignments. The calculator flags this disagreement."
+  }
+}</script>
+<script>
+const RATES = JSON.parse(document.getElementById('rates').textContent);
+const $ = (id) => document.getElementById(id);
+const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+const num = (id) => { const v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; };
+let dest = 'US';
+
+function usQuote(channel, scenario) {
+  const value = num('usValue'), ship = num('usShip'), mfn = num('mfn') / 100;
+  const origin = $('origin').value, cat = $('cat').value;
+  const lines = [], warnings = [];
+  let rate, note = '';
+  if (origin === 'TW') {
+    const rule = RATES.us.origins.TW[cat];
+    if (rule.mode === 'top_up') rate = Math.max(mfn, RATES.us.scenarios[scenario].tw_general_floor);
+    else if (rule.mode === 'mfn_only') rate = mfn;
+    else rate = rule.total;
+    note = rule.note;
+  } else {
+    rate = num('userRate') / 100;
+  }
+  const duty = r2(value * rate);
+  lines.push(['美國關稅 ' + +(rate * 100).toFixed(2) + '%', duty]);
+  const fees = RATES.us.fees;
+  if (channel === 'chunghwa_post') lines.push(['中華郵政合作報關行進口處理費', fees.chunghwa_post_import_processing_usd]);
+  if (channel === 'courier') {
+    lines.push(['商品處理費 MPF（非正式報關）', fees.courier_mpf_informal_usd]);
+    if (duty > 0) lines.push(['快遞代墊關稅手續費（範例費率）', r2(Math.max(duty * fees.courier_advancement_pct, fees.courier_advancement_min_usd))]);
+  }
+  if ($('shipFrom').value !== origin) warnings.push('關稅看原產地，不看從哪裡寄出。在他國製造、只在台灣換包裝的商品，適用該製造國稅率。');
+  if (scenario === 'proposed_2027' && origin === 'TW' && cat === 'general') warnings.push('此為擬議情境：USTR 額外 301 關稅尚未生效，且不會早於 2027/1/25 適用。');
+  if (value > fees.informal_entry_limit_usd) warnings.push('超過 US$2,500 須正式報關，報關行與保證金費用未計入。');
+  const charges = r2(lines.reduce((s, l) => s + l[1], 0));
+  return { value, ship, lines, charges, total: r2(value + ship + charges), warnings };
+}
+
+function table(title, q, cur) {
+  let h = '<h3>' + title + '</h3><table>';
+  h += '<tr><td>商品價值</td><td class="num">' + cur + ' ' + q.value.toFixed(2) + '</td></tr>';
+  h += '<tr><td>運費</td><td class="num">' + cur + ' ' + q.ship.toFixed(2) + '</td></tr>';
+  for (const l of q.lines) h += '<tr><td>' + l[0] + '</td><td class="num">' + cur + ' ' + l[1].toFixed(2) + '</td></tr>';
+  h += '<tr><td>進口稅費小計（占商品 ' + (q.value ? (q.charges / q.value * 100).toFixed(1) : '0.0') + '%）</td><td class="num">' + cur + ' ' + q.charges.toFixed(2) + '</td></tr>';
+  h += '<tr class="total"><td>到岸總成本</td><td class="num">' + cur + ' ' + q.total.toFixed(2) + '</td></tr></table>';
+  for (const w of q.warnings) h += '<p class="warn">⚠ ' + w + '</p>';
+  return h;
+}
+
+function renderUS() {
+  const scn = $('scenario').value;
+  const post = usQuote('chunghwa_post', scn), cour = usQuote('courier', scn);
+  let h = table('郵寄（中華郵政）', post, 'US$') + table('快遞', cour, 'US$');
+  h += '<p class="small">同一包裹，快遞比郵寄多 US$ ' + (cour.charges - post.charges).toFixed(2) + ' 進口相關費用（快遞代墊費為範例費率，請以快遞報價為準）。</p>';
+  if (scn === 'current') {
+    const p27 = usQuote('chunghwa_post', 'proposed_2027');
+    h += '<p class="small">若 2027 擬議 15% 上路：郵寄進口稅費將變為 US$ ' + p27.charges.toFixed(2) + '（目前 US$ ' + post.charges.toFixed(2) + '）。</p>';
+  }
+  const price = num('price'), cost = num('cost');
+  if (price > 0) {
+    const profit = r2(price - cost - post.charges - post.ship);
+    h += '<p>賣家付稅（DDP）＋郵寄：每件毛利約 <strong>US$ ' + profit.toFixed(2) + '</strong>（' + (profit / price * 100).toFixed(1) + '%）。</p>';
+  }
+  $('out').innerHTML = h;
+}
+
+function renderEU() {
+  const value = num('euValue'), ship = num('euShip');
+  const linesN = Math.max(1, parseInt($('euLines').value || '1', 10));
+  const vat = num('euVat') / 100;
+  const lines = [], warnings = [];
+  let duty;
+  if (value <= RATES.eu.low_value_limit_eur) {
+    duty = r2(RATES.eu.flat_duty_per_line_eur * linesN);
+    lines.push(['歐盟臨時固定關稅 €3 × ' + linesN + ' 項', duty]);
+    warnings.push('來源說法不一致：歐盟 Access2Markets 表示 €3 不分 VAT 制度皆適用；台灣物流業者文章則認為只適用 IOSS 或郵政包裹。請向目的國報關行確認。');
+  } else {
+    duty = r2(value * num('euNormal') / 100);
+    lines.push(['歐盟正常關稅 ' + num('euNormal') + '%', duty]);
+  }
+  const vatAmt = r2((value + ship + duty) * vat);
+  lines.push(['進口 VAT ' + +(vat * 100).toFixed(2) + '%', vatAmt]);
+  const charges = r2(duty + vatAmt);
+  $('out').innerHTML = table('寄往歐盟', { value, ship, lines, charges, total: r2(value + ship + charges), warnings }, '€');
+}
+
+function render() { dest === 'US' ? renderUS() : renderEU(); }
+$('tabUS').onclick = () => { dest = 'US'; $('usForm').hidden = false; $('euForm').hidden = true; $('tabUS').classList.add('on'); $('tabEU').classList.remove('on'); render(); };
+$('tabEU').onclick = () => { dest = 'EU'; $('usForm').hidden = true; $('euForm').hidden = false; $('tabEU').classList.add('on'); $('tabUS').classList.remove('on'); render(); };
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', render));
+let en = false;
+$('langBtn').onclick = () => {
+  en = !en;
+  $('t_title').textContent = en ? 'Landed Cost Calculator for Taiwan Cross-Border Sellers' : '台灣賣家跨境到岸成本計算機';
+  $('t_sub').textContent = en ? 'US $800 de minimis is suspended and the EU €150 duty exemption ended on 1 July 2026. Enter value, origin and MFN rate to compare postal vs courier duty and fees, and preview the proposed 2027 15% scenario.' : '美國 US$800 小額免稅已暫停、歐盟 €150 免關稅已於 2026/7/1 取消。輸入商品價值、原產地與稅號稅率，立刻比較郵寄與快遞的關稅＋手續費，並預先試算 2027 年可能上路的 15% 情境。';
+  $('langBtn').textContent = en ? '繁中' : 'English';
+  document.documentElement.lang = en ? 'en' : 'zh-Hant';
+};
+render();
+</script>
+
+<script>
+(function () {
+  const STOP = new Set(["the","and","for","with","due","risk","from","recalls","recall","of","to","a","an","in","by","on"]);
+  function tokens(t) { return new Set(((t || "").toLowerCase().match(/[a-z0-9]+/g) || []).filter(x => x.length > 2 && !STOP.has(x))); }
+  function text(r) {
+    const parts = [r.Title || "", r.Description || ""];
+    for (const p of r.Products || []) parts.push(p.Name || "", p.Model || "", p.Type || "");
+    for (const m of r.Manufacturers || []) parts.push(m.Name || "");
+    return parts.join(" ");
+  }
+  function match(query, recalls, limit) {
+    const q = tokens(query);
+    if (!q.size) return [];
+    const need = Math.min(2, q.size);
+    const scored = [];
+    for (const r of recalls) {
+      const rt = tokens(text(r));
+      const overlap = [...q].filter(x => rt.has(x));
+      if (overlap.length >= need) scored.push({ score: overlap.length / q.size, n: overlap.length, r, overlap: overlap.sort() });
+    }
+    scored.sort((a, b) => (b.score - a.score) || (b.n - a.n) || String(b.r.RecallDate || "").localeCompare(String(a.r.RecallDate || "")));
+    return scored.slice(0, limit || 5);
+  }
+  function esc(t) { return String(t || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  async function load() {
+    try {
+      const res = await fetch("https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-11-01");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error("bad data");
+      return { data, source: "CPSC 即時資料（2026-11-01 之後）" };
+    } catch (e) {
+      const res = await fetch("cpsc-recalls-snapshot.json");
+      const data = await res.json();
+      return { data, source: "本站快照（2026-12-03 至 2026-12-17，CPSC 即時資料暫時無法連線）" };
+    }
+  }
+  const btn = document.getElementById("recallBtn"), out = document.getElementById("recallOut"), q = document.getElementById("recallQ");
+  async function run() {
+    const query = q.value.trim();
+    if (!query) { out.innerHTML = '<p class="small">請輸入英文商品名稱。</p>'; return; }
+    out.innerHTML = '<p class="small">查詢中…</p>';
+    try {
+      const { data, source } = await load();
+      const hits = match(query, data, 5);
+      let h = '<p class="small">資料來源：' + esc(source) + '，共比對 ' + data.length + ' 筆召回。</p>';
+      if (!hits.length) h += '<p>在上述資料範圍內沒有找到相符的召回。這不代表商品一定合規，請再以 CPSC 官網查詢確認。</p>';
+      else h += '<ul>' + hits.map(x => '<li><a href="' + esc(x.r.URL) + '" rel="noopener" target="_blank">' + esc(x.r.Title) + '</a><br><span class="small">召回編號 ' + esc(x.r.RecallNumber) + ' · ' + esc(String(x.r.RecallDate || "").slice(0, 10)) + ' · 相符詞：' + esc(x.overlap.join(", ")) + '</span></li>').join("") + '</ul>';
+      out.innerHTML = h;
+    } catch (e) {
+      out.innerHTML = '<p class="warn">召回資料暫時無法載入，請稍後再試，或直接到 cpsc.gov/Recalls 查詢。</p>';
+    }
+  }
+  btn.addEventListener("click", run);
+  q.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+  window.__cpscMatch = match;
+})();
+</script>
+
+<section aria-label="Next step for Shopify and DTC sellers" style="max-width:960px;margin:24px auto;padding:20px 22px;background:#0f172a;color:#f8fafc;border-radius:12px;border:1px solid #1e293b">
+  <h2 style="margin:0 0 8px;font-size:1.15rem;color:#fff">Want to protect your net margin after tariffs, ad spend &amp; returns?</h2>
+  <p style="margin:0 0 14px;font-size:.94rem;color:#cbd5e1;line-height:1.55">Turn landed-cost estimates into a complete SKU profit &amp; store audit workflow — one-time purchase, zero recurring subscription, works offline.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <a href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=tariff_calc&amp;utm_campaign=result_cta" rel="noopener" target="_blank" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none;font-size:.92rem">E-Commerce Profit &amp; CRO Command Kit ($19) →</a>
+    <a href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=tariff_calc&amp;utm_campaign=result_cta" rel="noopener" target="_blank" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #475569;font-weight:600;text-decoration:none;font-size:.92rem">ShopSpy Shopify Inspector Pro ($19) →</a>
+    <a href="https://marginlumen.com/" style="display:inline-block;padding:10px 14px;border-radius:8px;color:#93c5fd;text-decoration:none;font-size:.92rem">← All MarginLumen Tools</a>
+  </div>
+</section>
+<aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+</body>
+</html>

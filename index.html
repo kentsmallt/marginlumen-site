@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginLumen — Know What Every Order Really Earns You</title>
+<meta name="description" content="Free landed-cost, tariff and margin calculators for Shopify and cross-border sellers, plus Chrome extensions (ShopSpy and CleanClip) and Pay-Per-Event Apify Actors.">
+<link rel="canonical" href="https://marginlumen.com/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="MarginLumen — Know What Every Order Really Earns You">
+<meta property="og:description" content="Free landed-cost, tariff and margin calculators for Shopify and cross-border sellers, plus ShopSpy ($19 once) and CleanClip ($19 once).">
+<meta property="og:url" content="https://marginlumen.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI 3.1 specification">
+<link rel="alternate" type="application/json" href="/.well-known/agents.json" title="Agent discovery manifest">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--brand2:#0ea5e9;--ok:#047857;--warn:#92400e;--code:#0b1220}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink)}
+.logo svg{width:28px;height:28px}
+.nav nav a{margin-left:18px;color:var(--muted);font-size:15px}
+.hero{padding:64px 0 40px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--muted);font-size:14px}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+section{padding:44px 0}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.card h3{margin:10px 0 8px;font-size:19px;line-height:1.3}
+.card p{margin:0 0 14px;color:var(--muted);font-size:15px;flex:1}
+.card .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;font-weight:600}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.tag.live{background:#d1fae5;color:var(--ok)}
+.tag.soon{background:#fef3c7;color:var(--warn)}
+.coming-note{margin-top:18px;font-size:14px;color:var(--muted)}
+.faq-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.faq-item h3{margin:0 0 6px;font-size:16px;line-height:1.35}
+.faq-item p{margin:0;color:var(--muted);font-size:14.5px}
+.actors{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.actors li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.actors li strong{display:block;margin-bottom:4px}
+.actors li span{color:var(--muted);font-size:14px}
+.agents{background:var(--code);color:#e2e8f0;border-radius:18px;padding:34px}
+.agents h2{color:#fff}
+.agents .sub{color:#94a3b8}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:18px 0 22px}
+.files a{display:block;background:#111a2e;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;color:#e2e8f0}
+.files a:hover{border-color:var(--brand2);text-decoration:none}
+.files code{display:block;font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#7dd3fc}
+.files small{color:#94a3b8}
+pre{background:#060b16;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;overflow:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cbd5e1;margin:0}
+.note{font-size:14px;color:#94a3b8;margin:16px 0 0}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+@media (max-width:640px){.nav nav a{margin-left:12px;font-size:14px}.hero{padding:44px 0 28px}.agents{padding:22px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MarginLumen",
+  "url": "https://marginlumen.com/",
+  "description": "Free landed-cost, tariff and margin calculators for Shopify and cross-border sellers, plus Chrome extensions and Pay-Per-Event Apify Actors.",
+  "sameAs": [
+    "https://apify.com/0xnut6",
+    "https://kentsmallt.github.io/ai-creator-tools/",
+    "https://nutty230.gumroad.com/",
+    "https://github.com/kentsmallt/ai-creator-tools"
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="MarginLumen home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M7 22V10h3.2l5.8 7.2L21.8 10H25v12h-3.3v-6.6l-4.6 5.6h-2.2l-4.6-5.6V22z" fill="#fff"/></svg>
+      MarginLumen
+    </a>
+    <nav aria-label="Primary">
+      <a href="#tools">Tools</a>
+      <a href="#kits">Pro Kits</a>
+      <a href="#extensions">Extensions</a>
+      <a href="#faq">FAQ</a>
+      <a href="#agents">AI Agents</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Know what every order really earns you.</h1>
+      <p class="lead">Free landed-cost, tariff and margin calculators for Shopify and cross-border sellers, plus a Chrome extension that shows how any Shopify store is built and priced. The calculators run in your browser. No sign-up, no subscription.</p>
+      <div class="btns">
+        <a class="btn primary" href="/tariff-calculator/">Calculate my landed cost — free</a>
+        <a class="btn" href="#extensions">See ShopSpy for Shopify ($19 once)</a>
+      </div>
+      <div class="trust">
+        <span>Runs in your browser — your numbers aren't uploaded</span>
+        <span>No account for any free tool</span>
+        <span>Pay once for Pro — no subscription</span>
+        <span>Open privacy policy for each extension</span>
+        <span>Built by Kent (@0xnut6)</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="tools">
+    <div class="wrap">
+      <h2>Three jobs, three tools.</h2>
+      <p class="sub">Start with the free calculators or try the free tier of each Chrome extension. Upgrade to Pro only if the free version already helps.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag live">Free · Browser</span>
+          <h3>1. Price a cross-border order before you ship it.</h3>
+          <p>The US/EU tariff calculator adds duty, fees and shipping to your product cost and shows the margin that's left. It also checks US CPSC recalls. Free.</p>
+          <div class="links">
+            <a href="/tariff-calculator/">Open the tariff calculator →</a>
+            <a href="https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/">US guide</a>
+            <a href="https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/">EU guide</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">$19 once · Free tier</span>
+          <h3>2. Check a competitor's Shopify store, then check your own profit.</h3>
+          <p>ShopSpy shows the theme, the apps (22 detected by fingerprint), and the public catalog's price bands. It also works out your net profit per order and the ROAS where you break even. Free to use. Pro adds the full catalog as CSV, a 0% / 15% / 25% discount profit table, and a competitor watchlist. $19 once.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=hero_tools">Get ShopSpy Pro ($19) →</a>
+            <a href="/privacy/shopspy/">Privacy</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">$19 once · Free tier</span>
+          <h3>3. Save the page you're reading to Notion or Markdown.</h3>
+          <p>CleanClip copies the page as it's shown on your screen, including pages behind a login, and lets you edit the Markdown before you save. Markdown export is free. Pro removes the 10-a-day limit on Notion saves. $19 once.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/cleanclip-notion-pro?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=hero_tools">Get CleanClip Pro ($19) →</a>
+            <a href="/privacy/cleanclip/">Privacy</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">Free · Browser</span>
+          <h3>E-commerce margin calculators</h3>
+          <p>Net margin after COGS, fees, shipping, ads and refunds, plus true Shopify profit and break-even ROAS after discounts and returns. Free, client-side, no sign-up.</p>
+          <div class="links">
+            <a href="https://kentsmallt.github.io/ai-creator-tools/shopify-margin-calc/">Margin calculator →</a>
+            <a href="https://kentsmallt.github.io/ai-creator-tools/shopify-discount-returns-profit/">Discount &amp; returns</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">Free · Browser</span>
+          <h3>AI-readiness &amp; llms.txt tools</h3>
+          <p>Generate llms.txt, AI-crawler rules for robots.txt and JSON-LD, or audit an existing site's readiness for AI search and answer engines.</p>
+          <div class="links">
+            <a href="https://kentsmallt.github.io/ai-creator-tools/llms-txt-generator/">llms.txt generator →</a>
+            <a href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor">GEO Auditor</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">Free · 20+ Tools</span>
+          <h3>Free tools hub &amp; offline kits</h3>
+          <p>More than 20 free browser calculators and checkers for sellers and creators, plus one-time offline toolkits for e-commerce profit, secret scanning and MCP hardening.</p>
+          <div class="links">
+            <a href="https://kentsmallt.github.io/ai-creator-tools/">All free tools →</a>
+          </div>
+        </article>
+      </div>
+      <p class="coming-note">Coming soon: standalone web UIs for the Shopify ADA Compliance Auditor and Passive Security Posture Auditor (live today via API and <a href="#apify">Apify Actors</a>).</p>
+    </div>
+  </section>
+
+  <section id="kits">
+    <div class="wrap">
+      <h2>Pro tools &amp; offline kits (one-time license)</h2>
+      <p class="sub">Zero subscriptions. Instant Gumroad download or lifetime license key, built and verified by Kent (@0xnut6).</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag live">$19 · Lifetime</span>
+          <h3>ShopSpy Shopify Inspector Pro</h3>
+          <p>Spot competitor themes, apps, catalog pricing and true unit-profit break-even ROAS inside Chrome. Pro adds full-catalog CSV export, a 0% / 15% / 25% discount profit table and a competitor watchlist.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=kits">Buy on Gumroad ($19) →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">$19 · Lifetime</span>
+          <h3>CleanClip Notion &amp; Markdown Pro</h3>
+          <p>Clip login-gated articles and docs into clean Markdown or Notion database entries with live preview, property editor and an offline retry queue. Pro removes the 10-a-day Notion save limit.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/cleanclip-notion-pro?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=kits">Buy on Gumroad ($19) →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">$19 · Offline Kit</span>
+          <h3>E-Commerce Profit &amp; CRO Command Kit</h3>
+          <p>Find hidden Shopify &amp; DTC margin leaks after Meta Ads, discounts, shipping and refunds — includes an offline margin simulator and 40-point CRO scorecard.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=kits">Buy on Gumroad ($19) →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">$29 · CI/CD Kit</span>
+          <h3>SecretSweep CI Kit v1.0</h3>
+          <p>Zero-dependency secret, API-key &amp; PII leak scanner with git history forensics. Catch hardcoded OpenAI, AWS, Stripe or Postgres keys before they hit production.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/secretsweep-ci-kit?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=kits">Buy on Gumroad ($29) →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag live">$79 · Save $124</span>
+          <h3>All-Access AI DevSecOps Pro Bundle</h3>
+          <p>All 7 Pro suites in one bundle — MCP Guard, SecretSweep CI, AgentCost Guard, RulesGuard, PromptShield and more for solo builders and security-first teams.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=kits">Buy Bundle ($79) →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="extensions">
+    <div class="wrap">
+      <h2>Chrome extensions</h2>
+      <p class="sub">Manifest V3 extensions that work only when you click them (activeTab), keep data in your browser, and contact outside services only for what you ask for.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag soon">Chrome Web Store review pending</span>
+          <h3>ShopSpy Profit &amp; Catalog Inspector</h3>
+          <p>Detects Shopify stores, themes and apps (22 detected by fingerprint), summarizes the public product catalog, and calculates unit net profit and break-even ROAS. Pro adds full-catalog CSV export, a 0% / 15% / 25% discount profit table and a competitor watchlist.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=extensions">Buy Pro License ($19) →</a>
+            <a href="/privacy/shopspy/">Privacy policy</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag soon">Chrome Web Store review pending</span>
+          <h3>CleanClip for Notion &amp; Markdown</h3>
+          <p>Clips the rendered page you are reading, including pages behind a login, into clean Markdown or a Notion database entry, with live preview, property editor and an offline retry queue. Markdown export is free; Pro removes the 10-a-day Notion save limit.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/cleanclip-notion-pro?utm_source=marginlumen&amp;utm_medium=site&amp;utm_campaign=extensions">Buy Pro License ($19) →</a>
+            <a href="https://kentsmallt.github.io/ai-creator-tools/notion-web-clipper-alternative/">Free cleaner</a>
+            <a href="/privacy/cleanclip/">Privacy</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Do I need an account or a subscription?</h3>
+          <p>No. The free tools don't ask for an account. Pro extensions are a one-time payment on Gumroad, and you get a license key.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where does my data go?</h3>
+          <p>The calculators run in your browser. ShopSpy reads only the tab you click it on and that store's public product list. CleanClip sends a clip only to your own Notion workspace, and only when you click Save. Neither extension has analytics.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I try before I pay?</h3>
+          <p>Yes. Both extensions have a free version. Use it on your own stores or pages first, and buy Pro only if the free version already helps.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are the tariff and profit numbers exact?</h3>
+          <p>They're estimates based on what you enter and on published rates. Check them against your carrier, customs broker or actual payouts before you make a pricing decision.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Who builds this?</h3>
+          <p>Kent (@0xnut6), an independent developer. Source for the free tools is on GitHub: <a href="https://github.com/kentsmallt/ai-creator-tools">github.com/kentsmallt/ai-creator-tools</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apify">
+    <div class="wrap">
+      <h2>Apify Pay-Per-Event Actors for AI agents</h2>
+      <p class="sub">Five public Actors on <a href="https://apify.com/0xnut6">apify.com/0xnut6</a>, callable from the Apify API, MCP and integrations. You pay only per result event.</p>
+      <ul class="actors">
+        <li><a href="https://apify.com/0xnut6/apify-mcp-security-auditor"><strong>MCP Config Security &amp; Prompt-Injection Auditor</strong></a><span>Tool poisoning, prompt injection, leaked secrets and unpinned npx packages. USD 0.001 per audit-result.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor"><strong>AI Search &amp; GEO Readiness Auditor</strong></a><span>llms.txt, robots.txt AI-crawler rules, structured data and prompt-injection exposure. USD 0.0005 per audit-result.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-shopify-store-intel"><strong>Shopify Store Pricing, Catalog &amp; App Stack Intel</strong></a><span>Storefront prices, catalog samples and app/tech stack signals. USD 0.001 per extract-store.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-website-tech-contact-extractor"><strong>Website Tech Stack, Pricing &amp; Contact Extractor</strong></a><span>Tech stack, public pricing signals and published contact emails. USD 0.001 per extract-result.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-email-mx-verifier"><strong>Bulk Email MX, SPF &amp; DMARC Verifier</strong></a><span>MX, SPF, DMARC, disposable-domain and typo checks, no SMTP probing. USD 0.0005 per verify-result.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="wrap">
+      <div class="agents">
+        <h2>For AI Agents</h2>
+        <p class="sub">MarginLumen publishes machine-readable discovery files at fixed root paths and deterministic JSON API endpoints under <code>/api/v1/*</code>. Start with <code>llms.txt</code>, then load the agent manifest and the OpenAPI contract.</p>
+        <div class="files">
+          <a href="/llms.txt"><code>/llms.txt</code><small>Directory of tools, Actors and kits for LLMs</small></a>
+          <a href="/llms-full.txt"><code>/llms-full.txt</code><small>Expanded directory with schema fields</small></a>
+          <a href="/.well-known/agents.json"><code>/.well-known/agents.json</code><small>Agent discovery manifest</small></a>
+          <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code><small>Alias agent discovery manifest</small></a>
+          <a href="/openapi.json"><code>/openapi.json</code><small>OpenAPI 3.1.0 contract</small></a>
+          <a href="/api/v1/health"><code>/api/v1/health</code><small>Live JSON API health check</small></a>
+        </div>
+<pre>curl -s https://marginlumen.com/llms.txt
+curl -s https://marginlumen.com/.well-known/agents.json
+curl -s https://marginlumen.com/api/v1/health</pre>
+        <p class="note">Security checks are passive and read-only and require authorization for the target. Reports are technical diagnostics, not legal, tax or customs advice.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MarginLumen · marginlumen.com</span>
+    <span>
+      <a href="/tools/">Free tools</a> ·
+      <a href="/developers/">Developers</a> ·
+      <a href="/contact/">Contact</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/terms/">Terms</a> ·
+      <a href="/refund/">Refunds</a> ·
+      <a href="https://apify.com/0xnut6">Apify</a> ·
+      <a href="https://nutty230.gumroad.com/">Gumroad</a> ·
+      <a href="https://github.com/kentsmallt/ai-creator-tools">GitHub</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy Fee &amp; Profit Calculator: Fees, Net Profit &amp; Break-Even Price (Free)</title>
+<meta name="description" content="Free Etsy fee and profit calculator. Work out listing, transaction, payment processing and Offsite Ads fees, net profit per sale, margin and the break-even item price before you discount.">
+<link rel="canonical" href="https://marginlumen.com/tools/etsy-fee-profit-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="Etsy Fee &amp; Profit Calculator: Fees, Net Profit &amp; Break-Even Price (Free)">
+<meta property="og:description" content="Calculate Etsy listing, transaction, payment processing and Offsite Ads fees, true net profit per sale, and the lowest item price that still breaks even.">
+<meta property="og:url" content="https://marginlumen.com/tools/etsy-fee-profit-calculator/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta name="twitter:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Etsy Fee &amp; Profit Calculator: Fees, Net Profit &amp; Break-Even Price (Free)">
+<meta name="twitter:description" content="Free Etsy profit calculator with fee breakdown, break-even price and a discount sensitivity table. 100% client-side.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--card2:#1b2440;--text:#e8eefc;--muted:#9fb0d0;--accent:#5eead4;--accent2:#818cf8;--danger:#fb7185;--warn:#fbbf24;--ok:#34d399;--border:#26304f;--radius:14px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#ffffff;--card2:#eef2fb;--text:#0f172a;--muted:#475569;--accent:#0d9488;--accent2:#4f46e5;--danger:#e11d48;--warn:#b45309;--ok:#047857;--border:#dbe2f0}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}
+header.site{border-bottom:1px solid var(--border);background:var(--card)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+.nav nav{display:flex;flex-wrap:wrap;gap:14px}.nav nav a{text-decoration:none;color:var(--muted);font-size:.92rem}.nav nav a:hover,.nav nav a[aria-current]{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;margin:.2em 0}
+h2{font-size:1.35rem;margin-top:1.8em}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card h3{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;resize:vertical}
+input[type=range]{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 140px}
+button,.btn{display:inline-block;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
+@media (prefers-color-scheme: light){button.primary,.btn.primary{color:#fff}}
+button:hover,.btn:hover{filter:brightness(1.08)}
+pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.84rem;min-height:80px;max-height:520px}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.out-head h3{margin:0}
+.small{font-size:.85rem;color:var(--muted)}
+.cta{margin-top:36px;border:1px solid var(--accent2);border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,rgba(129,140,248,.14),rgba(94,234,212,.10))}
+.cta h2{margin-top:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--border)}
+.sev-critical{color:#fff;background:#be123c;border-color:#be123c}.sev-high{color:var(--danger)}.sev-medium{color:var(--warn)}.sev-low{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.score{font-size:2.6rem;font-weight:800}
+.meter{height:12px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--border)}.meter>div{height:100%;width:0;transition:width .3s}
+.stage{position:relative;width:100%;max-width:320px;margin:0 auto}
+canvas#preview{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--border);background:#111}
+.checks label{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin-right:12px}
+.ok{color:var(--ok)}.bad{color:var(--danger)}
+.warnbox{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card2);border-radius:8px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:22px 20px;color:var(--muted);font-size:.88rem;text-align:center}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:600}
+
+/* Red-Team QA Round 3: prevent CSS Grid mobile overflow on long table/code cells */
+html,body{overflow-x:clip}
+.cols>*,.card{min-width:0}
+.card table{table-layout:fixed;width:100%;word-break:break-word}
+th,td{overflow-wrap:anywhere}
+
+/* Round 7: programmatic tools & comparison tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:12px 0;border:1px solid var(--border);border-radius:10px}
+.table-wrap table{margin:0;min-width:480px;table-layout:auto}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .k-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-val{font-size:1.45rem;font-weight:800;margin-top:4px;line-height:1.2}
+.kpi .k-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.pill-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card2);border:1px solid var(--border);color:var(--accent);margin-bottom:10px}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-sm{padding:6px 10px;font-size:.84rem;border-radius:8px}
+.dropzone{border:2px dashed var(--border);border-radius:10px;padding:14px;text-align:center;background:var(--card2);margin-bottom:10px;cursor:pointer}
+.dropzone.drag{border-color:var(--accent)}
+.breadcrumb{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media (max-width:720px){.honest-grid{grid-template-columns:1fr}}
+.tag-win{color:var(--ok);font-weight:700}
+.tag-warn{color:var(--warn);font-weight:700}
+
+.result-cta a.btn,.cta a.btn{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid var(--border);text-decoration:none;font-weight:600}
+.result-cta a.btn.primary,.cta a.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1020}
+.table-wrap,table{max-width:100%}
+table{display:table}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Etsy Fee & Profit Calculator",
+  "url": "https://marginlumen.com/tools/etsy-fee-profit-calculator/",
+  "description": "Free client-side Etsy fee and profit calculator for handmade, print-on-demand and digital download sellers: fee breakdown per sale, net profit, margin, break-even item price and discount sensitivity.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MarginLumen",
+    "url": "https://marginlumen.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to calculate Etsy fees and profit per sale",
+  "step": [
+    {"@type": "HowToStep", "name": "Enter price, shipping charged and quantity", "text": "Input your item price, the shipping you charge the buyer, quantity per order, and any sale discount."},
+    {"@type": "HowToStep", "name": "Add your costs", "text": "Enter item cost or print-on-demand base cost, what you pay for shipping and packaging, and any ad spend per order."},
+    {"@type": "HowToStep", "name": "Match the fee fields to your Etsy bill", "text": "Listing, transaction, payment processing and Offsite Ads rates differ by country and change over time, so copy the rates from your own Etsy payment account."},
+    {"@type": "HowToStep", "name": "Read profit, break-even price and discount table", "text": "Check net profit and margin per order, the lowest item price that breaks even, and how 10% to 30% sale discounts change your profit."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which fees does this Etsy profit calculator include?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It includes the listing fee (charged per item sold when a listing renews after a sale), the transaction fee on item price plus shipping and gift wrap, the payment processing percentage plus fixed fee, an optional Offsite Ads fee, and optional currency conversion. Every rate is editable because Etsy fees vary by seller country and change over time."}
+    },
+    {
+      "@type": "Question",
+      "name": "How is the break-even item price calculated?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The calculator solves for the item price where net profit per order equals zero after the sale discount, all percentage fees, fixed fees, item cost, shipping and packaging cost, and ad spend. If percentage fees reach 100% of revenue, no price can break even."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the default fee rates only examples?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Etsy sets different payment processing rates by country and updates its fees from time to time. The defaults are editable starting values, so check the fees shown in your own Etsy payment account or on Etsy's official Fees & Payments Policy before pricing."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is my shop data uploaded anywhere?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Every calculation runs locally in your browser with no backend requests and no tracking of your numbers."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "MarginLumen", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Etsy Fee & Profit Calculator", "item": "https://marginlumen.com/tools/etsy-fee-profit-calculator/"}
+  ]
+}
+</script>
+<style>
+.result-cta{margin-top:14px;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px}
+.result-cta p{margin:0 0 8px}
+.next-tools{margin-top:16px}
+</style>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Home</a> / <span>Etsy Fee &amp; Profit Calculator</span></nav>
+<div class="pill-note">100% Client-Side · Free · No Signup · Your Numbers Stay in Your Browser</div>
+<h1>Etsy Fee &amp; Profit Calculator: Break-Even Price per Sale</h1>
+<p class="lead">Handmade, print-on-demand and digital download sellers: see every Etsy fee on one sale, your real net profit and margin, and the lowest item price that still breaks even after a sale discount.</p>
+
+<section class="cols" aria-label="Calculator">
+  <div class="card">
+    <h2>1. Sale, Cost &amp; Fee Inputs</h2>
+    <div class="row">
+      <div><label for="price">Item Price ($)</label><input id="price" type="number" step="0.01" min="0" value="32"></div>
+      <div><label for="qty">Quantity per Order</label><input id="qty" type="number" step="1" min="1" value="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="shipCharged">Shipping Charged to Buyer ($)</label><input id="shipCharged" type="number" step="0.01" min="0" value="5"></div>
+      <div><label for="discountPct">Sale Discount (%)</label><input id="discountPct" type="number" step="0.5" min="0" max="95" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="itemCost">Item Cost / POD Base Cost ($ per item)</label><input id="itemCost" type="number" step="0.01" min="0" value="9"></div>
+      <div><label for="shipCost">Shipping Label + Packaging Paid by You ($)</label><input id="shipCost" type="number" step="0.01" min="0" value="5.5"></div>
+    </div>
+    <div class="row">
+      <div><label for="adCost">Etsy Ads / Ad Spend per Order ($)</label><input id="adCost" type="number" step="0.01" min="0" value="0"></div>
+      <div><label for="giftWrap">Gift Wrap Charged ($)</label><input id="giftWrap" type="number" step="0.01" min="0" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="listingFee">Listing Fee ($ per item sold)</label><input id="listingFee" type="number" step="0.01" min="0" value="0.20"></div>
+      <div><label for="txnPct">Transaction Fee (%)</label><input id="txnPct" type="number" step="0.1" min="0" max="50" value="6.5"></div>
+    </div>
+    <div class="row">
+      <div><label for="procPct">Payment Processing (%)</label><input id="procPct" type="number" step="0.1" min="0" max="50" value="3"></div>
+      <div><label for="procFixed">Payment Processing Fixed ($)</label><input id="procFixed" type="number" step="0.01" min="0" value="0.25"></div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="offsitePct">Offsite Ads Fee (%)</label>
+        <select id="offsitePct">
+          <option value="0" selected>Not attributed to Offsite Ads (0%)</option>
+          <option value="12">Offsite Ads sale, standard rate (12%)</option>
+          <option value="15">Offsite Ads sale, newer shop rate (15%)</option>
+        </select>
+      </div>
+      <div><label for="fxPct">Currency Conversion Fee (%)</label><input id="fxPct" type="number" step="0.1" min="0" max="20" value="0"></div>
+    </div>
+    <p class="small">Fee fields start with example values. Etsy payment processing rates vary by seller country and fees change over time, so copy the rates from your own Etsy payment account.</p>
+    <div class="btn-group">
+      <button type="button" class="btn-sm" data-preset="handmade">Handmade physical item</button>
+      <button type="button" class="btn-sm" data-preset="digital">Digital download</button>
+      <button type="button" class="btn-sm" data-preset="pod">Print-on-demand shirt</button>
+      <button type="button" class="btn-sm" data-preset="sale">30% off sale + Offsite Ads</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Profit per Order</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Order Revenue</div><div class="k-val" id="outRevenue">$0.00</div><div class="k-sub" id="outDiscount">No discount</div></div>
+      <div class="kpi"><div class="k-label">Total Etsy Fees</div><div class="k-val" id="outFees">$0.00</div><div class="k-sub" id="outFeeShare">0% of revenue</div></div>
+      <div class="kpi"><div class="k-label">Net Profit / Order</div><div class="k-val" id="outProfit">$0.00</div><div class="k-sub" id="outProfitItem">Per item: $0.00</div></div>
+      <div class="kpi"><div class="k-label">Profit Margin</div><div class="k-val" id="outMargin">0%</div><div class="k-sub" id="outPayout">Payout after fees: $0.00</div></div>
+    </div>
+    <div class="warnbox" id="beBox">
+      <strong>Break-Even Item Price:</strong> <span id="outBreakEven"></span>
+    </div>
+
+    <div class="result-cta" id="resultCta">
+      <p id="resultCtaText">Use this order profit to plan the next price change.</p>
+      <p><a class="btn primary" id="resultCtaLink" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=tool&amp;utm_campaign=etsy-fee-profit-calculator&amp;utm_content=result-card" rel="noopener">Open E-Commerce Profit &amp; CRO Kit →</a> <a class="btn" href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=tool&amp;utm_campaign=etsy-fee-profit-calculator&amp;utm_content=result-card" rel="noopener">ShopSpy Pro for Shopify stores ($19) →</a></p>
+    </div>
+    <div class="table-wrap" aria-label="Fee and cost breakdown">
+      <table>
+        <thead><tr><th>Line Item</th><th>Per Order ($)</th><th>% of Revenue</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-top:20px">
+  <h2>3. Sale Discount Sensitivity</h2>
+  <p class="small">Net profit per order and margin at 0%, 10%, 20% and 30% off, using your current costs, fees and Offsite Ads setting. Use it before you join an Etsy sitewide sale.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Discount</th><th>Order Revenue</th><th>Total Etsy Fees</th><th>Net Profit</th><th>Margin</th></tr></thead>
+      <tbody id="discountBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<aside class="cta">
+  <h2>Selling on Etsy and Shopify? Track Profit Across Every SKU</h2>
+  <p>This calculator prices one sale at a time. The <strong>E-Commerce Profit &amp; CRO Command Kit ($19 one-time)</strong> adds a multi-SKU profit spreadsheet, a break-even ROAS tracker and a 40-point conversion rate optimization scorecard, so you can see which products actually make money. No monthly subscription.</p>
+  <div class="row" style="justify-content:flex-start">
+    <a class="btn primary" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=etsy-fee-profit" rel="noopener">Get E-Commerce Profit &amp; CRO Kit ($19) →</a>
+    <a class="btn" href="/tools/shopify-profit-margin-calculator/">Shopify Margin Calculator</a>
+    <a class="btn" href="/tools/shopify-discount-returns-profit/">Discount &amp; Returns Calculator</a>
+  </div>
+</aside>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>Which fees does this Etsy profit calculator include?</summary><p>Listing fee (per item sold when the listing renews after a sale), transaction fee on item price plus shipping and gift wrap, payment processing percentage plus fixed fee, optional Offsite Ads fee, and optional currency conversion. Every rate is editable because Etsy fees vary by seller country and change over time.</p></details>
+  <details><summary>How is the break-even item price calculated?</summary><p>It solves for the item price where net profit per order equals zero after your sale discount, all percentage fees, fixed fees, item cost, shipping and packaging, and ad spend. If percentage fees reach 100% of revenue, no price can break even.</p></details>
+  <details><summary>Why are the default fee rates only examples?</summary><p>Etsy sets different payment processing rates by country and updates its fees from time to time. Check the fees in your own Etsy payment account or Etsy's official Fees &amp; Payments Policy before you set prices.</p></details>
+  <details><summary>Is my shop data uploaded anywhere?</summary><p>No. Every calculation runs locally in your browser with no backend requests and no tracking of your numbers.</p></details>
+</section>
+
+<section aria-label="Related Tools">
+  <h2>More Free Tools</h2>
+  <div class="grid">
+    <article class="card"><h3><a href="/tools/shopify-profit-margin-calculator/">Shopify Margin &amp; Price-Drop Simulator</a></h3><p>True net margin after COGS, fees, shipping, ads and refunds, plus a competitor price-drop simulator.</p></article>
+    <article class="card"><h3><a href="/tools/shopify-discount-returns-profit/">Shopify Discount &amp; Returns Profit Calculator</a></h3><p>See true net profit and break-even ROAS after promo codes and returns.</p></article>
+    <article class="card"><h3><a href="https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/">Subscription Leak &amp; Annual Savings Calculator</a></h3><p>Find recurring subscriptions to keep, cut or downgrade.</p></article>
+  </div>
+</section>
+<nav class="card" aria-label="Related tools" style="margin-top:20px"><h2 style="margin-top:0">Related free tools</h2><p><a href="/tools/print-on-demand-profit-calculator/">Print-on-Demand Profit Calculator</a> · <a href="/tools/shopify-profit-margin-calculator/">Shopify Profit Margin Calculator</a> · <a href="/tools/shopify-discount-returns-profit/">Shopify Discount &amp; Returns Profit Calculator</a> · <a href="/tariff-calculator/">Taiwan Tariff &amp; Landed Cost Calculator</a> · <a href="/compare/funnel-stack-cost/">Funnel &amp; email stack cost comparison</a> · <a href="/tools/">All free tools</a></p></nav>
+</main>
+
+<section class="card" aria-label="Sales funnel recommendation" style="margin-top:20px">
+  <h2>Selling digital downloads or a course beyond Etsy?</h2>
+  <p>If you want your own funnel and email list instead of relying only on marketplace traffic, Systeme.io combines funnels, email and checkout, and it has a free plan.</p>
+  <p class="small">Affiliate disclosure: the link below is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p>
+  <p><a class="btn" href="https://systeme.io/?sa=sa028955283318883b9a89ff2f73705fdb0f258a6f" rel="sponsored noopener noreferrer" target="_blank">See Systeme.io →</a> · <a href="https://kentsmallt.github.io/ai-creator-tools/systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Compare annual stack cost</a></p>
+</section>
+
+<section class="card next-tools" aria-label="Next tools">
+  <h2>Next tools</h2>
+  <ul>
+    <li><a href="/tools/print-on-demand-profit-calculator/">Print-on-Demand Profit Calculator</a></li>
+    <li><a href="/tariff-calculator/">US/EU tariff and landed-cost calculator</a></li>
+    <li><a href="https://kentsmallt.github.io/ai-creator-tools/systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Funnel and email stack cost calculator</a></li>
+  </ul>
+</section>
+<footer>Free, 100% client-side tools: nothing you type or paste leaves your browser. · <a href="/tools/">All free tools</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a> · <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad store</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function fmtUsd(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2); }
+  function fmtPct(v) { return (isFinite(v) ? v.toFixed(1) : "0.0") + "%"; }
+
+  function readInputs() {
+    return {
+      price: num("price"),
+      qty: Math.max(1, Math.round(num("qty")) || 1),
+      shipCharged: num("shipCharged"),
+      giftWrap: num("giftWrap"),
+      discountPct: Math.min(num("discountPct"), 95),
+      itemCost: num("itemCost"),
+      shipCost: num("shipCost"),
+      adCost: num("adCost"),
+      listingFee: num("listingFee"),
+      txnPct: num("txnPct") / 100,
+      procPct: num("procPct") / 100,
+      procFixed: num("procFixed"),
+      offsitePct: (parseFloat(document.getElementById("offsitePct").value) || 0) / 100,
+      fxPct: num("fxPct") / 100
+    };
+  }
+
+  function calc(p, discPct) {
+    var d = Math.min(discPct, 95) / 100;
+    var itemRev = p.price * p.qty * (1 - d);
+    var revenue = itemRev + p.shipCharged + p.giftWrap;
+    var listing = p.listingFee * p.qty;
+    var txn = p.txnPct * revenue;
+    var proc = revenue > 0 ? p.procPct * revenue + p.procFixed : 0;
+    var offsite = p.offsitePct * revenue;
+    var fx = p.fxPct * revenue;
+    var fees = listing + txn + proc + offsite + fx;
+    var costs = p.itemCost * p.qty + p.shipCost + p.adCost;
+    var profit = revenue - fees - costs;
+    return { itemRev: itemRev, revenue: revenue, listing: listing, txn: txn, proc: proc, offsite: offsite, fx: fx,
+      fees: fees, costs: costs, profit: profit, margin: revenue > 0 ? profit / revenue * 100 : 0 };
+  }
+
+  function breakEvenPrice(p) {
+    // profit = 0: revenue * (1 - pctFees) - fixedFees - costs = 0
+    var pct = p.txnPct + p.procPct + p.offsitePct + p.fxPct;
+    if (pct >= 1) return Infinity;
+    var fixed = p.listingFee * p.qty + (p.procFixed) + p.itemCost * p.qty + p.shipCost + p.adCost;
+    var revenueNeeded = fixed / (1 - pct);
+    var itemRevNeeded = revenueNeeded - p.shipCharged - p.giftWrap;
+    var d = Math.min(p.discountPct, 95) / 100;
+    var price = itemRevNeeded / (p.qty * (1 - d));
+    return Math.max(0, price);
+  }
+
+  function render() {
+    var p = readInputs();
+    var c = calc(p, p.discountPct);
+    document.getElementById("outRevenue").textContent = fmtUsd(c.revenue);
+    document.getElementById("outDiscount").textContent = p.discountPct > 0 ? p.discountPct.toFixed(1) + "% off item price" : "No discount";
+    document.getElementById("outFees").textContent = fmtUsd(c.fees);
+    document.getElementById("outFeeShare").textContent = (c.revenue > 0 ? (c.fees / c.revenue * 100).toFixed(1) : "0.0") + "% of revenue";
+    var pr = document.getElementById("outProfit");
+    pr.textContent = fmtUsd(c.profit);
+    pr.className = "k-val " + (c.profit >= 0 ? "ok" : "bad");
+    document.getElementById("outProfitItem").textContent = "Per item: " + fmtUsd(c.profit / p.qty);
+    var m = document.getElementById("outMargin");
+    m.textContent = fmtPct(c.margin);
+    m.className = "k-val " + (c.margin >= 20 ? "ok" : (c.margin < 0 ? "bad" : ""));
+    document.getElementById("outPayout").textContent = "Payout after fees: " + fmtUsd(c.revenue - c.fees);
+
+    var be = breakEvenPrice(p);
+    var beEl = document.getElementById("outBreakEven");
+    if (!isFinite(be)) {
+      beEl.textContent = "Percentage fees reach 100% of revenue, so no price breaks even.";
+    } else {
+      var diff = p.price - be;
+      beEl.textContent = fmtUsd(be) + " per item" + (p.discountPct > 0 ? " (before your " + p.discountPct.toFixed(1) + "% discount)" : "") +
+        ". Your price of " + fmtUsd(p.price) + " is " + fmtUsd(Math.abs(diff)) + (diff >= 0 ? " above" : " below") + " break-even.";
+    }
+
+    var rows = [
+      ["Order Revenue", c.revenue],
+      ["Listing Fee", -c.listing],
+      ["Transaction Fee", -c.txn],
+      ["Payment Processing", -c.proc],
+      ["Offsite Ads Fee", -c.offsite],
+      ["Currency Conversion", -c.fx],
+      ["Item Cost", -p.itemCost * p.qty],
+      ["Shipping Label + Packaging", -p.shipCost],
+      ["Ad Spend", -p.adCost],
+      ["Net Profit / Order", c.profit]
+    ];
+    document.getElementById("breakdownBody").innerHTML = rows.map(function (r, i) {
+      if ((r[0] === "Offsite Ads Fee" || r[0] === "Currency Conversion" || r[0] === "Ad Spend") && r[1] === 0) return "";
+      var share = c.revenue > 0 ? r[1] / c.revenue * 100 : 0;
+      var last = i === rows.length - 1;
+      var cls = last ? (r[1] >= 0 ? "ok" : "bad") : "";
+      var tag = last ? "strong" : "span";
+      return "<tr><td><" + tag + ">" + r[0] + "</" + tag + "></td><td class='" + cls + "'><" + tag + ">" + fmtUsd(r[1]) + "</" + tag + "></td><td>" + fmtPct(share) + "</td></tr>";
+    }).join("");
+
+    document.getElementById("discountBody").innerHTML = [0, 10, 20, 30].map(function (dd) {
+      var s = calc(p, dd);
+      var cls = s.profit >= 0 ? "ok" : "bad";
+      var mark = Math.abs(dd - p.discountPct) < 0.001 ? " (current)" : "";
+      return "<tr><td><strong>" + dd + "% off" + mark + "</strong></td><td>" + fmtUsd(s.revenue) + "</td><td>" + fmtUsd(s.fees) + "</td><td><strong class='" + cls + "'>" + fmtUsd(s.profit) + "</strong></td><td>" + fmtPct(s.margin) + "</td></tr>";
+    }).join("");
+  }
+
+  var presets = {
+    handmade: { price: 32, qty: 1, shipCharged: 5, giftWrap: 0, discountPct: 0, itemCost: 9, shipCost: 5.5, adCost: 0, listingFee: 0.20, txnPct: 6.5, procPct: 3, procFixed: 0.25, offsitePct: "0", fxPct: 0 },
+    digital:  { price: 8, qty: 1, shipCharged: 0, giftWrap: 0, discountPct: 0, itemCost: 0, shipCost: 0, adCost: 0, listingFee: 0.20, txnPct: 6.5, procPct: 3, procFixed: 0.25, offsitePct: "0", fxPct: 0 },
+    pod:      { price: 26, qty: 1, shipCharged: 4.5, giftWrap: 0, discountPct: 0, itemCost: 13.5, shipCost: 4.5, adCost: 1.5, listingFee: 0.20, txnPct: 6.5, procPct: 3, procFixed: 0.25, offsitePct: "0", fxPct: 0 },
+    sale:     { price: 45, qty: 1, shipCharged: 0, giftWrap: 0, discountPct: 30, itemCost: 12, shipCost: 6, adCost: 0, listingFee: 0.20, txnPct: 6.5, procPct: 3, procFixed: 0.25, offsitePct: "15", fxPct: 0 }
+  };
+  document.querySelectorAll("input, select").forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  document.querySelectorAll("button[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pr = presets[btn.getAttribute("data-preset")];
+      if (!pr) return;
+      Object.keys(pr).forEach(function (k) { document.getElementById(k).value = pr[k]; });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+<aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+
+<script>
+(function () {
+  var profit = document.getElementById("outProfit");
+  var text = document.getElementById("resultCtaText");
+  var link = document.getElementById("resultCtaLink");
+  if (!profit || !text || !link) return;
+  function sync() {
+    var v = (profit.textContent || "").trim();
+    text.textContent = "This order's net profit is " + v + ". Use the kit to track fees, discounts and the next price change.";
+    link.textContent = "Plan around " + v + " profit per order →";
+  }
+  new MutationObserver(sync).observe(profit, { childList: true, subtree: true, characterData: true });
+  sync();
+})();
+</script>
+</body>
+</html>

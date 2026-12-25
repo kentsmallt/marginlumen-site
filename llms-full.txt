@@ -1,0 +1,155 @@
+# MarginLumen
+
+> Agent-First Security Posture Auditing, E-Commerce Compliance & Cross-Border Margin Intelligence. Deterministic, machine-readable pre-checks that autonomous AI agents can call and pay for per event before they deploy, buy, import or integrate.
+
+> Status: marginlumen.com is live and serves this discovery file, the landing page and the agent manifests. Live execution currently routes through our 5 public Apify Pay-Per-Event Actors at https://apify.com/0xnut6, while the direct /api/v1/* Cloudflare Worker endpoints on marginlumen.com are rolling out. All apify.com, kentsmallt.github.io and nutty230.gumroad.com links listed here were verified live (HTTP 200) on 2026-12-25.
+
+MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas, explicit pass/fail gates, paid API access with a Gumroad license key sent as the X-API-Key header, plus Apify Pay-Per-Event Actors, and a strict passive, read-only, authorization-required safety policy.
+
+## Machine-Readable Endpoints (marginlumen.com, direct /api/v1/* rolling out)
+
+- [Passive Security Posture Pre-Check API](https://marginlumen.com/api/v1/security/posture-audit): POST. Accepts an authorized `url`, `domain`, `mcp_config` or `repo_snapshot`; returns deterministic JSON Schema v1.0.0 (`schema_version`, `risk_score` 0-100, `grade` A-F, `pass_fail` PASS/WARN/FAIL, `recommended_action` PROCEED/PROCEED_WITH_CAUTION/BLOCK_AND_REMEDIATE, `summary_counts`, `scorecard`, `findings[]`). Passive, read-only, authorized targets only. Paid calls: Gumroad license key as X-API-Key; free with ?preview=true.
+- [Shopify ADA / WCAG Accessibility Pre-Audit API](https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit): POST. Deterministic WCAG 2.1 AA violation and ADA risk report for a public Shopify storefront, with Liquid/HTML fix snippets. Paid calls: Gumroad license key as X-API-Key; free with ?preview=true.
+- [Taiwan Cross-Border Tariff & Landed Cost Calculator API](https://marginlumen.com/api/v1/trade/tw-tariff-calc): POST. HS-code duty, commodity tax, 5% business tax, NT$2,000 low-value de minimis threshold (half-year 6-release limit) and landed margin breakdown. Paid calls: Gumroad license key as X-API-Key; free with ?preview=true.
+- [Tool Catalog API](https://marginlumen.com/api/v1/catalog/tools): GET. Machine-readable list of MarginLumen APIs, Apify Actors, free web tools and Gumroad kits.
+- [Health](https://marginlumen.com/api/v1/health): GET. Service status and schema versions.
+
+## Agent Discovery Files
+
+- [OpenAPI 3.1.0 specification](https://marginlumen.com/openapi.json): Full request/response schemas, examples and 400/401/402/429 errors.
+- [Agent discovery manifest](https://marginlumen.com/agents.json): Provider, capabilities, pricing, rate limits, auth and safety policy.
+- [Well-known agent manifest](https://marginlumen.com/.well-known/agent.json): Identical copy of agents.json.
+- [llms-full.txt](https://marginlumen.com/llms-full.txt): Expanded descriptions, schema fields and full catalog.
+
+## Free Tools on marginlumen.com (client-side, no signup)
+
+- [All free tools](https://marginlumen.com/tools/): Directory of the free MarginLumen calculators and developer tools.
+- [Shopify Profit Margin Calculator](https://marginlumen.com/tools/shopify-profit-margin-calculator/): True net profit per order after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation.
+- [Shopify Discount & Returns Profit Calculator](https://marginlumen.com/tools/shopify-discount-returns-profit/): True net profit, margin erosion and break-even ROAS after promo codes and returns.
+- [Etsy Fee & Profit Calculator](https://marginlumen.com/tools/etsy-fee-profit-calculator/): Etsy fees, net profit per sale, margin and break-even item price.
+- [Print-on-Demand Profit Calculator](https://marginlumen.com/tools/print-on-demand-profit-calculator/): POD profit, margin, break-even retail price and target-margin price.
+- [MCP Config Security Checker](https://marginlumen.com/tools/mcp-config-security-checker/): In-browser mcp.json risk score, findings and hardened config.
+- [llms.txt Generator](https://marginlumen.com/tools/llms-txt-generator/): Generates llms.txt, AI-crawler robots.txt rules and JSON-LD.
+- [Taiwan Tariff & Landed Cost Calculator](https://marginlumen.com/tariff-calculator/): Landed cost, duty and recall lookup for cross-border sellers.
+- [Funnel & Email Stack Cost Comparison](https://marginlumen.com/compare/funnel-stack-cost/): Systeme.io, Kajabi, ClickFunnels and Kit list prices checked 2026-12-25. Contains a disclosed affiliate link.
+
+## Developers, API Access & Contact
+
+- [Developer & API page](https://marginlumen.com/developers/): Free `?preview=true` preview; paid calls use a Gumroad license key in the `X-API-Key` header. Apify Pay-Per-Event Actors are the execution layer for agents on Apify.
+- [Contact](https://marginlumen.com/contact/): support@marginlumen.com, partners@marginlumen.com, GitHub issues fallback.
+- [Terms of Service](https://marginlumen.com/terms/)
+- [Refund Policy](https://marginlumen.com/refund/)
+- [Privacy Policy](https://marginlumen.com/privacy/)
+- [ShopSpy Privacy Policy](https://marginlumen.com/privacy/shopspy/): Local-only processing, public /products.json request, Gumroad license verification, no telemetry.
+- [CleanClip Privacy Policy](https://marginlumen.com/privacy/cleanclip/): Local Markdown conversion, Notion API only when you save, Gumroad license verification, no telemetry.
+
+## Apify Pay-Per-Event Actors (live, 0xnut6)
+
+- [MCP Config Security & Prompt-Injection Auditor (mcp.json)](https://apify.com/0xnut6/apify-mcp-security-auditor): Audits MCP client configs for tool poisoning, prompt injection, leaked secrets and unpinned npx packages. Pay-Per-Event USD 0.001 per `audit-result` event (FREE tier).
+- [AI Search & GEO Readiness Auditor (llms.txt & AI Crawlers)](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor): Checks llms.txt, robots.txt AI-crawler rules, structured data and prompt-injection exposure. Pay-Per-Event USD 0.0005 per `audit-result` event (FREE tier).
+- [Shopify Store Pricing, Catalog & App Stack Intel ($1 / 1K)](https://apify.com/0xnut6/apify-shopify-store-intel): Extracts Shopify storefront prices, catalog samples and app/tech stack signals. Pay-Per-Event USD 0.001 per `extract-store` event (FREE tier).
+- [Website Tech Stack, Pricing & Contact Email Extractor API](https://apify.com/0xnut6/apify-website-tech-contact-extractor): Extracts website tech stack, public pricing signals and published contact emails. Pay-Per-Event USD 0.001 per `extract-result` event (FREE tier).
+- [Bulk Email MX, SPF & DMARC Verifier — $0.50 / 1K (No SMTP)](https://apify.com/0xnut6/apify-email-mx-verifier): Bulk email/domain verification via MX, SPF, DMARC, disposable-domain and typo checks (no SMTP probing). Pay-Per-Event USD 0.0005 per `verify-result` event (FREE tier).
+- [0xnut6 on Apify](https://apify.com/0xnut6): Actor profile.
+
+## Free Browser Micro-Tools (live, kentsmallt.github.io/ai-creator-tools)
+
+- [AI Creator Tools Hub](https://kentsmallt.github.io/ai-creator-tools/): Free, client-side tools; no sign-up, no uploads.
+- [llms.txt & AI-Readiness Generator](https://kentsmallt.github.io/ai-creator-tools/llms-txt-generator/): Generate llms.txt, robots.txt rules for AI crawlers (GPTBot, ClaudeBot, PerplexityBot) and Organization/WebSite JSON-LD.
+- [mcp.json Security Linter](https://kentsmallt.github.io/ai-creator-tools/mcp-security-linter/): Score Claude Desktop / Cursor MCP configs for hardcoded secrets, unpinned npx packages, broad filesystem or shell access and HTTP endpoints.
+- [Shorts 9:16 Safe-Zone Checker + SRT Cleaner](https://kentsmallt.github.io/ai-creator-tools/shorts-safezone-srt/): Preview TikTok, YouTube Shorts and Reels UI danger zones and clean SRT/VTT captions for mobile.
+- [Ecommerce Margin & Price-Drop Calculator](https://kentsmallt.github.io/ai-creator-tools/shopify-margin-calc/): Net margin after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation.
+- [Shopify Discount & Returns True Net Profit Calculator](https://kentsmallt.github.io/ai-creator-tools/shopify-discount-returns-profit/): Calculate true Shopify net profit, break-even ROAS, and margin erosion after promo codes, COGS, fees, and non-recoverable return costs.
+- [SRT Subtitle Time Shifter & FPS Drift Fixer](https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/): Shift .srt timestamps by exact milliseconds or seconds and fix 23.976/24/25/29.97/30 FPS drift 100% locally in your browser.
+- [OpusClip Alternative Comparison (2026)](https://kentsmallt.github.io/ai-creator-tools/opusclip-alternative/): Honest December 2026 comparison of OpusClip ($5-$29/mo) vs. local open-source FFmpeg Shorts Studio MCP with a 12-month cost calculator.
+- [Notion Web Clipper Alternative + HTML-to-Markdown Cleaner](https://kentsmallt.github.io/ai-creator-tools/notion-web-clipper-alternative/): Honest Notion Web Clipper alternative comparison plus a free browser-based HTML to clean Markdown converter.
+- [SPF & DMARC DNS Record Generator + Validator](https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/): Build SPF and DMARC TXT records with a live RFC 7208 10-DNS-lookup counter and syntax checker.
+- [SRT to WebVTT (.vtt) & Clean Transcript (.txt) Converter](https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/): Convert local .srt subtitle files to WebVTT and plain-text transcripts with HTML/ASS tag stripping and paragraph merging.
+- [2026–2027 US Freelance Quarterly Tax & Safe-Harbor Calculator](https://kentsmallt.github.io/ai-creator-tools/freelance-quarterly-tax-calculator/): Estimate Self-Employment tax, federal and state taxes, and 90% vs 100%/110% IRS Safe-Harbor quarterly minimums.
+- [Apify Pay-Per-Event MCP vs Monthly SaaS Cost Calculator](https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/): Honest cost comparison of $0.0005–$0.0010/event Apify MCP Actors against monthly SaaS subscriptions with break-even math.
+- [2027 Subscription Leak & Annual Savings Calculator](https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/): Audit recurring monthly/annual subscriptions with Keep/Cut/Downgrade toggles, 5-year 7% compound opportunity cost, and a Cancel Checklist.
+- [Debt Snowball vs Avalanche Payoff Calculator](https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/): Month-by-month amortization comparison of smallest-balance-first vs highest-APR-first debt payoff timelines and exact interest saved.
+- [TikTok & YouTube Shorts Caption CPS & Hook Checker](https://kentsmallt.github.io/ai-creator-tools/tiktok-youtube-caption-checker/): Measure caption Characters Per Second (CPS), first-3-second hook strength, filler openers, and 9:16 mobile line-wrap limits.
+- [2027 Creator & UGC Sponsorship Rate & Usage Rights Calculator](https://kentsmallt.github.io/ai-creator-tools/sponsorship-rate-calculator/): Calculate creator and UGC sponsorship floor, market, and +20% anchor quotes with itemized paid usage rights, Spark Ads whitelisting, and category exclusivity.
+- [Etsy Fee & Profit Calculator + Break-Even Price](https://kentsmallt.github.io/ai-creator-tools/etsy-fee-profit-calculator/): Etsy listing, transaction, payment processing and Offsite Ads fees per sale, net profit and margin, break-even item price, and discount sensitivity for handmade, POD and digital sellers.
+- [Print-on-Demand Profit & Pricing Calculator](https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/): POD profit and margin per order after base cost, provider shipping, channel, payment and ad fees, with break-even price and target-margin price.
+- [Rental Property & Airbnb P&L Calculator](https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/): NOI, monthly cash flow, cap rate, cash-on-cash return, DSCR, mortgage payment and break-even occupancy for long-term and short-term rentals.
+- [ATS Resume Keyword Match & Gap Checker](https://kentsmallt.github.io/ai-creator-tools/ats-resume-keyword-checker/): Browser-only resume vs job description keyword match score, missing keywords, key phrases, quantified metrics and action-verb checks.
+- [台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢](https://kentsmallt.github.io/ai-creator-tools/us-eu-tariff-cpsc-calculator/): Bilingual landed-cost calculator for Taiwan sellers shipping to the US and EU, plus a US CPSC recall lookup. Affiliate slot left empty.
+- [美國小額關稅：中華郵政 vs 快遞](https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/): Traditional Chinese guide comparing Chunghwa Post and courier charges after the US $800 de minimis suspension.
+- [歐盟 €3 關稅新制](https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/): Traditional Chinese guide to the EU €3 per declaration line duty from 2026-07-01.
+
+## Live Free Web Tool on marginlumen.com
+
+- [US/EU Tariff & CPSC Recall Calculator](https://marginlumen.com/tariff-calculator/): Bilingual (EN/ZH-TW) landed-cost, US de minimis, EU €3 customs duty and US CPSC recall lookup calculator running 100% client-side on marginlumen.com.
+
+## Pro Kits & Chrome Extension Licenses on Gumroad (live, verified HTTP 200)
+
+- [ShopSpy Shopify Inspector Pro — Lifetime License](https://nutty230.gumroad.com/l/shopspy-shopify-pro): USD 19 - Unlimited Shopify store theme, app and unit-profit ROAS inspection + CSV export in Chrome.
+- [CleanClip Markdown & Notion Clipper Pro — Lifetime License](https://nutty230.gumroad.com/l/cleanclip-notion-pro): USD 19 - Unlimited clean Markdown and Notion database web clipping with offline retry queue.
+- [ProLoop 30 — Seamless 1080p Commercial Motion Backgrounds Pack](https://nutty230.gumroad.com/l/proloop-30-motion-pack): USD 19 - 30 seamless 1080p commercial motion backgrounds for video creators and SaaS demos.
+- [E-Commerce Profit & CRO Command Kit](https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit): USD 19 - Shopify & DTC net-margin simulator after ads/discounts/returns + 40-point CRO scorecard.
+- [SecretSweep CI Kit v1.0](https://nutty230.gumroad.com/l/secretsweep-ci-kit): USD 29 - Zero-dependency secret, API-key & PII leak scanner + git history forensics.
+- [MCP Guard Kit](https://nutty230.gumroad.com/l/mcp-guard-kit): USD 19 - Local MCP server security, tool-poisoning & secret-leak scanner.
+- [AgentCost Guard Kit](https://nutty230.gumroad.com/l/agentcost-guard-kit): USD 19 - Local cost & prompt-cache audit for Claude Code and Codex CLI.
+- [ViralMotion Pro v1.0](https://nutty230.gumroad.com/l/viralmotion-pro): USD 19 - 30 seamless 9:16 vertical creator B-roll loops (60fps) + 20 mastered transition SFX.
+- [Shorts Studio MCP Pro](https://nutty230.gumroad.com/l/shorts-studio-mcp-pro): USD 29 - Local FFmpeg auto-edit MCP server, CLI, 12 presets & n8n pipeline.
+- [2026 Solopreneur AI Automation Vault](https://nutty230.gumroad.com/l/solopreneur-ai-automation-vault): USD 24 - n8n workflows, Python CLIs & token-budget ROI studio.
+- [RivalBrief Pro](https://nutty230.gumroad.com/l/rivalbrief-pro): USD 9 - Automated SaaS competitor battlecard & pricing teardown kit.
+- [PolyEdge Pro](https://nutty230.gumroad.com/l/polyedge-pro): USD 15 - Live Polymarket spread, vig & NegRisk arbitrage Chrome extension.
+- [All-Access AI DevSecOps Pro Bundle](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle): USD 79 - All 7 Pro suites in one bundle (save USD 124).
+- [Full Gumroad Storefront](https://nutty230.gumroad.com/): All MarginLumen / 0xnut6 kits and licenses.
+
+
+## Safety & Authorization Policy
+
+- Security checks are passive and read-only: no exploitation, no intrusive probing, no writes.
+- Callers must own the target or hold explicit authorization to assess it (`authorization_confirmed: true`).
+- Secrets appearing in evidence are redacted. Reports are technical diagnostics, not legal, tax or customs advice.
+
+
+## Security Posture Report — JSON Schema v1.0.0 Fields
+
+| Field | Type | Notes |
+|---|---|---|
+| `schema_version` | string | Always `1.0.0` |
+| `target_name` | string | Echo of request `target_name` |
+| `audited_at_utc` | string | UTC timestamp `YYYY-MM-DDTHH:MM:SSZ` |
+| `target_url` | string or null | Audited URL if supplied |
+| `target_repo` | string or null | Repo label if supplied |
+| `risk_score` | integer | 0-100, sum of severity weights capped at 100 |
+| `grade` | string | A (<=10), B (<=25), C (<=50), D (<=75), F (>75) |
+| `pass_fail` | string | FAIL if any CRITICAL/HIGH or score > 40; WARN if score > 15 or any MEDIUM; else PASS |
+| `recommended_action` | string | PROCEED, PROCEED_WITH_CAUTION, BLOCK_AND_REMEDIATE |
+| `summary_counts` | object | CRITICAL, HIGH, MEDIUM, LOW, INFO, PASS counts |
+| `scorecard` | object | Audit domain -> RED / AMBER / GREEN |
+| `findings[]` | array | `id`, `domain`, `severity`, `title`, `evidence`, `remediation`, `location` |
+
+Example gate logic for agents: call the pre-check, then continue only if `recommended_action` is `PROCEED`; ask a human if `PROCEED_WITH_CAUTION`; stop and remediate if `BLOCK_AND_REMEDIATE`.
+
+## Shopify ADA Report Fields
+
+`meta` (tool, version, scanned_at_utc, url, domain, disclaimer), `shopify` (is_shopify, confidence, signals, theme_name), `overlays_detected[]`, `summary` (ada_risk_score 0-100, risk_tier LOW/MODERATE/HIGH/CRITICAL, failed_rules, passed_rules, total_violation_instances, severity_counts CRITICAL/SERIOUS/MODERATE/MINOR), `findings[]` (rule_id, wcag, level, title, severity, impact, count, examples, fix), `passed_checks[]`.
+
+## Taiwan Import Tariff Rules Used
+
+- Customs value = goods value + international freight + insurance.
+- Express/postal consignments with customs value <= NT$2,000: exempt from duty and Customs-collected business tax and commodity tax, unless the same taxpayer already had more than 6 low-value duty-free releases in the current half-year (Jan-Jun / Jul-Dec, reset on 1 Jan and 1 Jul), or the goods are tobacco, alcohol or tariff-quota agricultural products.
+- Import duty = customs value x duty rate. Commodity tax = (customs value + duty) x commodity tax rate. Business tax = (customs value + duty + commodity tax) x 5%.
+- Planning estimate only; not a customs ruling.
+
+## API Access (Gumroad license key)
+
+1. Call a paid endpoint with `?preview=true` for a free redacted schema preview.
+2. Buy a MarginLumen kit on Gumroad (for example SecretSweep CI Kit, USD 29, or the AI DevSecOps Pro Bundle, USD 79) and send the license key in the `X-API-Key` header.
+3. Agents on Apify can instead run the Pay-Per-Event Actors listed above. Health and catalog endpoints are free.
+4. Without a valid key, a paid endpoint returns HTTP 402 with a JSON message pointing to the license-key flow. See https://marginlumen.com/developers/.
+
+## Optional
+
+- [DevSecOps & AI Agent Kits](https://kentsmallt.github.io/devsecops-kits/): Free client-side AI security, GEO, and GTM browser micro-tools.
+- [6 Business & Creator Calculators](https://kentsmallt.github.io/devsecops-kits/kits/): E-commerce profit & CRO, SaaS churn, agency pricing, B2B outreach, creator monetization, and solopreneur AI vault calculators.
+- [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/): Local Python FFmpeg MCP server for 9:16 Shorts/TikTok/Reels automation.
+- [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page comparison and Markdown battlecard generator.
+- [Apify n8n Automation Templates](https://kentsmallt.github.io/apify-n8n-templates/): Five free, ready-to-import n8n JSON workflows for 0xnut6 Pay-Per-Event Apify Actors.
+- [Source repository](https://github.com/kentsmallt/ai-creator-tools): Free tools hub source.

@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_type": "agent-discovery",
+  "status": "live",
+  "status_note": "marginlumen.com is live and serves this manifest, llms.txt, openapi.json and the landing page. Live execution currently routes through the 5 public Apify Pay-Per-Event Actors listed under live_properties, while the direct /api/v1/* Cloudflare Worker endpoints on marginlumen.com are rolling out.",
+  "provider": {
+    "name": "MarginLumen",
+    "url": "https://marginlumen.com/",
+    "description": "Agent-first security posture auditing, e-commerce compliance and cross-border margin intelligence for autonomous AI agents and human operators.",
+    "contact_url": "https://kentsmallt.github.io/ai-creator-tools/",
+    "contact_email": "support@marginlumen.com",
+    "contact_page": "https://marginlumen.com/contact/"
+  },
+  "openapi_url": "https://marginlumen.com/openapi.json",
+  "llms_txt_url": "https://marginlumen.com/llms.txt",
+  "llms_full_txt_url": "https://marginlumen.com/llms-full.txt",
+  "protocols": [
+    "https+json",
+    "openapi-3.1",
+    "gumroad-license-key (X-API-Key)",
+    "mcp (planned: marginlumen-sec-gate)",
+    "apify-pay-per-event"
+  ],
+  "capabilities": [
+    {
+      "id": "security.posture_audit",
+      "name": "Passive Security Posture Pre-Check",
+      "method": "POST",
+      "endpoint": "https://marginlumen.com/api/v1/security/posture-audit",
+      "inputs": [
+        "url",
+        "domain",
+        "mcp_config",
+        "repo_snapshot"
+      ],
+      "output_schema": "SecurityPostureAuditReport",
+      "output_schema_version": "1.0.0",
+      "decision_fields": [
+        "risk_score",
+        "grade",
+        "pass_fail",
+        "recommended_action"
+      ],
+      "price_usd_planned": 0.02,
+      "status": "rolling_out"
+    },
+    {
+      "id": "ecommerce.shopify_ada_audit",
+      "name": "Shopify ADA / WCAG 2.1 AA Accessibility Pre-Audit",
+      "method": "POST",
+      "endpoint": "https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit",
+      "inputs": [
+        "url"
+      ],
+      "output_schema": "ShopifyAdaAuditReport",
+      "output_schema_version": "1.0.0",
+      "price_usd_planned": 0.02,
+      "status": "rolling_out"
+    },
+    {
+      "id": "trade.tw_tariff_calc",
+      "name": "Taiwan Cross-Border Tariff & Landed Cost Calculator",
+      "method": "POST",
+      "endpoint": "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
+      "inputs": [
+        "hs_code",
+        "goods_value",
+        "currency",
+        "duty_rate_pct"
+      ],
+      "output_schema": "TwTariffCalcResponse",
+      "output_schema_version": "1.0.0",
+      "price_usd_planned": 0.01,
+      "status": "rolling_out"
+    },
+    {
+      "id": "catalog.tools",
+      "name": "Tool Catalog",
+      "method": "GET",
+      "endpoint": "https://marginlumen.com/api/v1/catalog/tools",
+      "output_schema": "CatalogResponse",
+      "price_usd_planned": 0,
+      "status": "rolling_out"
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "method": "GET",
+      "endpoint": "https://marginlumen.com/api/v1/health",
+      "output_schema": "HealthResponse",
+      "price_usd_planned": 0,
+      "status": "rolling_out"
+    }
+  ],
+  "live_properties": {
+    "apify_actors": [
+      {
+        "id": "0xnut6/apify-mcp-security-auditor",
+        "url": "https://apify.com/0xnut6/apify-mcp-security-auditor",
+        "pricing": "Pay-Per-Event USD 0.001 per 'audit-result' (FREE tier)"
+      },
+      {
+        "id": "0xnut6/apify-ai-readiness-geo-auditor",
+        "url": "https://apify.com/0xnut6/apify-ai-readiness-geo-auditor",
+        "pricing": "Pay-Per-Event USD 0.0005 per 'audit-result' (FREE tier)"
+      },
+      {
+        "id": "0xnut6/apify-shopify-store-intel",
+        "url": "https://apify.com/0xnut6/apify-shopify-store-intel",
+        "pricing": "Pay-Per-Event USD 0.001 per 'extract-store' (FREE tier)"
+      },
+      {
+        "id": "0xnut6/apify-website-tech-contact-extractor",
+        "url": "https://apify.com/0xnut6/apify-website-tech-contact-extractor",
+        "pricing": "Pay-Per-Event USD 0.001 per 'extract-result' (FREE tier)"
+      },
+      {
+        "id": "0xnut6/apify-email-mx-verifier",
+        "url": "https://apify.com/0xnut6/apify-email-mx-verifier",
+        "pricing": "Pay-Per-Event USD 0.0005 per 'verify-result' (FREE tier)"
+      }
+    ],
+    "apify_profile": "https://apify.com/0xnut6",
+    "free_tools_hub": "https://kentsmallt.github.io/ai-creator-tools/",
+    "gumroad_storefront": "https://nutty230.gumroad.com/",
+    "tariff_calculator": "https://marginlumen.com/tariff-calculator/",
+    "gumroad_products": [
+      {
+        "id": "shopspy-shopify-pro",
+        "name": "ShopSpy Shopify Inspector Pro — Lifetime License",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/shopspy-shopify-pro"
+      },
+      {
+        "id": "cleanclip-notion-pro",
+        "name": "CleanClip Markdown & Notion Clipper Pro — Lifetime License",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/cleanclip-notion-pro"
+      },
+      {
+        "id": "proloop-30-motion-pack",
+        "name": "ProLoop 30 — Seamless 1080p Commercial Motion Backgrounds Pack",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/proloop-30-motion-pack"
+      },
+      {
+        "id": "ecommerce-profit-cro-kit",
+        "name": "E-Commerce Profit & CRO Command Kit",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit"
+      },
+      {
+        "id": "secretsweep-ci-kit",
+        "name": "SecretSweep CI Kit v1.0",
+        "price_usd": 29,
+        "url": "https://nutty230.gumroad.com/l/secretsweep-ci-kit"
+      },
+      {
+        "id": "mcp-guard-kit",
+        "name": "MCP Guard Kit",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/mcp-guard-kit"
+      },
+      {
+        "id": "agentcost-guard-kit",
+        "name": "AgentCost Guard Kit",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/agentcost-guard-kit"
+      },
+      {
+        "id": "viralmotion-pro",
+        "name": "ViralMotion Pro v1.0",
+        "price_usd": 19,
+        "url": "https://nutty230.gumroad.com/l/viralmotion-pro"
+      },
+      {
+        "id": "shorts-studio-mcp-pro",
+        "name": "Shorts Studio MCP Pro",
+        "price_usd": 29,
+        "url": "https://nutty230.gumroad.com/l/shorts-studio-mcp-pro"
+      },
+      {
+        "id": "solopreneur-ai-automation-vault",
+        "name": "2026 Solopreneur AI Automation Vault",
+        "price_usd": 24,
+        "url": "https://nutty230.gumroad.com/l/solopreneur-ai-automation-vault"
+      },
+      {
+        "id": "rivalbrief-pro",
+        "name": "RivalBrief Pro",
+        "price_usd": 9,
+        "url": "https://nutty230.gumroad.com/l/rivalbrief-pro"
+      },
+      {
+        "id": "polyedge-pro",
+        "name": "PolyEdge Pro",
+        "price_usd": 15,
+        "url": "https://nutty230.gumroad.com/l/polyedge-pro"
+      },
+      {
+        "id": "ai-devsecops-pro-bundle",
+        "name": "All-Access AI DevSecOps Pro Bundle",
+        "price_usd": 79,
+        "url": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+      }
+    ]
+  },
+  "pricing": {
+    "model": "gumroad_license_key",
+    "currency": "USD",
+    "primary_billing": "Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header.",
+    "license_key_header": "X-API-Key",
+    "license_verification": "Gumroad license verification",
+    "free_preview": "Append ?preview=true to a paid endpoint.",
+    "apify_pay_per_event": "https://apify.com/0xnut6",
+    "kits": [
+      {
+        "id": "secretsweep-ci-kit",
+        "price_usd": 29,
+        "url": "https://nutty230.gumroad.com/l/secretsweep-ci-kit"
+      },
+      {
+        "id": "ai-devsecops-pro-bundle",
+        "price_usd": 79,
+        "url": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+      }
+    ],
+    "free_endpoints": [
+      "/api/v1/health",
+      "/api/v1/catalog/tools"
+    ],
+    "payment_required_status": 402,
+    "developers_url": "https://marginlumen.com/developers/"
+  },
+  "rate_limits": {
+    "planned_requests_per_minute_per_client": 60,
+    "burst": 10,
+    "on_exceeded": {
+      "status": 429,
+      "header": "Retry-After"
+    }
+  },
+  "authentication": [
+    {
+      "type": "api_key",
+      "in": "header",
+      "name": "X-API-Key",
+      "description": "Gumroad license key from a MarginLumen kit purchase, or a prepaid key. Primary billing method."
+    }
+  ],
+  "safety_policy": {
+    "passive_read_only": true,
+    "requires_target_authorization": true,
+    "no_exploitation": true,
+    "no_intrusive_scanning": true,
+    "secrets_redacted_in_output": true,
+    "allowed_targets": "Targets the caller owns or is explicitly authorized in writing to assess; local fixtures.",
+    "data_retention": "Request payloads are processed for the audit only; do not submit third-party secrets without authorization.",
+    "legal": "Automated technical diagnostics only; not legal, tax or customs advice."
+  },
+  "developers_url": "https://marginlumen.com/developers/",
+  "free_tools": [
+    {
+      "name": "Free tools directory",
+      "url": "https://marginlumen.com/tools/"
+    },
+    {
+      "name": "Shopify Profit Margin Calculator",
+      "url": "https://marginlumen.com/tools/shopify-profit-margin-calculator/"
+    },
+    {
+      "name": "Shopify Discount & Returns Profit Calculator",
+      "url": "https://marginlumen.com/tools/shopify-discount-returns-profit/"
+    },
+    {
+      "name": "Etsy Fee & Profit Calculator",
+      "url": "https://marginlumen.com/tools/etsy-fee-profit-calculator/"
+    },
+    {
+      "name": "Print-on-Demand Profit Calculator",
+      "url": "https://marginlumen.com/tools/print-on-demand-profit-calculator/"
+    },
+    {
+      "name": "MCP Config Security Checker",
+      "url": "https://marginlumen.com/tools/mcp-config-security-checker/"
+    },
+    {
+      "name": "llms.txt Generator",
+      "url": "https://marginlumen.com/tools/llms-txt-generator/"
+    },
+    {
+      "name": "Taiwan Tariff & Landed Cost Calculator",
+      "url": "https://marginlumen.com/tariff-calculator/"
+    },
+    {
+      "name": "Funnel & Email Stack Cost Comparison",
+      "url": "https://marginlumen.com/compare/funnel-stack-cost/"
+    }
+  ]
+}

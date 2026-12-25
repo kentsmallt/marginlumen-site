@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanClip Privacy Policy — MarginLumen</title>
+<meta name="description" content="Privacy policy for the CleanClip for Notion &amp; Markdown Chrome extension: local Markdown conversion, Notion API requests only when you save, Gumroad license checks, and no telemetry.">
+<link rel="canonical" href="https://marginlumen.com/privacy/cleanclip/">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+main{padding:40px 0 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
+h1{margin:0 0 8px;font-size:30px;line-height:1.2}
+.meta{color:var(--muted);font-size:14px;margin:0 0 24px}
+h2{margin:28px 0 8px;font-size:20px}
+p,li{color:var(--muted)}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+
+header nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+header nav a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">MarginLumen</a>
+    <nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="card">
+      <h1>CleanClip for Notion &amp; Markdown — Privacy Policy</h1>
+      <p class="meta">Effective date: December 25, 2026 · MarginLumen (marginlumen.com)</p>
+      <p>CleanClip is built on a zero-backend, local-first architecture.</p>
+
+      <h2>1. Data processed locally</h2>
+      <ul>
+        <li><strong>Page content and selections:</strong> when you click the CleanClip icon, CleanClip reads the rendered page of the active tab inside your browser to build a Markdown preview. Page content is never sent to any CleanClip or third-party scraping server.</li>
+        <li><strong>Notion internal integration tokens:</strong> stored only in <code>chrome.storage.local</code> on your device and sent only to Notion's official API (<code>https://api.notion.com</code>) when you test the connection, list databases, load a schema or save a clip.</li>
+        <li>Property presets, the daily quota counter and the offline retry queue are stored only in <code>chrome.storage.local</code>.</li>
+      </ul>
+
+      <h2>2. Network requests</h2>
+      <ul>
+        <li><code>https://api.notion.com</code>: only when you connect to or save to your Notion workspace. The clip is sent to your own Notion workspace.</li>
+        <li><code>https://api.gumroad.com</code>: only when you activate or re-check a CleanClip Pro license key. Only the license key and product ID are sent.</li>
+      </ul>
+
+      <h2>3. No telemetry, no tracking</h2>
+      <p>No analytics, no external CDNs, no crash reporters, no cookies, no accounts, no advertising networks. CleanClip does not sell or transfer user data.</p>
+
+      <h2>4. Deleting your data</h2>
+      <p>Delete workspaces or deactivate the license in CleanClip Settings, or uninstall the extension, to delete locally stored data. Clips saved to Notion remain in your Notion workspace and are controlled by you there.</p>
+
+      <h2>5. Contact</h2>
+      <p>Email <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>, see the <a href="/contact/">contact page</a>, or use the developer's Gumroad store: <a href="https://nutty230.gumroad.com">nutty230.gumroad.com</a>.</p>
+      <p class="meta"><a href="/privacy/">MarginLumen Privacy Policy</a> · <a href="/privacy/shopspy/">ShopSpy Privacy Policy</a></p>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© 2026 MarginLumen · <a href="/">marginlumen.com</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></div>
+</footer>
+</body>
+</html>

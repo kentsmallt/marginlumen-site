@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginLumen API &amp; MCP for Developers and AI Agents</title>
+<meta name="description" content="Developer docs for the MarginLumen JSON API: free preview, Gumroad license key as X-API-Key, Apify Pay-Per-Event Actors, llms.txt, agents.json and OpenAPI discovery.">
+<link rel="canonical" href="https://marginlumen.com/developers/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="MarginLumen API &amp; MCP for Developers and AI Agents">
+<meta property="og:description" content="Developer docs for the MarginLumen JSON API: free preview, Gumroad license key as X-API-Key, Apify Pay-Per-Event Actors, llms.txt, agents.json and OpenAPI discovery.">
+<meta property="og:url" content="https://marginlumen.com/developers/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--ok:#047857}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+header nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+header nav a{color:var(--muted);font-size:15px}
+main{padding:36px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:0 0 18px}
+h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,36px);line-height:1.2;letter-spacing:-.01em}
+.meta,.lead{color:var(--muted)}
+.lead{font-size:18px;margin:0 0 22px}
+h2{margin:26px 0 8px;font-size:21px}
+h3{margin:0 0 6px;font-size:18px}
+p,li{color:var(--muted)}
+ul,ol{padding-left:20px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+pre{background:#0b1220;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.tool p{flex:1;margin:0 0 12px;font-size:15px}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2ff;color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<h1>MarginLumen API for developers and AI agents</h1>
+<p class="lead">Deterministic JSON endpoints for tariff and landed-cost math, passive security posture checks and Shopify accessibility pre-audits. Paid access uses a Gumroad license key sent as <code>X-API-Key</code>. Pay-Per-Event execution is also available through our Apify Actors.</p>
+<div class="card">
+<h2>Status</h2>
+<p>The discovery files on this domain are live: <a href="/llms.txt">llms.txt</a>, <a href="/.well-known/agents.json">/.well-known/agents.json</a> and <a href="/openapi.json">openapi.json</a>. The direct <code>/api/v1/*</code> endpoints are rolling out. Until they return JSON, use the free browser tools or the Apify Actors below.</p>
+</div>
+<div class="card">
+<h2>Authentication: Gumroad license key as X-API-Key</h2>
+<ol>
+<li>Try any paid endpoint for free with <code>?preview=true</code>. The preview returns a redacted schema sample.</li>
+<li>Buy a kit that includes API access on Gumroad, for example <a href="https://nutty230.gumroad.com/l/secretsweep-ci-kit?utm_source=marginlumen&amp;utm_medium=developers&amp;utm_campaign=api" rel="noopener">SecretSweep CI Kit ($29)</a> or the <a href="https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=marginlumen&amp;utm_medium=developers&amp;utm_campaign=api" rel="noopener">AI DevSecOps Pro Bundle ($79)</a>. These are one-time purchases.</li>
+<li>Send the license key from your Gumroad receipt in the <code>X-API-Key</code> header. The API checks it with Gumroad license verification. Refunded or charged-back keys are rejected.</li>
+</ol>
+<pre>curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc?preview=true"   -H "content-type: application/json"   -d '{"hs_code":"6109.10","goods_value":50,"currency":"USD"}'
+
+curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc"   -H "content-type: application/json"   -H "X-API-Key: YOUR_GUMROAD_LICENSE_KEY"   -d '{"hs_code":"8517.13","goods_value":100,"currency":"USD","fx_rate_to_twd":32}'</pre>
+<p class="note">Without a valid key, a paid endpoint answers with HTTP 402 and a JSON message that points back to the license-key flow and the free preview.</p>
+</div>
+<div class="card">
+<h2>Endpoints</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Endpoint</th><th>Method</th><th>Access</th></tr></thead>
+<tbody>
+<tr><td><code>/api/v1/health</code></td><td>GET</td><td>Free</td></tr>
+<tr><td><code>/api/v1/catalog/tools</code></td><td>GET</td><td>Free</td></tr>
+<tr><td><code>/api/v1/trade/tw-tariff-calc</code></td><td>POST</td><td>Free preview, or X-API-Key</td></tr>
+<tr><td><code>/api/v1/security/posture-audit</code></td><td>POST</td><td>Free preview, or X-API-Key</td></tr>
+<tr><td><code>/api/v1/ecommerce/shopify-ada-audit</code></td><td>POST</td><td>Free preview, or X-API-Key</td></tr>
+</tbody></table></div>
+<p>Request and response schemas: <a href="/openapi.json">openapi.json</a>.</p>
+</div>
+<div class="card">
+<h2>Apify Pay-Per-Event Actors</h2>
+<p>Agents that already run on Apify can call the same checks as Pay-Per-Event Actors, billed per result event:</p>
+<ul>
+<li><a href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">MCP Config Security &amp; Prompt-Injection Auditor</a></li>
+<li><a href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor" rel="noopener">AI Search &amp; GEO Readiness Auditor</a></li>
+<li><a href="https://apify.com/0xnut6/apify-shopify-store-intel" rel="noopener">Shopify Store Pricing, Catalog &amp; App Stack Intel</a></li>
+<li><a href="https://apify.com/0xnut6" rel="noopener">All Actors by 0xnut6</a></li>
+</ul>
+</div>
+<div class="card">
+<h2>MCP</h2>
+<p>A remote MCP server is planned. Until it is published, MCP users can run the free <a href="/tools/mcp-config-security-checker/">MCP Config Security Checker</a> in the browser, or call the Apify MCP security auditor.</p>
+</div>
+<div class="card">
+<h2>Safety</h2>
+<p>Security checks are passive and read-only and require authorization for the target. Output is a technical diagnostic, not legal, tax or customs advice. Questions: <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>.</p>
+</div>
+</div></main>
+<footer><div class="wrap"><span>© 2026 MarginLumen · marginlumen.com</span><span><a href="/tools/">Free tools</a> · <a href="/developers/">Developers</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — MarginLumen</title>
+<meta name="description" content="Privacy policy for MarginLumen browser calculators, Chrome extensions (ShopSpy and CleanClip), and API endpoints.">
+<link rel="canonical" href="https://marginlumen.com/privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+main{padding:40px 0 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
+h1{margin:0 0 8px;font-size:30px;line-height:1.2}
+.meta{color:var(--muted);font-size:14px;margin:0 0 24px}
+h2{margin:28px 0 8px;font-size:20px}
+p,li{color:var(--muted)}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">MarginLumen</a>
+    <a href="/">← Back to Home</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="card">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: December 25, 2026 · Applies to marginlumen.com and MarginLumen tools</p>
+
+      <h2>1. Free Browser Calculators</h2>
+      <p>The MarginLumen landed-cost, tariff, margin, fee and profit calculators, the MCP config security checker and the llms.txt generator run locally inside your browser. The product costs, shipping numbers, and margin inputs you type are never uploaded to our servers and do not require an account.</p>
+
+      <h2>2. Chrome Extensions</h2>
+      <ul>
+        <li><strong>ShopSpy Profit &amp; Catalog Inspector:</strong> Runs only when you click its icon (<code>activeTab</code>), reads only that tab and the store's public product list, and has no servers or analytics of its own. It contacts <code>api.gumroad.com</code> solely to verify a Pro license key. Full policy: <a href="/privacy/shopspy/">ShopSpy Privacy Policy</a>.</li>
+        <li><strong>CleanClip for Notion &amp; Markdown:</strong> Runs only when you click its icon. Markdown export happens locally. When you choose to save to Notion, CleanClip sends your selected clip directly to your own Notion workspace using the token you configure, and contacts <code>api.gumroad.com</code> solely to verify a Pro license key. Full policy: <a href="/privacy/cleanclip/">CleanClip Privacy Policy</a>.</li>
+      </ul>
+
+      <h2>3. API &amp; Machine-Readable Endpoints</h2>
+      <p>When an AI agent or developer calls <code>https://marginlumen.com/api/v1/*</code>, requests are processed ephemerally by Cloudflare Pages Functions to compute the deterministic JSON response. We do not sell request payloads or retain submitted audit data beyond standard transient infrastructure logs.</p>
+
+      <h2>4. Purchases &amp; License Keys</h2>
+      <p>One-time Pro purchases and license key delivery are handled by Gumroad. MarginLumen does not collect or store your payment card details.</p>
+
+      <h2>5. Contact</h2>
+      <p>MarginLumen is built by Kent (@0xnut6). For privacy questions, email <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>, or open an issue on <a href="https://github.com/kentsmallt/ai-creator-tools">github.com/kentsmallt/ai-creator-tools</a>. See also the <a href="/contact/">contact page</a>, <a href="/terms/">Terms of Service</a> and <a href="/refund/">Refund Policy</a>.</p>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© 2026 MarginLumen · <a href="/">marginlumen.com</a></div>
+</footer>
+</body>
+</html>

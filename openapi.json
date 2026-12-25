@@ -1,0 +1,2353 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MarginLumen Agent-First API",
+    "version": "1.0.0",
+    "summary": "Agent-first security posture auditing, e-commerce compliance and cross-border margin intelligence.",
+    "description": "Machine-readable contract for autonomous AI agents. STATUS: marginlumen.com is live and serves this specification and the other discovery files. The direct /api/v1/* Cloudflare Worker endpoints described here are rolling out; live execution currently routes through our 5 public Apify Pay-Per-Event Actors. Live products: Apify Actors at https://apify.com/0xnut6, free tools at https://kentsmallt.github.io/ai-creator-tools/ and kits at https://nutty230.gumroad.com/. Security endpoints are passive and read-only and may only be used on targets the caller owns or is authorized to assess. Billing: paid endpoints accept a Gumroad license key from a MarginLumen kit purchase in the X-API-Key header, and ?preview=true returns a free redacted preview. Agents on Apify can run the same checks as Pay-Per-Event Actors. Details: https://marginlumen.com/developers/.",
+    "contact": {
+      "name": "MarginLumen",
+      "url": "https://kentsmallt.github.io/ai-creator-tools/",
+      "email": "support@marginlumen.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://marginlumen.com",
+      "description": "marginlumen.com production server (live for static discovery files; direct /api/v1/* Cloudflare Worker endpoints rolling out)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Discovery"
+    },
+    {
+      "name": "Security"
+    },
+    {
+      "name": "E-Commerce"
+    },
+    {
+      "name": "Trade"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Service health and supported schema versions",
+        "tags": [
+          "Discovery"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful deterministic response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "marginlumen-agent-gateway",
+                  "version": "1.0.0",
+                  "schema_versions": {
+                    "security_posture_audit": "1.0.0",
+                    "shopify_ada_audit": "1.0.0",
+                    "tw_tariff_calc": "1.0.0"
+                  },
+                  "endpoints": [
+                    "/api/v1/security/posture-audit",
+                    "/api/v1/ecommerce/shopify-ada-audit",
+                    "/api/v1/trade/tw-tariff-calc",
+                    "/api/v1/catalog/tools"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "RATE_LIMITED",
+                    "message": "Rate limit exceeded; retry after 30 seconds.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/posture-audit": {
+      "post": {
+        "operationId": "securityPostureAudit",
+        "summary": "Passive Security Posture Pre-Check (deterministic JSON Schema v1.0.0)",
+        "tags": [
+          "Security"
+        ],
+        "description": "Passive, read-only pre-deployment check for AI agents: accepts an authorized url or domain, an mcp_config object, and/or a repo_snapshot. No exploitation, no intrusive probing, no writes. Returns the exact sec_posture_audit.py Schema v1.0.0 report so an agent can gate on pass_fail / recommended_action. Only targets the caller owns or is authorized to assess.",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecurityPostureAuditRequest"
+              },
+              "examples": {
+                "url": {
+                  "summary": "Authorized URL",
+                  "value": {
+                    "target_name": "Demo Vibe-Coded AI SaaS",
+                    "url": "https://demo-vibe-saas.example",
+                    "authorization_confirmed": true
+                  }
+                },
+                "mcp_config": {
+                  "summary": "MCP config object",
+                  "value": {
+                    "target_name": "Local MCP config",
+                    "mcp_config": {
+                      "mcpServers": {
+                        "fs": {
+                          "command": "npx",
+                          "args": [
+                            "-y",
+                            "@modelcontextprotocol/server-filesystem",
+                            "/"
+                          ]
+                        }
+                      }
+                    },
+                    "authorization_confirmed": true
+                  }
+                },
+                "repo_snapshot": {
+                  "summary": "Static repo snapshot",
+                  "value": {
+                    "target_name": "Repo snapshot",
+                    "repo_snapshot": {
+                      "name": "vibe-saas",
+                      "files": [
+                        {
+                          "path": ".env",
+                          "content": "OPENAI_API_KEY=<redacted-placeholder>"
+                        },
+                        {
+                          "path": "schema.sql",
+                          "content": "CREATE TABLE customers (id uuid primary key);"
+                        }
+                      ]
+                    },
+                    "authorization_confirmed": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful deterministic response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityPostureAuditReport"
+                },
+                "example": {
+                  "schema_version": "1.0.0",
+                  "target_name": "Demo Vibe-Coded AI SaaS (Local Fixture)",
+                  "audited_at_utc": "2026-12-25T11:39:11Z",
+                  "target_url": "https://demo-vibe-saas.example",
+                  "target_repo": "<local-fixture>",
+                  "risk_score": 100,
+                  "grade": "F",
+                  "pass_fail": "FAIL",
+                  "recommended_action": "BLOCK_AND_REMEDIATE",
+                  "summary_counts": {
+                    "CRITICAL": 4,
+                    "HIGH": 5,
+                    "MEDIUM": 1,
+                    "LOW": 2,
+                    "INFO": 0,
+                    "PASS": 0
+                  },
+                  "scorecard": {
+                    "MCP / AI Agents": "RED",
+                    "Next.js / Frontend": "RED",
+                    "Secrets & Keys": "RED",
+                    "Supabase RLS": "RED",
+                    "TLS / DNS": "RED"
+                  },
+                  "findings": [
+                    {
+                      "id": "MCP-ROOT-2",
+                      "domain": "MCP / AI Agents",
+                      "severity": "CRITICAL",
+                      "title": "Overly Broad Filesystem Scope on MCP Server (fs)",
+                      "evidence": "Server 'fs' in mcp.json grants access to sensitive root/home path: ['-y', '@modelcontextprotocol/server-filesystem', '/']",
+                      "remediation": "Restrict filesystem MCP roots strictly to a dedicated project sandbox subfolder.",
+                      "location": "mcp.json"
+                    },
+                    {
+                      "id": "NEXT-PUB-1",
+                      "domain": "Next.js / Frontend",
+                      "severity": "CRITICAL",
+                      "title": "Sensitive Secret Exposed via NEXT_PUBLIC_ Variable",
+                      "evidence": "Variable 'NEXT_PUBLIC_SUPABASE_SERVICE_ROLE' is bundled into client-side JavaScript at next.config.js:1.",
+                      "remediation": "Remove the NEXT_PUBLIC_ prefix and use the secret exclusively in server-side Route Handlers.",
+                      "location": "next.config.js:1"
+                    },
+                    {
+                      "id": "RLS-OFF-1",
+                      "domain": "Supabase RLS",
+                      "severity": "CRITICAL",
+                      "title": "Supabase Table 'customers' Missing Row Level Security (RLS)",
+                      "evidence": "CREATE TABLE customers in schema.sql has no matching ENABLE ROW LEVEL SECURITY statement.",
+                      "remediation": "Run 'ALTER TABLE public.customers ENABLE ROW LEVEL SECURITY;' and define explicit auth.uid()-scoped policies.",
+                      "location": "schema.sql"
+                    },
+                    {
+                      "id": "SEC-KEY-2",
+                      "domain": "Secrets & Keys",
+                      "severity": "CRITICAL",
+                      "title": "Hardcoded OpenAI API Key Detected",
+                      "evidence": "Matched 'sk-proj-...[REDACTED]' at .env:1",
+                      "remediation": "Revoke and rotate this credential immediately; load from environment variables or a secret vault.",
+                      "location": ".env:1"
+                    },
+                    {
+                      "id": "DNS-SPF-OPEN",
+                      "domain": "TLS / DNS",
+                      "severity": "HIGH",
+                      "title": "Overly Permissive SPF Record (+all)",
+                      "evidence": "SPF record allows any server to send mail as demo-vibe-saas.example: v=spf1 +all",
+                      "remediation": "Replace '+all' with '-all' (hardfail) or '~all' (softfail).",
+                      "location": "demo-vibe-saas.example"
+                    },
+                    {
+                      "id": "MCP-ENV-3",
+                      "domain": "MCP / AI Agents",
+                      "severity": "HIGH",
+                      "title": "Plaintext Secret in MCP Config env (fs.API_KEY)",
+                      "evidence": "Hardcoded value for 'API_KEY' in mcp.json under mcpServers.fs.env.",
+                      "remediation": "Reference an environment variable or OS keychain/vault instead of hardcoding secrets.",
+                      "location": "mcp.json"
+                    },
+                    {
+                      "id": "MCP-NPX-1",
+                      "domain": "MCP / AI Agents",
+                      "severity": "HIGH",
+                      "title": "Unpinned 'npx -y' MCP Server Supply-Chain Risk (fs)",
+                      "evidence": "Server 'fs' in mcp.json runs 'npx -y @modelcontextprotocol/server-filesystem /' without an exact package version pin.",
+                      "remediation": "Pin the exact package version (e.g., package@1.2.3) or run a vetted local/containerized binary.",
+                      "location": "mcp.json"
+                    },
+                    {
+                      "id": "RLS-OPEN-2",
+                      "domain": "Supabase RLS",
+                      "severity": "HIGH",
+                      "title": "Overly Permissive Supabase RLS Policy USING (true)",
+                      "evidence": "Policy with USING (true) detected in schema.sql.",
+                      "remediation": "Scope RLS policies strictly to the owning user (e.g., USING (auth.uid() = user_id)).",
+                      "location": "schema.sql"
+                    },
+                    {
+                      "id": "SEC-DOTENV-1",
+                      "domain": "Secrets & Keys",
+                      "severity": "HIGH",
+                      "title": "Environment Secret File Present in Repo (.env)",
+                      "evidence": "File '.env' should not be committed or bundled in source repositories.",
+                      "remediation": "Add .env* to .gitignore, remove from git history, and inject secrets via runtime secret manager.",
+                      "location": ".env"
+                    },
+                    {
+                      "id": "NEXT-MAP-2",
+                      "domain": "Next.js / Frontend",
+                      "severity": "MEDIUM",
+                      "title": "Next.js productionBrowserSourceMaps Enabled",
+                      "evidence": "productionBrowserSourceMaps: true found in next.config.js.",
+                      "remediation": "Set productionBrowserSourceMaps: false so proprietary frontend logic is not served publicly.",
+                      "location": "next.config.js"
+                    },
+                    {
+                      "id": "DNS-DKIM-INFO",
+                      "domain": "TLS / DNS",
+                      "severity": "LOW",
+                      "title": "No Common DKIM Selector Detected (default/google/selector1)",
+                      "evidence": "Common DKIM TXT selectors were not found for demo-vibe-saas.example.",
+                      "remediation": "Verify DKIM signing is enabled in your email provider with 2048-bit keys.",
+                      "location": "demo-vibe-saas.example"
+                    },
+                    {
+                      "id": "DNS-DMARC-NONE",
+                      "domain": "TLS / DNS",
+                      "severity": "LOW",
+                      "title": "DMARC Policy Set to Monitor-Only (p=none)",
+                      "evidence": "v=DMARC1; p=none;",
+                      "remediation": "Upgrade DMARC policy from p=none to p=quarantine or p=reject.",
+                      "location": "_dmarc.demo-vibe-saas.example"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — malformed JSON, missing target, or invalid field value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "INVALID_REQUEST",
+                    "message": "Provide target_name and at least one of: url, domain, mcp_config, repo_snapshot.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — API key missing or invalid (only when API-key auth is used).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "UNAUTHORIZED",
+                    "message": "Missing or invalid X-API-Key header.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": false
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free redacted preview. See https://marginlumen.com/developers/. Agents on Apify can instead run the Pay-Per-Event Actors at https://apify.com/0xnut6.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                },
+                "example": {
+                  "error": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
+                  "resource": {
+                    "url": "https://marginlumen.com/api/v1/security/posture-audit",
+                    "mimeType": "application/json"
+                  },
+                  "billing": {
+                    "primary": "gumroad_license_key",
+                    "header": "X-API-Key",
+                    "developers": "https://marginlumen.com/developers/",
+                    "kits": {
+                      "secretsweep_ci_kit": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
+                      "ai_devsecops_pro_bundle": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+                    },
+                    "apify_pay_per_event": "https://apify.com/0xnut6",
+                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
+                  },
+                  "alternatives": {
+                    "api_key_header": "X-API-Key",
+                    "gumroad_license_key": "Send the license key from a Gumroad kit purchase as X-API-Key.",
+                    "apify_actors": "https://apify.com/0xnut6",
+                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "RATE_LIMITED",
+                    "message": "Rate limit exceeded; retry after 30 seconds.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ecommerce/shopify-ada-audit": {
+      "post": {
+        "operationId": "shopifyAdaAudit",
+        "summary": "Shopify ADA / WCAG 2.1 AA Accessibility Pre-Audit",
+        "tags": [
+          "E-Commerce"
+        ],
+        "description": "Fetches the public storefront HTML once and returns a deterministic WCAG 2.1 AA violation and ADA risk report with Shopify detection, overlay-widget detection and Liquid/HTML fix snippets. Technical diagnostic only; not legal advice.",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopifyAdaAuditRequest"
+              },
+              "example": {
+                "url": "https://www.taylorstitch.com/",
+                "include_fix_snippets": true,
+                "max_examples_per_rule": 3
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful deterministic response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopifyAdaAuditReport"
+                },
+                "example": {
+                  "meta": {
+                    "tool": "Shopify ADA WCAG 2.1 AA Automated Audit & Liquid Fix Generator",
+                    "version": "1.0.0",
+                    "scanned_at_utc": "2026-12-25T11:15:26Z",
+                    "url": "https://www.taylorstitch.com/",
+                    "domain": "www.taylorstitch.com",
+                    "page_title": "Classic Men’s Clothing | Taylor Stitch",
+                    "html_bytes": 1099427,
+                    "disclaimer": "Automated technical WCAG 2.1 AA diagnostic checklist based on live storefront HTML. This report is for technical remediation guidance only and does not constitute legal advice."
+                  },
+                  "shopify": {
+                    "is_shopify": true,
+                    "confidence": "HIGH",
+                    "signals": [
+                      "Shopify CDN",
+                      "Shopify.theme JS",
+                      "Shopify.shop JS",
+                      "shopify-section DOM",
+                      "myshopify.com domain",
+                      "Shopify HTTP headers",
+                      "/cart.js JSON endpoint"
+                    ],
+                    "theme_name": "Master"
+                  },
+                  "overlays_detected": [],
+                  "summary": {
+                    "ada_risk_score": 4,
+                    "risk_tier": "LOW",
+                    "failed_rules": 1,
+                    "passed_rules": 11,
+                    "total_violation_instances": 2,
+                    "severity_counts": {
+                      "CRITICAL": 0,
+                      "SERIOUS": 0,
+                      "MODERATE": 2,
+                      "MINOR": 0
+                    },
+                    "visible_images_checked": 82,
+                    "visible_form_controls_checked": 11,
+                    "visible_headings_checked": 51
+                  },
+                  "findings": [
+                    {
+                      "rule_id": "heading-hierarchy",
+                      "wcag": "WCAG 1.3.1 / 2.4.6",
+                      "level": "Level AA",
+                      "title": "Broken Heading Hierarchy (Missing/Multiple H1 or Skipped Levels)",
+                      "severity": "MODERATE",
+                      "impact": "Screen-reader users navigate storefronts by jumping between headings; missing H1s or skipped levels (e.g., H1 -> H4) break page outline navigation.",
+                      "count": 2,
+                      "examples": [
+                        {
+                          "snippet": "<h3 data-top-searches-heading=\"\"> </h3>",
+                          "detail": "Empty <h3> heading element with no text",
+                          "selector_hint": "h3"
+                        },
+                        {
+                          "snippet": "<h3 data-top-products-heading=\"\"> </h3>",
+                          "detail": "Empty <h3> heading element with no text",
+                          "selector_hint": "h3"
+                        }
+                      ],
+                      "fix": {
+                        "target_file": "sections/header.liquid, sections/image-banner.liquid, sections/featured-collection.liquid",
+                        "summary": "Use exactly one <h1> for the primary page headline (never wrap the header logo in <h1> on inner pages; use <span> or <a>) and avoid skipping levels (h1 -> h2 -> h3).",
+                        "code": "{%- comment -%} In sections/header.liquid: logo should NOT be <h1> on every page {%- endcomment -%}\n<a href=\"{{ routes.root_url }}\" class=\"header__heading-link\">\n  <span class=\"h2\">{{ shop.name }}</span>\n</a>\n\n{%- comment -%} Reserve the si"
+                      }
+                    }
+                  ],
+                  "passed_checks": [
+                    {
+                      "rule_id": "overlay-widget-detected",
+                      "wcag": "ADA Risk Factor",
+                      "title": "No misleading accessibility overlay widget detected"
+                    },
+                    {
+                      "rule_id": "missing-html-lang",
+                      "wcag": "WCAG 3.1.1",
+                      "title": "Valid page language declared (lang='en')"
+                    },
+                    {
+                      "rule_id": "missing-page-title",
+                      "wcag": "WCAG 2.4.2",
+                      "title": "Descriptive page <title> present (Classic Men’s Clothing | Taylor Stitch)"
+                    },
+                    {
+                      "rule_id": "viewport-blocks-zoom",
+                      "wcag": "WCAG 1.4.4",
+                      "title": "Viewport allows mobile pinch-to-zoom"
+                    },
+                    {
+                      "rule_id": "missing-skip-link",
+                      "wcag": "WCAG 2.4.1",
+                      "title": "'Skip to main content' link present"
+                    },
+                    {
+                      "rule_id": "img-missing-alt",
+                      "wcag": "WCAG 1.1.1",
+                      "title": "All 82 visible <img> elements include an alt attribute"
+                    },
+                    {
+                      "rule_id": "img-filename-alt",
+                      "wcag": "WCAG 1.1.1",
+                      "title": "No raw image filenames detected in alt attributes"
+                    },
+                    {
+                      "rule_id": "form-input-no-label",
+                      "wcag": "WCAG 1.3.1 / 3.3.2",
+                      "title": "All 11 visible form controls have programmatic labels"
+                    },
+                    {
+                      "rule_id": "svg-button-no-name",
+                      "wcag": "WCAG 1.1.1 / 4.1.2",
+                      "title": "All SVG icon buttons and links expose accessible names"
+                    },
+                    {
+                      "rule_id": "empty-link-or-button",
+                      "wcag": "WCAG 2.4.4 / 4.1.2",
+                      "title": "No empty links or buttons detected"
+                    },
+                    {
+                      "rule_id": "iframe-missing-title",
+                      "wcag": "WCAG 4.1.2",
+                      "title": "All visible <iframe> elements include a title attribute"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — malformed JSON, missing target, or invalid field value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "INVALID_REQUEST",
+                    "message": "Provide target_name and at least one of: url, domain, mcp_config, repo_snapshot.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — API key missing or invalid (only when API-key auth is used).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "UNAUTHORIZED",
+                    "message": "Missing or invalid X-API-Key header.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": false
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free redacted preview. See https://marginlumen.com/developers/. Agents on Apify can instead run the Pay-Per-Event Actors at https://apify.com/0xnut6.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                },
+                "example": {
+                  "error": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
+                  "resource": {
+                    "url": "https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit",
+                    "mimeType": "application/json"
+                  },
+                  "billing": {
+                    "primary": "gumroad_license_key",
+                    "header": "X-API-Key",
+                    "developers": "https://marginlumen.com/developers/",
+                    "kits": {
+                      "secretsweep_ci_kit": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
+                      "ai_devsecops_pro_bundle": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+                    },
+                    "apify_pay_per_event": "https://apify.com/0xnut6",
+                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
+                  },
+                  "alternatives": {
+                    "api_key_header": "X-API-Key",
+                    "gumroad_license_key": "Send the license key from a Gumroad kit purchase as X-API-Key.",
+                    "apify_actors": "https://apify.com/0xnut6",
+                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "RATE_LIMITED",
+                    "message": "Rate limit exceeded; retry after 30 seconds.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trade/tw-tariff-calc": {
+      "post": {
+        "operationId": "twTariffCalc",
+        "summary": "Taiwan Cross-Border Tariff & Landed Cost Calculator",
+        "tags": [
+          "Trade"
+        ],
+        "description": "Computes Taiwan import customs value, HS-code duty, commodity tax, 5% business tax, the NT$2,000 low-value de minimis exemption (with the half-year 6-release frequency rule) and optional landed margin. Pure calculation; no external calls.",
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TwTariffCalcRequest"
+              },
+              "example": {
+                "hs_code": "6109.10.00.00",
+                "goods_value": 80.0,
+                "currency": "USD",
+                "fx_rate_to_twd": 31.5,
+                "international_freight": 15.0,
+                "insurance": 0.0,
+                "duty_rate_pct": 10,
+                "commodity_tax_rate_pct": 0,
+                "channel": "express",
+                "duty_free_releases_this_half_year": 1,
+                "selling_price_twd": 5200.0,
+                "other_costs_twd": 300.0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful deterministic response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwTariffCalcResponse"
+                },
+                "example": {
+                  "schema_version": "1.0.0",
+                  "hs_code": "6109.10.00.00",
+                  "customs_value_twd": 2992.5,
+                  "de_minimis": {
+                    "threshold_twd": 2000,
+                    "eligible": false,
+                    "applied": false,
+                    "reason": "Customs value exceeds NT$2,000."
+                  },
+                  "charges_twd": {
+                    "import_duty": 299.25,
+                    "commodity_tax": 0.0,
+                    "business_tax": 164.59,
+                    "total_taxes": 463.84
+                  },
+                  "landed_cost_twd": 3456.34,
+                  "margin": {
+                    "selling_price_twd": 5200.0,
+                    "other_costs_twd": 300.0,
+                    "gross_profit_twd": 1443.66,
+                    "gross_margin_pct": 27.76
+                  },
+                  "rules": [
+                    "Customs value = goods value + international freight + insurance.",
+                    "Express/postal consignments with customs value <= NT$2,000 are exempt from duty, commodity tax and business tax, unless the taxpayer already had more than 6 low-value duty-free releases in the current half-year, or the goods are tobacco, alcohol or tariff-quota agricultural products.",
+                    "Import duty = customs value x duty rate; commodity tax = (customs value + duty) x commodity tax rate; business tax = (customs value + duty + commodity tax) x 5%."
+                  ],
+                  "disclaimer": "Planning estimate only; not a customs ruling or broker quote."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — malformed JSON, missing target, or invalid field value.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 400,
+                    "code": "INVALID_REQUEST",
+                    "message": "Provide target_name and at least one of: url, domain, mcp_config, repo_snapshot.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — API key missing or invalid (only when API-key auth is used).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 401,
+                    "code": "UNAUTHORIZED",
+                    "message": "Missing or invalid X-API-Key header.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": false
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free redacted preview. See https://marginlumen.com/developers/. Agents on Apify can instead run the Pay-Per-Event Actors at https://apify.com/0xnut6.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                },
+                "example": {
+                  "error": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
+                  "resource": {
+                    "url": "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
+                    "mimeType": "application/json"
+                  },
+                  "billing": {
+                    "primary": "gumroad_license_key",
+                    "header": "X-API-Key",
+                    "developers": "https://marginlumen.com/developers/",
+                    "kits": {
+                      "secretsweep_ci_kit": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
+                      "ai_devsecops_pro_bundle": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+                    },
+                    "apify_pay_per_event": "https://apify.com/0xnut6",
+                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
+                  },
+                  "alternatives": {
+                    "api_key_header": "X-API-Key",
+                    "gumroad_license_key": "Send the license key from a Gumroad kit purchase as X-API-Key.",
+                    "apify_actors": "https://apify.com/0xnut6",
+                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "RATE_LIMITED",
+                    "message": "Rate limit exceeded; retry after 30 seconds.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/tools": {
+      "get": {
+        "operationId": "listCatalogTools",
+        "summary": "Catalog of MarginLumen APIs, Apify Actors, free web tools and Gumroad kits",
+        "tags": [
+          "Discovery"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "marginlumen_api",
+                "apify_actor",
+                "free_web_tool",
+                "gumroad_kit",
+                "sister_hub"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful deterministic response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResponse"
+                },
+                "example": {
+                  "schema_version": "1.0.0",
+                  "generated_for": "marginlumen.com",
+                  "counts": {
+                    "marginlumen_api": 5,
+                    "apify_actor": 5,
+                    "free_web_tool": 23,
+                    "gumroad_kit": 7,
+                    "sister_hub": 5
+                  },
+                  "tools": [
+                    {
+                      "id": "/api/v1/health",
+                      "name": "Health",
+                      "channel": "marginlumen_api",
+                      "url": "https://marginlumen.com/api/v1/health",
+                      "status": "rolling_out",
+                      "pricing": "Free",
+                      "description": "GET /api/v1/health"
+                    },
+                    {
+                      "id": "/api/v1/security/posture-audit",
+                      "name": "Passive Security Posture Pre-Check API",
+                      "channel": "marginlumen_api",
+                      "url": "https://marginlumen.com/api/v1/security/posture-audit",
+                      "status": "rolling_out",
+                      "pricing": "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event",
+                      "description": "POST /api/v1/security/posture-audit"
+                    },
+                    {
+                      "id": "/api/v1/ecommerce/shopify-ada-audit",
+                      "name": "Shopify ADA / WCAG Accessibility Pre-Audit API",
+                      "channel": "marginlumen_api",
+                      "url": "https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit",
+                      "status": "rolling_out",
+                      "pricing": "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event",
+                      "description": "POST /api/v1/ecommerce/shopify-ada-audit"
+                    },
+                    {
+                      "id": "/api/v1/trade/tw-tariff-calc",
+                      "name": "Taiwan Cross-Border Tariff & Landed Cost Calculator API",
+                      "channel": "marginlumen_api",
+                      "url": "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
+                      "status": "rolling_out",
+                      "pricing": "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event",
+                      "description": "POST /api/v1/trade/tw-tariff-calc"
+                    },
+                    {
+                      "id": "/api/v1/catalog/tools",
+                      "name": "Tool Catalog",
+                      "channel": "marginlumen_api",
+                      "url": "https://marginlumen.com/api/v1/catalog/tools",
+                      "status": "rolling_out",
+                      "pricing": "Free",
+                      "description": "GET /api/v1/catalog/tools"
+                    },
+                    {
+                      "id": "0xnut6/apify-mcp-security-auditor",
+                      "name": "MCP Config Security & Prompt-Injection Auditor (mcp.json)",
+                      "channel": "apify_actor",
+                      "url": "https://apify.com/0xnut6/apify-mcp-security-auditor",
+                      "status": "live",
+                      "pricing": "Pay-Per-Event: USD 0.001 per 'audit-result' event (FREE tier)",
+                      "description": "Audits MCP client configs for tool poisoning, prompt injection, leaked secrets and unpinned npx packages."
+                    },
+                    {
+                      "id": "0xnut6/apify-ai-readiness-geo-auditor",
+                      "name": "AI Search & GEO Readiness Auditor (llms.txt & AI Crawlers)",
+                      "channel": "apify_actor",
+                      "url": "https://apify.com/0xnut6/apify-ai-readiness-geo-auditor",
+                      "status": "live",
+                      "pricing": "Pay-Per-Event: USD 0.0005 per 'audit-result' event (FREE tier)",
+                      "description": "Checks llms.txt, robots.txt AI-crawler rules, structured data and prompt-injection exposure."
+                    },
+                    {
+                      "id": "0xnut6/apify-shopify-store-intel",
+                      "name": "Shopify Store Pricing, Catalog & App Stack Intel ($1 / 1K)",
+                      "channel": "apify_actor",
+                      "url": "https://apify.com/0xnut6/apify-shopify-store-intel",
+                      "status": "live",
+                      "pricing": "Pay-Per-Event: USD 0.001 per 'extract-store' event (FREE tier)",
+                      "description": "Extracts Shopify storefront prices, catalog samples and app/tech stack signals."
+                    },
+                    {
+                      "id": "0xnut6/apify-website-tech-contact-extractor",
+                      "name": "Website Tech Stack, Pricing & Contact Email Extractor API",
+                      "channel": "apify_actor",
+                      "url": "https://apify.com/0xnut6/apify-website-tech-contact-extractor",
+                      "status": "live",
+                      "pricing": "Pay-Per-Event: USD 0.001 per 'extract-result' event (FREE tier)",
+                      "description": "Extracts website tech stack, public pricing signals and published contact emails."
+                    },
+                    {
+                      "id": "0xnut6/apify-email-mx-verifier",
+                      "name": "Bulk Email MX, SPF & DMARC Verifier — $0.50 / 1K (No SMTP)",
+                      "channel": "apify_actor",
+                      "url": "https://apify.com/0xnut6/apify-email-mx-verifier",
+                      "status": "live",
+                      "pricing": "Pay-Per-Event: USD 0.0005 per 'verify-result' event (FREE tier)",
+                      "description": "Bulk email/domain verification via MX, SPF, DMARC, disposable-domain and typo checks (no SMTP probing)."
+                    },
+                    {
+                      "id": "llms-txt-generator",
+                      "name": "llms.txt & AI-Readiness Generator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/llms-txt-generator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Generate llms.txt, robots.txt rules for AI crawlers (GPTBot, ClaudeBot, PerplexityBot) and Organization/WebSite JSON-LD."
+                    },
+                    {
+                      "id": "mcp-security-linter",
+                      "name": "mcp.json Security Linter",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/mcp-security-linter/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Score Claude Desktop / Cursor MCP configs for hardcoded secrets, unpinned npx packages, broad filesystem or shell access and HTTP endpoints."
+                    },
+                    {
+                      "id": "shorts-safezone-srt",
+                      "name": "Shorts 9:16 Safe-Zone Checker + SRT Cleaner",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/shorts-safezone-srt/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Preview TikTok, YouTube Shorts and Reels UI danger zones and clean SRT/VTT captions for mobile."
+                    },
+                    {
+                      "id": "shopify-margin-calc",
+                      "name": "Ecommerce Margin & Price-Drop Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/shopify-margin-calc/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Net margin after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation."
+                    },
+                    {
+                      "id": "shopify-discount-returns-profit",
+                      "name": "Shopify Discount & Returns True Net Profit Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/shopify-discount-returns-profit/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Calculate true Shopify net profit, break-even ROAS, and margin erosion after promo codes, COGS, fees, and non-recoverable return costs."
+                    },
+                    {
+                      "id": "srt-time-shifter",
+                      "name": "SRT Subtitle Time Shifter & FPS Drift Fixer",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Shift .srt timestamps by exact milliseconds or seconds and fix 23.976/24/25/29.97/30 FPS drift 100% locally in your browser."
+                    },
+                    {
+                      "id": "opusclip-alternative",
+                      "name": "OpusClip Alternative Comparison (2026)",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/opusclip-alternative/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Honest December 2026 comparison of OpusClip ($5-$29/mo) vs. local open-source FFmpeg Shorts Studio MCP with a 12-month cost calculator."
+                    },
+                    {
+                      "id": "notion-web-clipper-alternative",
+                      "name": "Notion Web Clipper Alternative + HTML-to-Markdown Cleaner",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/notion-web-clipper-alternative/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Honest Notion Web Clipper alternative comparison plus a free browser-based HTML to clean Markdown converter."
+                    },
+                    {
+                      "id": "spf-dmarc-record-generator",
+                      "name": "SPF & DMARC DNS Record Generator + Validator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Build SPF and DMARC TXT records with a live RFC 7208 10-DNS-lookup counter and syntax checker."
+                    },
+                    {
+                      "id": "srt-to-vtt-txt-converter",
+                      "name": "SRT to WebVTT (.vtt) & Clean Transcript (.txt) Converter",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Convert local .srt subtitle files to WebVTT and plain-text transcripts with HTML/ASS tag stripping and paragraph merging."
+                    },
+                    {
+                      "id": "freelance-quarterly-tax-calculator",
+                      "name": "2026–2027 US Freelance Quarterly Tax & Safe-Harbor Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/freelance-quarterly-tax-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Estimate Self-Employment tax, federal and state taxes, and 90% vs 100%/110% IRS Safe-Harbor quarterly minimums."
+                    },
+                    {
+                      "id": "apify-vs-saas-scraper-cost",
+                      "name": "Apify Pay-Per-Event MCP vs Monthly SaaS Cost Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Honest cost comparison of $0.0005–$0.0010/event Apify MCP Actors against monthly SaaS subscriptions with break-even math."
+                    },
+                    {
+                      "id": "subscription-leak-calculator",
+                      "name": "2027 Subscription Leak & Annual Savings Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Audit recurring monthly/annual subscriptions with Keep/Cut/Downgrade toggles, 5-year 7% compound opportunity cost, and a Cancel Checklist."
+                    },
+                    {
+                      "id": "debt-snowball-vs-avalanche",
+                      "name": "Debt Snowball vs Avalanche Payoff Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Month-by-month amortization comparison of smallest-balance-first vs highest-APR-first debt payoff timelines and exact interest saved."
+                    },
+                    {
+                      "id": "tiktok-youtube-caption-checker",
+                      "name": "TikTok & YouTube Shorts Caption CPS & Hook Checker",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/tiktok-youtube-caption-checker/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Measure caption Characters Per Second (CPS), first-3-second hook strength, filler openers, and 9:16 mobile line-wrap limits."
+                    },
+                    {
+                      "id": "sponsorship-rate-calculator",
+                      "name": "2027 Creator & UGC Sponsorship Rate & Usage Rights Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/sponsorship-rate-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Calculate creator and UGC sponsorship floor, market, and +20% anchor quotes with itemized paid usage rights, Spark Ads whitelisting, and category exclusivity."
+                    },
+                    {
+                      "id": "etsy-fee-profit-calculator",
+                      "name": "Etsy Fee & Profit Calculator + Break-Even Price",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/etsy-fee-profit-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Etsy listing, transaction, payment processing and Offsite Ads fees per sale, net profit and margin, break-even item price, and discount sensitivity for handmade, POD and digital sellers."
+                    },
+                    {
+                      "id": "print-on-demand-profit-calculator",
+                      "name": "Print-on-Demand Profit & Pricing Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "POD profit and margin per order after base cost, provider shipping, channel, payment and ad fees, with break-even price and target-margin price."
+                    },
+                    {
+                      "id": "rental-property-pnl-calculator",
+                      "name": "Rental Property & Airbnb P&L Calculator",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "NOI, monthly cash flow, cap rate, cash-on-cash return, DSCR, mortgage payment and break-even occupancy for long-term and short-term rentals."
+                    },
+                    {
+                      "id": "ats-resume-keyword-checker",
+                      "name": "ATS Resume Keyword Match & Gap Checker",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/ats-resume-keyword-checker/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Browser-only resume vs job description keyword match score, missing keywords, key phrases, quantified metrics and action-verb checks."
+                    },
+                    {
+                      "id": "us-eu-tariff-cpsc-calculator",
+                      "name": "台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/us-eu-tariff-cpsc-calculator/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Bilingual landed-cost calculator for Taiwan sellers shipping to the US and EU, plus a US CPSC recall lookup. Affiliate slot left empty."
+                    },
+                    {
+                      "id": "us-de-minimis-post-vs-courier-guide",
+                      "name": "美國小額關稅：中華郵政 vs 快遞",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Traditional Chinese guide comparing Chunghwa Post and courier charges after the US $800 de minimis suspension."
+                    },
+                    {
+                      "id": "eu-3-euro-customs-duty-guide",
+                      "name": "歐盟 €3 關稅新制",
+                      "channel": "free_web_tool",
+                      "url": "https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/",
+                      "status": "live",
+                      "pricing": "Free, client-side",
+                      "description": "Traditional Chinese guide to the EU €3 per declaration line duty from 2026-07-01."
+                    },
+                    {
+                      "id": "ecommerce-profit-cro-kit",
+                      "name": "E-Commerce Profit & CRO Command Kit on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "$19 — Shopify & DTC margin calculator and 40-point CRO scorecard."
+                    },
+                    {
+                      "id": "secretsweep-ci-kit",
+                      "name": "SecretSweep CI Kit on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "$29 Starter / $49 Pro — secret, API-key & PII leak scanner with Git history forensics."
+                    },
+                    {
+                      "id": "mcp-guard-kit",
+                      "name": "MCP Guard Kit on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/l/mcp-guard-kit",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "$19 Starter / $39 Pro - MCP config and server security hardening kit."
+                    },
+                    {
+                      "id": "agentcost-guard-kit",
+                      "name": "AgentCost Guard Kit on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/l/agentcost-guard-kit",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "$19 Starter / $39 Pro - AI agent token-cost controls and budgets."
+                    },
+                    {
+                      "id": "viralmotion-pro",
+                      "name": "ViralMotion Pro on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/l/viralmotion-pro",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "$19 / $39 - short-form creator motion and caption pack."
+                    },
+                    {
+                      "id": "ai-devsecops-pro-bundle",
+                      "name": "AI DevSecOps Pro Bundle on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "$79 - all-in-one bundle of the AI developer security kits."
+                    },
+                    {
+                      "id": "gumroad-storefront",
+                      "name": "Pro bundles on Gumroad",
+                      "channel": "gumroad_kit",
+                      "url": "https://nutty230.gumroad.com/",
+                      "status": "live",
+                      "pricing": "One-time purchase (see product page)",
+                      "description": "Kits and automation packs."
+                    },
+                    {
+                      "id": "devsecops-kits",
+                      "name": "DevSecOps & AI Agent Kits",
+                      "channel": "sister_hub",
+                      "url": "https://kentsmallt.github.io/devsecops-kits/",
+                      "status": "live",
+                      "pricing": "Free",
+                      "description": "Free client-side AI security, GEO, and GTM browser micro-tools."
+                    },
+                    {
+                      "id": "kits",
+                      "name": "6 Business & Creator Calculators",
+                      "channel": "sister_hub",
+                      "url": "https://kentsmallt.github.io/devsecops-kits/kits/",
+                      "status": "live",
+                      "pricing": "Free",
+                      "description": "E-commerce profit & CRO, SaaS churn, agency pricing, B2B outreach, creator monetization, and solopreneur AI vault calculators."
+                    },
+                    {
+                      "id": "shorts-studio-mcp",
+                      "name": "Shorts Studio MCP",
+                      "channel": "sister_hub",
+                      "url": "https://kentsmallt.github.io/shorts-studio-mcp/",
+                      "status": "live",
+                      "pricing": "Free",
+                      "description": "Local Python FFmpeg MCP server for 9:16 Shorts/TikTok/Reels automation."
+                    },
+                    {
+                      "id": "rivalbrief",
+                      "name": "RivalBrief",
+                      "channel": "sister_hub",
+                      "url": "https://kentsmallt.github.io/rivalbrief/",
+                      "status": "live",
+                      "pricing": "Free",
+                      "description": "Free competitor landing-page comparison and Markdown battlecard generator."
+                    },
+                    {
+                      "id": "apify-n8n-templates",
+                      "name": "Apify n8n Automation Templates",
+                      "channel": "sister_hub",
+                      "url": "https://kentsmallt.github.io/apify-n8n-templates/",
+                      "status": "live",
+                      "pricing": "Free",
+                      "description": "Five free, ready-to-import n8n JSON workflows for 0xnut6 Pay-Per-Event Apify Actors."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — rate limit exceeded.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "status": 429,
+                    "code": "RATE_LIMITED",
+                    "message": "Rate limit exceeded; retry after 30 seconds.",
+                    "request_id": "req_01JEXAMPLE0000000000000000",
+                    "retryable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "status",
+              "code",
+              "message"
+            ],
+            "properties": {
+              "status": {
+                "type": "integer"
+              },
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "PaymentRequired": {
+        "type": "object",
+        "description": "HTTP 402 body returned when a paid endpoint is called without a valid X-API-Key. It tells the caller to send a Gumroad license key in the X-API-Key header or use the free ?preview=true preview.",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Human- and machine-readable instruction to authenticate with a Gumroad license key."
+          },
+          "resource": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              }
+            }
+          },
+          "billing": {
+            "type": "object",
+            "properties": {
+              "primary": {
+                "type": "string",
+                "enum": [
+                  "gumroad_license_key"
+                ]
+              },
+              "header": {
+                "type": "string",
+                "enum": [
+                  "X-API-Key"
+                ]
+              },
+              "developers": {
+                "type": "string",
+                "format": "uri"
+              },
+              "kits": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "apify_pay_per_event": {
+                "type": "string",
+                "format": "uri"
+              },
+              "free_preview_hint": {
+                "type": "string"
+              }
+            }
+          },
+          "alternatives": {
+            "type": "object",
+            "properties": {
+              "api_key_header": {
+                "type": "string"
+              },
+              "gumroad_license_key": {
+                "type": "string"
+              },
+              "gumroad_kits": {
+                "type": "string"
+              },
+              "apify_actors": {
+                "type": "string"
+              },
+              "developers": {
+                "type": "string"
+              },
+              "free_preview_hint": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version",
+          "schema_versions",
+          "endpoints"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ]
+          },
+          "service": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "schema_versions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SecurityPostureAuditRequest": {
+        "type": "object",
+        "description": "Passive, read-only pre-check. Supply target_name plus at least one of url, domain, mcp_config, repo_snapshot. Only submit targets you own or are explicitly authorized to assess.",
+        "required": [
+          "target_name",
+          "authorization_confirmed"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ]
+          },
+          {
+            "required": [
+              "domain"
+            ]
+          },
+          {
+            "required": [
+              "mcp_config"
+            ]
+          },
+          {
+            "required": [
+              "repo_snapshot"
+            ]
+          }
+        ],
+        "properties": {
+          "target_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Client or project name echoed in the report."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Authorized http(s) URL; inspected with a single passive GET (headers, TLS certificate, public HTML)."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Domain for public SPF/DMARC/DKIM DNS TXT lookups."
+          },
+          "mcp_config": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "MCP client configuration object (e.g. contents of mcp.json or claude_desktop_config.json), audited statically. Secrets in evidence are redacted."
+          },
+          "repo_snapshot": {
+            "type": "object",
+            "description": "Static repository snapshot: relative file paths with text content. Nothing is executed.",
+            "required": [
+              "files"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "maxItems": 500,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "authorization_confirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "Must be true: the caller owns the target or has written authorization to assess it."
+          }
+        }
+      },
+      "SecurityFinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domain",
+          "severity",
+          "title",
+          "evidence",
+          "remediation",
+          "location"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Audit domain, e.g. 'MCP / AI Agents', 'Secrets & Keys', 'Supabase RLS', 'Next.js / Frontend', 'TLS / DNS'."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "INFO",
+              "PASS"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "Evidence with secrets redacted."
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      },
+      "SecurityPostureAuditReport": {
+        "type": "object",
+        "description": "Deterministic JSON Schema v1.0.0 emitted by sec_posture_audit.py --json. Field set is fixed.",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "target_name",
+          "audited_at_utc",
+          "target_url",
+          "target_repo",
+          "risk_score",
+          "grade",
+          "pass_fail",
+          "recommended_action",
+          "summary_counts",
+          "scorecard",
+          "findings"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "target_name": {
+            "type": "string"
+          },
+          "audited_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "target_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "risk_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Sum of severity weights, capped at 100. Grades: A<=10, B<=25, C<=50, D<=75, else F."
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F"
+            ]
+          },
+          "pass_fail": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "WARN",
+              "FAIL"
+            ],
+            "description": "FAIL if any CRITICAL/HIGH or risk_score>40; WARN if risk_score>15 or any MEDIUM; else PASS."
+          },
+          "recommended_action": {
+            "type": "string",
+            "enum": [
+              "PROCEED",
+              "PROCEED_WITH_CAUTION",
+              "BLOCK_AND_REMEDIATE"
+            ]
+          },
+          "summary_counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "INFO",
+              "PASS"
+            ],
+            "properties": {
+              "CRITICAL": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "HIGH": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "MEDIUM": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "LOW": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "INFO": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "PASS": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "scorecard": {
+            "type": "object",
+            "description": "Per audit domain traffic light.",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "RED",
+                "AMBER",
+                "GREEN"
+              ]
+            }
+          },
+          "findings": {
+            "type": "array",
+            "description": "Sorted by severity, then id, then location.",
+            "items": {
+              "$ref": "#/components/schemas/SecurityFinding"
+            }
+          }
+        }
+      },
+      "ShopifyAdaAuditRequest": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public storefront URL to audit (single passive GET of public HTML)."
+          },
+          "include_fix_snippets": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include copy-paste Shopify Liquid/HTML remediation snippets."
+          },
+          "max_examples_per_rule": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3
+          }
+        }
+      },
+      "AdaFinding": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "wcag",
+          "level",
+          "title",
+          "severity",
+          "impact",
+          "count",
+          "examples",
+          "fix"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "wcag": {
+            "type": "string",
+            "description": "WCAG 2.1 success criterion reference, e.g. 'WCAG 1.1.1'."
+          },
+          "level": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "SERIOUS",
+              "MODERATE",
+              "MINOR"
+            ]
+          },
+          "impact": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "snippet": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "selector_hint": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "fix": {
+            "type": "object",
+            "properties": {
+              "target_file": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "ShopifyAdaAuditReport": {
+        "type": "object",
+        "description": "Deterministic WCAG 2.1 AA report shape produced by shopify_ada_audit.py (report.json).",
+        "required": [
+          "meta",
+          "shopify",
+          "overlays_detected",
+          "summary",
+          "findings",
+          "passed_checks"
+        ],
+        "properties": {
+          "meta": {
+            "type": "object",
+            "required": [
+              "tool",
+              "version",
+              "scanned_at_utc",
+              "url",
+              "domain",
+              "disclaimer"
+            ],
+            "properties": {
+              "tool": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "scanned_at_utc": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "url": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              },
+              "page_title": {
+                "type": "string"
+              },
+              "html_bytes": {
+                "type": "integer"
+              },
+              "disclaimer": {
+                "type": "string"
+              }
+            }
+          },
+          "shopify": {
+            "type": "object",
+            "required": [
+              "is_shopify",
+              "confidence"
+            ],
+            "properties": {
+              "is_shopify": {
+                "type": "boolean"
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "NONE"
+                ]
+              },
+              "signals": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "theme_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "overlays_detected": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Accessibility overlay widgets found (overlays do not fix underlying markup)."
+          },
+          "summary": {
+            "type": "object",
+            "required": [
+              "ada_risk_score",
+              "risk_tier",
+              "failed_rules",
+              "passed_rules",
+              "total_violation_instances",
+              "severity_counts"
+            ],
+            "properties": {
+              "ada_risk_score": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "risk_tier": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MODERATE",
+                  "HIGH",
+                  "CRITICAL"
+                ],
+                "description": "CRITICAL>=65, HIGH>=40, MODERATE>=18, else LOW."
+              },
+              "failed_rules": {
+                "type": "integer"
+              },
+              "passed_rules": {
+                "type": "integer"
+              },
+              "total_violation_instances": {
+                "type": "integer"
+              },
+              "severity_counts": {
+                "type": "object",
+                "required": [
+                  "CRITICAL",
+                  "SERIOUS",
+                  "MODERATE",
+                  "MINOR"
+                ],
+                "properties": {
+                  "CRITICAL": {
+                    "type": "integer"
+                  },
+                  "SERIOUS": {
+                    "type": "integer"
+                  },
+                  "MODERATE": {
+                    "type": "integer"
+                  },
+                  "MINOR": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "visible_images_checked": {
+                "type": "integer"
+              },
+              "visible_form_controls_checked": {
+                "type": "integer"
+              },
+              "visible_headings_checked": {
+                "type": "integer"
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdaFinding"
+            }
+          },
+          "passed_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rule_id",
+                "wcag",
+                "title"
+              ],
+              "properties": {
+                "rule_id": {
+                  "type": "string"
+                },
+                "wcag": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TwTariffCalcRequest": {
+        "type": "object",
+        "required": [
+          "hs_code",
+          "goods_value",
+          "currency",
+          "duty_rate_pct"
+        ],
+        "properties": {
+          "hs_code": {
+            "type": "string",
+            "pattern": "^\\d{4}(\\.?\\d{2}){0,3}$",
+            "description": "HS / Taiwan CCC tariff code (4 to 10 digits)."
+          },
+          "goods_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Price paid or payable for the goods."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "TWD",
+              "USD",
+              "CNY",
+              "JPY",
+              "EUR"
+            ],
+            "default": "TWD"
+          },
+          "fx_rate_to_twd": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Required when currency is not TWD: TWD per 1 unit of currency."
+          },
+          "international_freight": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "description": "Freight to the Taiwan port of entry, same currency."
+          },
+          "insurance": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "duty_rate_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Import duty rate for the HS code, supplied by the caller from the Taiwan Customs tariff schedule."
+          },
+          "commodity_tax_rate_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 0
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "express",
+              "postal",
+              "general_import"
+            ],
+            "default": "express"
+          },
+          "duty_free_releases_this_half_year": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Prior low-value duty-free releases for the same taxpayer in the current half-year (Jan-Jun or Jul-Dec)."
+          },
+          "excluded_goods": {
+            "type": "boolean",
+            "default": false,
+            "description": "True for tobacco, alcohol or tariff-quota agricultural products, which never qualify for the NT$2,000 exemption."
+          },
+          "selling_price_twd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional resale price (TWD) to compute landed margin."
+          },
+          "other_costs_twd": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0,
+            "description": "Optional other per-unit costs (platform fees, domestic shipping, ads) in TWD."
+          }
+        }
+      },
+      "TwTariffCalcResponse": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "hs_code",
+          "customs_value_twd",
+          "de_minimis",
+          "charges_twd",
+          "landed_cost_twd",
+          "rules",
+          "disclaimer"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "hs_code": {
+            "type": "string"
+          },
+          "customs_value_twd": {
+            "type": "number",
+            "description": "Goods value + international freight + insurance, converted to TWD."
+          },
+          "de_minimis": {
+            "type": "object",
+            "required": [
+              "threshold_twd",
+              "eligible",
+              "applied",
+              "reason"
+            ],
+            "properties": {
+              "threshold_twd": {
+                "type": "integer",
+                "const": 2000
+              },
+              "eligible": {
+                "type": "boolean"
+              },
+              "applied": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "charges_twd": {
+            "type": "object",
+            "required": [
+              "import_duty",
+              "commodity_tax",
+              "business_tax",
+              "total_taxes"
+            ],
+            "properties": {
+              "import_duty": {
+                "type": "number",
+                "description": "customs_value x duty rate"
+              },
+              "commodity_tax": {
+                "type": "number",
+                "description": "(customs_value + import_duty) x commodity tax rate"
+              },
+              "business_tax": {
+                "type": "number",
+                "description": "(customs_value + import_duty + commodity_tax) x 5%"
+              },
+              "total_taxes": {
+                "type": "number"
+              }
+            }
+          },
+          "landed_cost_twd": {
+            "type": "number"
+          },
+          "margin": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "selling_price_twd": {
+                "type": "number"
+              },
+              "other_costs_twd": {
+                "type": "number"
+              },
+              "gross_profit_twd": {
+                "type": "number"
+              },
+              "gross_margin_pct": {
+                "type": "number"
+              }
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogTool": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "channel",
+          "url",
+          "status",
+          "pricing"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "marginlumen_api",
+              "apify_actor",
+              "free_web_tool",
+              "gumroad_kit",
+              "sister_hub"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "live",
+              "rolling_out"
+            ]
+          },
+          "pricing": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogResponse": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "generated_for",
+          "counts",
+          "tools"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "generated_for": {
+            "type": "string"
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogTool"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Gumroad license key from a MarginLumen kit purchase (for example SecretSweep CI Kit or the AI DevSecOps Pro Bundle), or a prepaid API key, sent in the X-API-Key header. Primary billing method."
+      }
+    }
+  }
+}

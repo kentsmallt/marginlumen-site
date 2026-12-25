@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSpy Privacy Policy — MarginLumen</title>
+<meta name="description" content="Privacy policy for the ShopSpy Profit &amp; Catalog Inspector Chrome extension: local-only processing, the public products.json request, Gumroad license checks, and no telemetry.">
+<link rel="canonical" href="https://marginlumen.com/privacy/shopspy/">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+main{padding:40px 0 64px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px}
+h1{margin:0 0 8px;font-size:30px;line-height:1.2}
+.meta{color:var(--muted);font-size:14px;margin:0 0 24px}
+h2{margin:28px 0 8px;font-size:20px}
+p,li{color:var(--muted)}
+ul{padding-left:20px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+
+header nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+header nav a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">MarginLumen</a>
+    <nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <article class="card">
+      <h1>ShopSpy Profit &amp; Catalog Inspector — Privacy Policy</h1>
+      <p class="meta">Effective date: December 25, 2026 · MarginLumen (marginlumen.com)</p>
+      <p>ShopSpy is built on a zero-backend, local-first architecture.</p>
+
+      <h2>1. Data processed locally</h2>
+      <ul>
+        <li><strong>Storefront page:</strong> only after you click the ShopSpy icon, ShopSpy reads the rendered page of the active tab (script sources, meta tags, Shopify theme values) to detect whether the site is a Shopify store, its theme and installed apps.</li>
+        <li><strong>Public catalog feed:</strong> for detected Shopify stores, ShopSpy requests that store's own public <code>/products.json</code> from the same site, inside your browser. It does not log in and does not access customer data, orders or admin pages.</li>
+        <li>Calculator inputs, settings, license cache and competitor watchlist are stored only in <code>chrome.storage.local</code> on your device.</li>
+      </ul>
+
+      <h2>2. Network requests</h2>
+      <ul>
+        <li>The storefront you inspect: its public <code>/products.json</code> only.</li>
+        <li><code>https://api.gumroad.com</code>: used only to verify or re-check a ShopSpy Pro license key. Only the license key and product ID are sent.</li>
+      </ul>
+
+      <h2>3. No telemetry, no tracking</h2>
+      <p>No analytics, no external CDNs, no remote code, no cookies, no accounts, no advertising networks, and no ShopSpy servers. ShopSpy does not sell or transfer user data.</p>
+
+      <h2>4. Deleting your data</h2>
+      <p>Uninstall the extension, or use <strong>Deactivate</strong> (license) and <strong>Clear</strong> (watchlist), to delete locally stored data.</p>
+
+      <h2>5. Contact</h2>
+      <p>Email <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>, see the <a href="/contact/">contact page</a>, or use the developer's Gumroad store: <a href="https://nutty230.gumroad.com">nutty230.gumroad.com</a>.</p>
+      <p class="meta"><a href="/privacy/">MarginLumen Privacy Policy</a> · <a href="/privacy/cleanclip/">CleanClip Privacy Policy</a></p>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">© 2026 MarginLumen · <a href="/">marginlumen.com</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a></div>
+</footer>
+</body>
+</html>

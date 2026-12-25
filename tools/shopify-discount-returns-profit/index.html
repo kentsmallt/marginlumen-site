@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Discount &amp; Returns Profit Calculator: True Net Profit (Free)</title>
+<meta name="description" content="Free Shopify discount and returns profit calculator. See true net profit, margin and break-even ROAS after promo codes, COGS, shipping, payment fees, ad cost and non-recoverable return costs.">
+<link rel="canonical" href="https://marginlumen.com/tools/shopify-discount-returns-profit/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="Shopify Discount &amp; Returns Profit Calculator: True Net Profit (Free)">
+<meta property="og:description" content="Calculate true Shopify net profit and break-even ROAS after promo codes, COGS, shipping, payment fees, and non-recoverable return costs.">
+<meta property="og:url" content="https://marginlumen.com/tools/shopify-discount-returns-profit/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta name="twitter:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Discount &amp; Returns Profit Calculator: True Net Profit (Free)">
+<meta name="twitter:description" content="Free Shopify discount and returns profit calculator with 3-scenario sensitivity table. 100% client-side.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--card2:#1b2440;--text:#e8eefc;--muted:#9fb0d0;--accent:#5eead4;--accent2:#818cf8;--danger:#fb7185;--warn:#fbbf24;--ok:#34d399;--border:#26304f;--radius:14px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#ffffff;--card2:#eef2fb;--text:#0f172a;--muted:#475569;--accent:#0d9488;--accent2:#4f46e5;--danger:#e11d48;--warn:#b45309;--ok:#047857;--border:#dbe2f0}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}
+header.site{border-bottom:1px solid var(--border);background:var(--card)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+.nav nav{display:flex;flex-wrap:wrap;gap:14px}.nav nav a{text-decoration:none;color:var(--muted);font-size:.92rem}.nav nav a:hover,.nav nav a[aria-current]{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;margin:.2em 0}
+h2{font-size:1.35rem;margin-top:1.8em}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card h3{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;resize:vertical}
+input[type=range]{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 140px}
+button,.btn{display:inline-block;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
+@media (prefers-color-scheme: light){button.primary,.btn.primary{color:#fff}}
+button:hover,.btn:hover{filter:brightness(1.08)}
+pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.84rem;min-height:80px;max-height:520px}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.out-head h3{margin:0}
+.small{font-size:.85rem;color:var(--muted)}
+.cta{margin-top:36px;border:1px solid var(--accent2);border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,rgba(129,140,248,.14),rgba(94,234,212,.10))}
+.cta h2{margin-top:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--border)}
+.sev-critical{color:#fff;background:#be123c;border-color:#be123c}.sev-high{color:var(--danger)}.sev-medium{color:var(--warn)}.sev-low{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.score{font-size:2.6rem;font-weight:800}
+.meter{height:12px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--border)}.meter>div{height:100%;width:0;transition:width .3s}
+.stage{position:relative;width:100%;max-width:320px;margin:0 auto}
+canvas#preview{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--border);background:#111}
+.checks label{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin-right:12px}
+.ok{color:var(--ok)}.bad{color:var(--danger)}
+.warnbox{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card2);border-radius:8px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:22px 20px;color:var(--muted);font-size:.88rem;text-align:center}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:600}
+
+/* Red-Team QA Round 3: prevent CSS Grid mobile overflow on long table/code cells */
+html,body{overflow-x:clip}
+.cols>*,.card{min-width:0}
+.card table{table-layout:fixed;width:100%;word-break:break-word}
+th,td{overflow-wrap:anywhere}
+
+/* Round 7: programmatic tools & comparison tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:12px 0;border:1px solid var(--border);border-radius:10px}
+.table-wrap table{margin:0;min-width:480px;table-layout:auto}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .k-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-val{font-size:1.45rem;font-weight:800;margin-top:4px;line-height:1.2}
+.kpi .k-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.pill-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card2);border:1px solid var(--border);color:var(--accent);margin-bottom:10px}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-sm{padding:6px 10px;font-size:.84rem;border-radius:8px}
+.dropzone{border:2px dashed var(--border);border-radius:10px;padding:14px;text-align:center;background:var(--card2);margin-bottom:10px;cursor:pointer}
+.dropzone.drag{border-color:var(--accent)}
+.breadcrumb{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media (max-width:720px){.honest-grid{grid-template-columns:1fr}}
+.tag-win{color:var(--ok);font-weight:700}
+.tag-warn{color:var(--warn);font-weight:700}
+
+.result-cta a.btn,.cta a.btn{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid var(--border);text-decoration:none;font-weight:600}
+.result-cta a.btn.primary,.cta a.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1020}
+.table-wrap,table{max-width:100%}
+table{display:table}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shopify Discount & Returns True Net Profit Calculator",
+  "url": "https://marginlumen.com/tools/shopify-discount-returns-profit/",
+  "description": "Free client-side Shopify discount and return-rate net profit calculator showing contribution margin, true break-even ROAS, and margin erosion across discount tiers.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "MarginLumen",
+    "url": "https://marginlumen.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to calculate true Shopify net profit after discounts and returns",
+  "step": [
+    {"@type": "HowToStep", "name": "Enter order price and discount", "text": "Input your full list price (AOV) and planned promo code or sale discount percentage."},
+    {"@type": "HowToStep", "name": "Add landed unit costs", "text": "Enter landed COGS, outbound shipping or 3PL pick-pack cost, and payment gateway percentage plus fixed fee."},
+    {"@type": "HowToStep", "name": "Model return rate and non-recoverable return cost", "text": "Input your historical return rate percentage and the unrecoverable cost per returned order (return label, restocking, or damaged inventory write-off)."},
+    {"@type": "HowToStep", "name": "Check break-even ROAS and scenario table", "text": "Review your true net profit per order, true break-even ROAS, and the 0% / 15% / 25% discount sensitivity matrix before launching a sale."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does a 20% discount cut net profit by much more than 20%?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A discount reduces top-line revenue dollar-for-dollar while fixed dollar costs like COGS, shipping, 3PL pick-pack, and ad CPA stay constant. On a store with a 35% pre-ad margin, a 20% promo code can cut net profit per order by over 50%."}
+    },
+    {
+      "@type": "Question",
+      "name": "How are returns factored into true net profit and break-even ROAS?",
+      "acceptedAnswer": {"@type": "Answer", "text": "On returned orders, you refund the discounted order revenue, usually do not recover the payment processing fee or outbound shipping, and incur an additional non-recoverable return cost (return shipping label plus damaged or unsellable stock write-off). Expected net profit subtracts return rate multiplied by refunded revenue plus return handling loss."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is my store financial data uploaded anywhere?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Every calculation runs locally in your browser with zero backend requests and zero tracking of your numbers."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "MarginLumen", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Shopify Discount & Returns Profit Calculator", "item": "https://marginlumen.com/tools/shopify-discount-returns-profit/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Home</a> / <span>Shopify Discount &amp; Returns Profit Calculator</span></nav>
+<div class="pill-note">100% Client-Side · Free · No Signup · Your Numbers Stay in Your Browser</div>
+<h1>Shopify Discount &amp; Returns True Net Profit Calculator</h1>
+<p class="lead">Before running a 15%–25% promo code or BFCM sale, see how discounts and return rates actually compress your contribution margin and push up your true break-even ROAS.</p>
+
+<section class="cols" aria-label="Calculator">
+  <div class="card">
+    <h2>1. Order, Discount &amp; Return Inputs</h2>
+    <div class="row">
+      <div><label for="listPrice">List Price / AOV ($)</label><input id="listPrice" type="number" step="0.01" min="0" value="68"></div>
+      <div><label for="discountPct">Discount Code / Sale (%)</label><input id="discountPct" type="number" step="0.5" min="0" max="95" value="20"></div>
+    </div>
+    <div class="row">
+      <div><label for="cogs">Landed COGS ($)</label><input id="cogs" type="number" step="0.01" min="0" value="16"></div>
+      <div><label for="shipping">Outbound Shipping &amp; 3PL ($)</label><input id="shipping" type="number" step="0.01" min="0" value="7.5"></div>
+    </div>
+    <div class="row">
+      <div><label for="feePct">Payment Fee (%)</label><input id="feePct" type="number" step="0.1" min="0" max="20" value="2.9"></div>
+      <div><label for="feeFixed">Payment Fixed Fee ($)</label><input id="feeFixed" type="number" step="0.01" min="0" value="0.30"></div>
+    </div>
+    <div class="row">
+      <div><label for="returnRate">Return Rate (%)</label><input id="returnRate" type="number" step="0.5" min="0" max="80" value="12"></div>
+      <div><label for="returnCost">Non-Recoverable Return Cost ($ / return)</label><input id="returnCost" type="number" step="0.5" min="0" value="11"></div>
+    </div>
+    <p class="small">Non-recoverable return cost = return label + inspection/restocking + damaged/unsellable write-off per returned order.</p>
+    <div class="row">
+      <div>
+        <label for="adMode">Ad Cost Input Mode</label>
+        <select id="adMode">
+          <option value="cpa">Ad CPA ($ per order)</option>
+          <option value="roas">Platform ROAS (x)</option>
+        </select>
+      </div>
+      <div>
+        <label for="adValue" id="adValueLabel">Ad CPA ($)</label>
+        <input id="adValue" type="number" step="0.1" min="0" value="14">
+      </div>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-sm" data-preset="apparel">Apparel (20% off, 18% returns)</button>
+      <button type="button" class="btn-sm" data-preset="beauty">Beauty/DTC (15% off, 6% returns)</button>
+      <button type="button" class="btn-sm" data-preset="bfcm">Heavy Sale (30% off, 15% returns)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. True Unit Economics Output</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Discounted Revenue</div><div class="k-val" id="outDiscRev">$54.40</div><div class="k-sub" id="outDiscAmt">-$13.60 discount</div></div>
+      <div class="kpi"><div class="k-label">True Net Profit / Order</div><div class="k-val" id="outNetAfter">$7.04</div><div class="k-sub" id="outNetBefore">Before returns: $14.89</div></div>
+      <div class="kpi"><div class="k-label">Effective Margin %</div><div class="k-val" id="outMarginPct">12.9%</div><div class="k-sub" id="outPreAdMargin">Pre-ad margin: 38.7%</div></div>
+      <div class="kpi"><div class="k-label">True Break-Even ROAS</div><div class="k-val" id="outBeRoas">2.59x</div><div class="k-sub" id="outAdCost">Ad spend: $14.00/order</div></div>
+    </div>
+    <div class="warnbox" id="outErosionBox">
+      <strong>Margin Erosion vs. Full Price (0% Discount, 0% Returns):</strong>
+      <span id="outErosionText"></span>
+    </div>
+<aside class="result-cta ml-result-cta" id="mlResultCta" data-result-state="ready" aria-label="Next step based on your result" style="margin-top:16px;padding:16px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--card2)"><h3 style="margin:0 0 6px">Keep discounts and returns from quietly eating your margin</h3><p class="small" style="margin:0 0 10px">Use the net profit above to set a discount ceiling. The E-Commerce Profit &amp; CRO Command Kit adds a multi-SKU profit spreadsheet, a break-even ROAS tracker and a CRO scorecard; ShopSpy Pro inspects competitor pricing and catalogs on Shopify stores.</p><div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><a class="btn primary" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=tool&amp;utm_campaign=shopify-discount-returns-profit&amp;utm_content=result-cta" rel="noopener">E-Commerce Profit &amp; CRO Kit ($19) →</a> <a class="btn" href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=tool&amp;utm_campaign=shopify-discount-returns-profit&amp;utm_content=result-cta" rel="noopener">ShopSpy Pro ($19 one-time) →</a></div><p class="small" style="margin:10px 0 0">One-time purchase on Gumroad. See the <a href="/refund/">refund policy</a>.</p></aside>
+
+    <div class="table-wrap" aria-label="Cost breakdown">
+      <table>
+        <thead><tr><th>Line Item</th><th>Per Order ($)</th><th>% of Discounted Rev</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-top:20px">
+  <h2>3. Discount vs. Return Rate Sensitivity Matrix</h2>
+  <p class="small">True Net Profit per order (and True Break-Even ROAS) across 0%, 15%, and 25% discount codes at three return-rate scenarios using your current COGS, shipping, fees, and ad cost.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Discount Tier</th>
+          <th id="retCol0">Low Returns (5%)</th>
+          <th id="retCol1">Current Returns (12%)</th>
+          <th id="retCol2">High Returns (20%)</th>
+        </tr>
+      </thead>
+      <tbody id="matrixBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<aside class="cta">
+  <h2>Need Multi-SKU Profit Tracking + a 40-Point CRO Audit?</h2>
+  <p>Stop guessing which SKUs bleed margin during promos. Get the <strong>E-Commerce Profit &amp; CRO Command Kit ($19 one-time)</strong>: multi-SKU Shopify/DTC profit spreadsheet, break-even ROAS tracker, and a 40-point conversion rate optimization scorecard — no monthly SaaS subscription.</p>
+  <div class="row" style="justify-content:flex-start">
+    <a class="btn primary" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=shopify-discount-returns" rel="noopener">Get E-Commerce Profit &amp; CRO Kit ($19) →</a>
+    <a class="btn" href="https://nutty230.gumroad.com/l/shopspy-shopify-pro?utm_source=marginlumen&amp;utm_medium=shopify-discount-returns" rel="noopener">Inspect Rivals with ShopSpy Pro ($19) →</a>
+    <a class="btn" href="https://marginlumen.com/?utm_source=marginlumen&amp;utm_medium=shopify-discount-returns" rel="noopener">Explore MarginLumen Hub →</a>
+    <a class="btn" href="/tools/shopify-profit-margin-calculator/">Price-Drop vs. Bundle Simulator</a>
+    <a class="btn" href="https://kentsmallt.github.io/devsecops-kits/kits/">6 Free Business Calculators</a>
+  </div>
+</aside>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>Why does a 20% promo code shrink net profit by more than 20%?</summary><p>Every dollar discounted comes straight out of your gross margin, while COGS, shipping, 3PL pick-pack, and paid ad acquisition costs remain fixed. If your pre-discount net margin is 25%, a 20% discount wipes out most of your profit unless AOV or conversion rate rises enough to lower CPA.</p></details>
+  <details><summary>How is True Break-Even ROAS calculated here?</summary><p>We compute Pre-Ad Contribution Profit = Discounted Revenue − Payment Fee − COGS − Outbound Shipping − Return Rate × (Discounted Revenue + Non-Recoverable Return Cost). True Break-Even ROAS = Discounted Revenue ÷ Pre-Ad Contribution Profit. If Pre-Ad Contribution Profit is zero or negative, no ROAS can make the order profitable.</p></details>
+  <details><summary>Are Shopify Payments fees refunded when a customer returns an order?</summary><p>On standard Shopify Payments and Stripe plans, original payment processing fees are generally not refunded on customer returns, which is why payment fees are kept as a real cost on every order in this model.</p></details>
+</section>
+
+<section aria-label="Related Tools">
+  <h2>More Free Tools</h2>
+  <div class="grid">
+    <article class="card"><h3><a href="/tools/shopify-profit-margin-calculator/">Shopify Margin &amp; Price-Drop Simulator</a></h3><p>Compare matching a competitor's 5–25% price cut against answering with a higher-margin bundle.</p></article>
+    <article class="card"><h3><a href="https://kentsmallt.github.io/devsecops-kits/kits/">6 Business &amp; Creator Calculators</a></h3><p>Interactive calculators for SaaS churn, agency pricing, B2B outreach ROI, and e-commerce CRO.</p></article>
+    <article class="card"><h3><a href="/tools/llms-txt-generator/">llms.txt &amp; AI Crawler Generator</a></h3><p>Generate an llms.txt file and robots.txt rules for your Shopify store or SaaS docs.</p></article>
+  </div>
+</section>
+<nav class="card" aria-label="Related tools" style="margin-top:20px"><h2 style="margin-top:0">Related free tools</h2><p><a href="/tools/shopify-profit-margin-calculator/">Shopify Profit Margin Calculator</a> · <a href="/tools/etsy-fee-profit-calculator/">Etsy Fee &amp; Profit Calculator</a> · <a href="/tools/print-on-demand-profit-calculator/">Print-on-Demand Profit Calculator</a> · <a href="/tariff-calculator/">Taiwan Tariff &amp; Landed Cost Calculator</a> · <a href="/compare/funnel-stack-cost/">Funnel &amp; email stack cost comparison</a> · <a href="/tools/">All free tools</a></p></nav>
+</main>
+<footer>Free, 100% client-side tools: nothing you type or paste leaves your browser. · <a href="/tools/">All free tools</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a> · <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad store</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function fmtUsd(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2); }
+  function fmtPct(v) { return (isFinite(v) ? v.toFixed(1) : "0.0") + "%"; }
+
+  function calcScenario(p, discPct, retPct) {
+    var discRev = p.listPrice * (1 - Math.min(discPct, 99) / 100);
+    var discAmt = p.listPrice - discRev;
+    var payFee = discRev * (p.feePct / 100) + (discRev > 0 ? p.feeFixed : 0);
+    var adCost = p.adMode === "roas" ? (p.adValue > 0 ? discRev / p.adValue : 0) : p.adValue;
+    var netBeforeRet = discRev - p.cogs - p.shipping - payFee - adCost;
+    var r = Math.min(retPct, 100) / 100;
+    var expectedRetLoss = r * (discRev + p.returnCost);
+    var netAfterRet = netBeforeRet - expectedRetLoss;
+    var preAdProfit = discRev - p.cogs - p.shipping - payFee - expectedRetLoss;
+    var effMarginPct = discRev > 0 ? (netAfterRet / discRev) * 100 : 0;
+    var preAdMarginPct = discRev > 0 ? (preAdProfit / discRev) * 100 : 0;
+    var beRoas = preAdProfit > 0 ? discRev / preAdProfit : Infinity;
+    return {
+      discRev: discRev, discAmt: discAmt, payFee: payFee, adCost: adCost,
+      netBeforeRet: netBeforeRet, expectedRetLoss: expectedRetLoss, netAfterRet: netAfterRet,
+      preAdProfit: preAdProfit, effMarginPct: effMarginPct, preAdMarginPct: preAdMarginPct, beRoas: beRoas
+    };
+  }
+
+  function render() {
+    var mode = document.getElementById("adMode").value;
+    document.getElementById("adValueLabel").textContent = mode === "roas" ? "Platform ROAS (x)" : "Ad CPA ($)";
+    var p = {
+      listPrice: num("listPrice"),
+      discountPct: num("discountPct"),
+      cogs: num("cogs"),
+      shipping: num("shipping"),
+      feePct: num("feePct"),
+      feeFixed: num("feeFixed"),
+      returnRate: num("returnRate"),
+      returnCost: num("returnCost"),
+      adMode: mode,
+      adValue: num("adValue")
+    };
+    var cur = calcScenario(p, p.discountPct, p.returnRate);
+    var base = calcScenario(p, 0, 0);
+    var erosion = base.netAfterRet - cur.netAfterRet;
+    var erosionPct = base.netAfterRet > 0 ? (erosion / base.netAfterRet) * 100 : 0;
+
+    document.getElementById("outDiscRev").textContent = fmtUsd(cur.discRev);
+    document.getElementById("outDiscAmt").textContent = "-" + fmtUsd(cur.discAmt) + " (" + p.discountPct.toFixed(1) + "% off)";
+    var netEl = document.getElementById("outNetAfter");
+    netEl.textContent = fmtUsd(cur.netAfterRet);
+    netEl.className = "k-val " + (cur.netAfterRet >= 0 ? "ok" : "bad");
+    document.getElementById("outNetBefore").textContent = "Before returns: " + fmtUsd(cur.netBeforeRet);
+
+    var mEl = document.getElementById("outMarginPct");
+    mEl.textContent = fmtPct(cur.effMarginPct);
+    mEl.className = "k-val " + (cur.effMarginPct >= 15 ? "ok" : (cur.effMarginPct < 0 ? "bad" : ""));
+    document.getElementById("outPreAdMargin").textContent = "Pre-ad margin: " + fmtPct(cur.preAdMarginPct);
+
+    var roasEl = document.getElementById("outBeRoas");
+    roasEl.textContent = isFinite(cur.beRoas) ? cur.beRoas.toFixed(2) + "x" : "Unprofitable";
+    roasEl.className = "k-val " + (isFinite(cur.beRoas) ? "" : "bad");
+    document.getElementById("outAdCost").textContent = "Ad spend: " + fmtUsd(cur.adCost) + "/order";
+
+    document.getElementById("outErosionText").textContent =
+      " Full-price, zero-return profit is " + fmtUsd(base.netAfterRet) + "/order. " +
+      "Your " + p.discountPct.toFixed(1) + "% discount + " + p.returnRate.toFixed(1) + "% return rate erodes " +
+      fmtUsd(erosion) + "/order" + (base.netAfterRet > 0 ? " (-" + erosionPct.toFixed(1) + "% of baseline profit)." : ".");
+
+    var rows = [
+      ["Discounted Revenue", cur.discRev],
+      ["Landed COGS", -p.cogs],
+      ["Outbound Shipping & 3PL", -p.shipping],
+      ["Payment Processing Fee", -cur.payFee],
+      ["Expected Return Loss (" + p.returnRate.toFixed(1) + "%)", -cur.expectedRetLoss],
+      ["Ad Spend", -cur.adCost],
+      ["True Net Profit / Order", cur.netAfterRet]
+    ];
+    var tb = document.getElementById("breakdownBody");
+    tb.innerHTML = rows.map(function (r, idx) {
+      var share = cur.discRev > 0 ? (r[1] / cur.discRev) * 100 : 0;
+      var cls = idx === rows.length - 1 ? (r[1] >= 0 ? "ok" : "bad") : "";
+      var tag = idx === rows.length - 1 ? "strong" : "span";
+      return "<tr><td><" + tag + ">" + r[0] + "</" + tag + "></td><td class='" + cls + "'><" + tag + ">" + fmtUsd(r[1]) + "</" + tag + "></td><td>" + fmtPct(share) + "</td></tr>";
+    }).join("");
+
+    var retCols = [Math.max(2, Math.round(p.returnRate * 0.5)), Math.round(p.returnRate * 10) / 10, Math.min(50, Math.round(p.returnRate + 8))];
+    if (retCols[0] === retCols[1]) retCols = [5, 12, 20];
+    document.getElementById("retCol0").textContent = "Lower Returns (" + retCols[0] + "%)";
+    document.getElementById("retCol1").textContent = "Current Returns (" + retCols[1] + "%)";
+    document.getElementById("retCol2").textContent = "Higher Returns (" + retCols[2] + "%)";
+
+    var discs = [0, 15, 25];
+    document.getElementById("matrixBody").innerHTML = discs.map(function (d) {
+      var cells = retCols.map(function (rc) {
+        var sc = calcScenario(p, d, rc);
+        var cls = sc.netAfterRet >= 0 ? "ok" : "bad";
+        var roasTxt = isFinite(sc.beRoas) ? sc.beRoas.toFixed(2) + "x BE ROAS" : "Negative margin";
+        return "<td><strong class='" + cls + "'>" + fmtUsd(sc.netAfterRet) + "</strong><br><span class='small'>" + roasTxt + "</span></td>";
+      }).join("");
+      return "<tr><td><strong>" + d + "% off</strong></td>" + cells + "</tr>";
+    }).join("");
+  }
+
+  var presets = {
+    apparel: { listPrice: 78, discountPct: 20, cogs: 18, shipping: 8, feePct: 2.9, feeFixed: 0.30, returnRate: 18, returnCost: 12, adMode: "cpa", adValue: 16 },
+    beauty:  { listPrice: 54, discountPct: 15, cogs: 9.5, shipping: 6, feePct: 2.9, feeFixed: 0.30, returnRate: 6, returnCost: 9, adMode: "cpa", adValue: 14 },
+    bfcm:    { listPrice: 68, discountPct: 30, cogs: 16, shipping: 7.5, feePct: 2.9, feeFixed: 0.30, returnRate: 15, returnCost: 11, adMode: "cpa", adValue: 12 }
+  };
+
+  document.querySelectorAll("input, select").forEach(function (el) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  document.querySelectorAll("button[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pr = presets[btn.getAttribute("data-preset")];
+      if (!pr) return;
+      Object.keys(pr).forEach(function (k) { document.getElementById(k).value = pr[k]; });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+<aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+</body>
+</html>

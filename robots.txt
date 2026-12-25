@@ -1,0 +1,60 @@
+# MarginLumen robots.txt — AI-crawler friendly
+# Agent discovery: https://marginlumen.com/llms.txt
+# OpenAPI 3.1.0: https://marginlumen.com/openapi.json
+# Agent manifest: https://marginlumen.com/agents.json
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://marginlumen.com/sitemap.xml
+
+# Free tools: https://marginlumen.com/tools/
+# Developers: https://marginlumen.com/developers/
+
+# LLM directory: https://marginlumen.com/llms.txt
+# LLM full directory: https://marginlumen.com/llms-full.txt
