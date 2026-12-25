@@ -176,10 +176,16 @@ export async function onRequest(context) {
   try {
     const url = new URL(request.url);
     const path = normalizePath(url);
-    const access = openAccess(request, env);
+    // HEAD is answered exactly like GET (same status and JSON headers) but with an empty body,
+    // so uptime monitors that probe with HEAD see 200 instead of 404.
+    const isHead = request.method === "HEAD";
+    const routed = isHead ? new Request(request.url, { method: "GET", headers: request.headers }) : request;
+    const access = openAccess(routed, env);
     const response = await handleRequest(access.request, access.env);
     const cleaned = await rewrite402(response);
-    return withJsonHeaders(await finalizeJson(cleaned, { path, method: request.method, opened: access.opened }));
+    const out = withJsonHeaders(await finalizeJson(cleaned, { path, method: routed.method, opened: access.opened }));
+    if (isHead) return new Response(null, { status: out.status, headers: out.headers });
+    return out;
   } catch (err) {
     return withJsonHeaders(
       new Response(

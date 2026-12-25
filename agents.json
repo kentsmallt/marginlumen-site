@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "manifest_type": "agent-discovery",
-  "status": "partial_rollout",
-  "status_note": "marginlumen.com is live and serves this manifest, llms.txt, openapi.json and the landing page. Live execution currently routes through the 5 public Apify Pay-Per-Event Actors listed under live_properties, while the direct /api/v1/* Cloudflare Worker endpoints on marginlumen.com are rolling out.",
+  "status": "live",
+  "status_note": "marginlumen.com is live and serves this manifest, llms.txt, openapi.json and the landing page. The direct /api/v1/* JSON endpoints on marginlumen.com are LIVE, FREE and OPEN: they return deterministic JSON and need no API key or payment. For bulk or scheduled runs, the same kinds of checks are also available as 5 public Apify Pay-Per-Event Actors listed under live_properties.",
   "provider": {
     "name": "MarginLumen",
     "url": "https://marginlumen.com/",
@@ -41,7 +41,7 @@
         "pass_fail",
         "recommended_action"
       ],
-      "status": "rolling_out",
+      "status": "live",
       "price_usd": 0,
       "access": "free_open"
     },
@@ -55,7 +55,7 @@
       ],
       "output_schema": "ShopifyAdaAuditReport",
       "output_schema_version": "1.0.0",
-      "status": "rolling_out",
+      "status": "live",
       "price_usd": 0,
       "access": "free_open"
     },
@@ -72,7 +72,7 @@
       ],
       "output_schema": "TwTariffCalcResponse",
       "output_schema_version": "1.0.0",
-      "status": "rolling_out",
+      "status": "live",
       "price_usd": 0,
       "access": "free_open"
     },
@@ -82,7 +82,7 @@
       "method": "GET",
       "endpoint": "https://marginlumen.com/api/v1/catalog/tools",
       "output_schema": "CatalogResponse",
-      "status": "rolling_out",
+      "status": "live",
       "price_usd": 0,
       "access": "free_open"
     },
@@ -92,7 +92,7 @@
       "method": "GET",
       "endpoint": "https://marginlumen.com/api/v1/health",
       "output_schema": "HealthResponse",
-      "status": "rolling_out",
+      "status": "live",
       "price_usd": 0,
       "access": "free_open"
     }
@@ -351,7 +351,112 @@
           "profit-leak list"
         ],
         "intake_mailto": "mailto:support@marginlumen.com?subject=%2479%20Shopify%20Express%20Single-Store%20Margin%20Audit"
+      },
+      {
+        "id": "svc-aeo-geo-audit",
+        "name": "AEO / GEO AI-Search Visibility Audit",
+        "url": "https://marginlumen.com/services/#aeo-geo",
+        "price_usd": 149,
+        "turnaround_hours": 24,
+        "deliverables": [
+          "AI crawler access check (robots.txt and HTTP responses for OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot)",
+          "llms.txt, sitemap.xml and JSON-LD gap list",
+          "buyer-question citation check (up to 25 questions)",
+          "top 5 prioritized fixes (PDF + Markdown)"
+        ],
+        "limits": "Measures technical readability and observed citations; no ranking or citation guarantees.",
+        "upgrade": {
+          "id": "svc-aeo-geo-fix-pr",
+          "name": "24h AEO / GEO Technical Fix PR",
+          "price_usd": 499,
+          "turnaround_hours": 24
+        },
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%24149%20AEO%2FGEO%20AI-Search%20Visibility%20Audit"
+      },
+      {
+        "id": "svc-ls-migration-lite",
+        "name": "Lemon Squeezy Migration: Checkout + Webhook Migration PR",
+        "url": "https://marginlumen.com/migrate/lemon-squeezy/#lite",
+        "price_usd": 299,
+        "turnaround_hours": 48,
+        "deliverables": [
+          "checkout replaced with target provider",
+          "webhook handler with signature verification",
+          "event mapping table",
+          "sandbox test results in the PR"
+        ],
+        "intake_mailto": "mailto:support@marginlumen.com?subject=Lemon%20Squeezy%20migration"
+      },
+      {
+        "id": "svc-ls-migration-pro",
+        "name": "Lemon Squeezy Migration: Full Subscriptions + Signing Secret Cutover",
+        "url": "https://marginlumen.com/migrate/lemon-squeezy/#pro",
+        "price_usd": 599,
+        "turnaround_hours": 48,
+        "deliverables": [
+          "everything in the USD 299 package",
+          "subscription status mapping",
+          "signing-secret cutover steps with retry and duplicate handling",
+          "cutover runbook"
+        ],
+        "intake_mailto": "mailto:support@marginlumen.com?subject=Lemon%20Squeezy%20migration"
+      },
+      {
+        "id": "svc-ls-migration-license",
+        "name": "Lemon Squeezy Migration: Dual-Track Legacy License Key Verification API",
+        "url": "https://marginlumen.com/migrate/lemon-squeezy/#license",
+        "price_usd": 799,
+        "turnaround_hours": 48,
+        "deliverables": [
+          "everything in the USD 599 package",
+          "dual-track license verification endpoint",
+          "license key import script keeping existing key strings",
+          "tests for valid, expired, disabled and unknown keys"
+        ],
+        "intake_mailto": "mailto:support@marginlumen.com?subject=Lemon%20Squeezy%20migration"
       }
     ]
-  }
+  },
+  "pages": [
+    {
+      "url": "https://marginlumen.com/services/",
+      "name": "Fixed-price done-for-you services"
+    },
+    {
+      "url": "https://marginlumen.com/migrate/lemon-squeezy/",
+      "name": "Lemon Squeezy migration packages ($299 / $599 / $799)"
+    },
+    {
+      "url": "https://marginlumen.com/compare/zapier-vs-make-vs-n8n-pricing-calculator/",
+      "name": "Zapier vs Make vs n8n Pricing (2026)"
+    },
+    {
+      "url": "https://marginlumen.com/compare/mailchimp-vs-kit-vs-systeme-io/",
+      "name": "Mailchimp vs Kit vs Systeme.io (2026)"
+    },
+    {
+      "url": "https://marginlumen.com/compare/shopify-vs-gumroad-seller-fee-calculator/",
+      "name": "Shopify vs Gumroad Seller Fee & Margin Calculator (2026)"
+    },
+    {
+      "url": "https://marginlumen.com/compare/funnel-stack-cost/",
+      "name": "Funnel & Email Stack Cost Comparison"
+    },
+    {
+      "url": "https://marginlumen.com/compare/clickfunnels-vs-systeme-io-2026/",
+      "name": "ClickFunnels vs Systeme.io (2026)"
+    },
+    {
+      "url": "https://marginlumen.com/compare/kajabi-vs-systeme-io-2026/",
+      "name": "Kajabi vs Systeme.io (2026)"
+    },
+    {
+      "url": "https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/",
+      "name": "ZeroBounce vs Apify Email Verifier"
+    },
+    {
+      "url": "https://marginlumen.com/refund/",
+      "name": "Refund policy (includes fixed-price services)"
+    }
+  ]
 }

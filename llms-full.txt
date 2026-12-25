@@ -2,11 +2,11 @@
 
 > Agent-First Security Posture Auditing, E-Commerce Compliance & Cross-Border Margin Intelligence. Deterministic, machine-readable pre-checks that autonomous AI agents can call and pay for per event before they deploy, buy, import or integrate.
 
-> Status: marginlumen.com is live and serves this discovery file, the landing page and the agent manifests. Live execution currently routes through our 5 public Apify Pay-Per-Event Actors at https://apify.com/0xnut6, while the direct /api/v1/* Cloudflare Worker endpoints on marginlumen.com are rolling out. All apify.com, kentsmallt.github.io and nutty230.gumroad.com links listed here were verified live (HTTP 200) on 2026-12-25.
+> Status: marginlumen.com is live and serves this discovery file, the landing page and the agent manifests. The direct /api/v1/* JSON endpoints on marginlumen.com are LIVE, FREE and OPEN (deterministic JSON, no API key or payment). For bulk or scheduled runs, the same kinds of checks are also available as 5 public Apify Pay-Per-Event Actors at https://apify.com/0xnut6. All apify.com, kentsmallt.github.io and nutty230.gumroad.com links listed here were verified live (HTTP 200) on 2026-12-25.
 
 MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas, explicit pass/fail gates, free open /api/v1/* JSON endpoints (no API key), Apify Pay-Per-Event Actors for bulk runs, fixed-price done-for-you services, and a strict passive, read-only, authorization-required safety policy.
 
-## Machine-Readable Endpoints (marginlumen.com, direct /api/v1/* rolling out)
+## Machine-Readable Endpoints (marginlumen.com, direct /api/v1/* live, free and open)
 
 - [Passive Security Posture Pre-Check API](https://marginlumen.com/api/v1/security/posture-audit): POST. Accepts an authorized `url`, `domain`, `mcp_config` or `repo_snapshot`; returns deterministic JSON Schema v1.0.0 (`schema_version`, `risk_score` 0-100, `grade` A-F, `pass_fail` PASS/WARN/FAIL, `recommended_action` PROCEED/PROCEED_WITH_CAUTION/BLOCK_AND_REMEDIATE, `summary_counts`, `scorecard`, `findings[]`). Passive, read-only, authorized targets only. Free and open: no API key or payment required (?preview=true returns a shorter preview).
 - [Shopify ADA / WCAG Accessibility Pre-Audit API](https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit): POST. Deterministic WCAG 2.1 AA violation and ADA risk report for a public Shopify storefront, with Liquid/HTML fix snippets. Free and open: no API key or payment required (?preview=true returns a shorter preview).
@@ -35,6 +35,9 @@ MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas
 - [ClickFunnels vs Systeme.io (2026)](https://marginlumen.com/compare/clickfunnels-vs-systeme-io-2026/): In-browser total cost calculator by contacts, funnels, monthly email sends and courses, with plan limits checked 2026-12-26. Contains a disclosed affiliate link.
 - [Kajabi vs Systeme.io (2026)](https://marginlumen.com/compare/kajabi-vs-systeme-io-2026/): In-browser creator/course stack cost calculator by products, contacts and monthly revenue, plus where Kajabi still wins. Contains a disclosed affiliate link.
 - [ZeroBounce vs Apify Email Verifier](https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/): Bulk email verification cost from 1,000 to 500,000 emails/month; Apify Pay-Per-Event DNS-layer pre-filter (syntax, typo, disposable, MX, SPF, DMARC; no SMTP pinging) at $0.50 per 1,000 vs ZeroBounce and NeverBounce credit packs.
+- [Zapier vs Make vs n8n Pricing (2026)](https://marginlumen.com/compare/zapier-vs-make-vs-n8n-pricing-calculator/): Compare Zapier, Make and n8n Cloud list prices by monthly usage. Official prices checked 2026-12-26.
+- [Mailchimp vs Kit vs Systeme.io (2026)](https://marginlumen.com/compare/mailchimp-vs-kit-vs-systeme-io/): Newsletter and funnel cost by list size. Official prices checked 2026-12-26. Contains a disclosed Systeme.io affiliate link.
+- [Shopify vs Gumroad Seller Fee & Margin Calculator (2026)](https://marginlumen.com/compare/shopify-vs-gumroad-seller-fee-calculator/): Shopify plan cost compared with Gumroad fees, plus optional Etsy rates. Official prices checked 2026-12-26.
 
 ## Fixed-Price Done-For-You Services (https://marginlumen.com/services/)
 
@@ -43,6 +46,8 @@ Fixed-price, AI-assisted micro-services for humans and for agents booking on beh
 - [n8n Workflow Fix or 2-App Automation Setup](https://marginlumen.com/services/#n8n): USD 79 fixed. Turnaround 24h. Fix one broken n8n workflow or build one new workflow connecting up to 2 apps. Deliverables: tested workflow JSON export, test note, Loom or written walkthrough, 1 revision.
 - [1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit](https://marginlumen.com/services/#lead-hygiene): USD 99 fixed. Turnaround 24h. Up to 1,000 lead rows. Deliverables: clean CSV, MX/SPF/DMARC status, bounce-risk score per row, domain deliverability summary. DNS/authentication checks only; no SMTP mailbox probing.
 - [Shopify True Net Margin + 3-Competitor Pricing Snapshot](https://marginlumen.com/services/#shopify-margin): USD 149 fixed. Turnaround 48h. Deliverables: SKU-level true net margin model, 3-competitor price/promotion benchmark, actionable profit-leak report. Express option: USD 79 single-store margin audit without competitors.
+- [AEO / GEO AI-Search Visibility Audit](https://marginlumen.com/services/#aeo-geo): USD 149 fixed. Turnaround 24h. AI crawler access check (OAI-SearchBot, PerplexityBot, ClaudeBot, Googlebot), llms.txt, sitemap and JSON-LD gap list, buyer-question citation check (up to 25 questions) and top 5 prioritized fixes. Optional USD 499 24h technical fix PR (llms.txt, robots.txt AI-crawler rules, Organization/Product/FAQ JSON-LD). No ranking or citation guarantees.
+- [Lemon Squeezy Migration](https://marginlumen.com/migrate/lemon-squeezy/): fixed-price migration before Lemon Squeezy stops processing payments on 2027-03-31. USD 299 checkout + webhook migration PR; USD 599 full subscriptions + signing secret cutover; USD 799 dual-track legacy license key verification API. Target provider: Paddle, Dodo Payments or Creem. Delivered as a tested pull request, sandbox/test mode only.
 - Structured service metadata: `services` object in [agents.json](https://marginlumen.com/agents.json).
 
 ## Developers, API Access & Contact

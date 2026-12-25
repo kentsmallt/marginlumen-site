@@ -4,7 +4,7 @@
     "title": "MarginLumen Agent-First API",
     "version": "1.0.0",
     "summary": "Agent-first security posture auditing, e-commerce compliance and cross-border margin intelligence.",
-    "description": "Machine-readable contract for autonomous AI agents. STATUS: marginlumen.com is live and serves this specification and the other discovery files. The direct /api/v1/* Cloudflare Worker endpoints described here are rolling out; live execution currently routes through our 5 public Apify Pay-Per-Event Actors. Live products: Apify Actors at https://apify.com/0xnut6, free tools at https://kentsmallt.github.io/ai-creator-tools/ and kits at https://nutty230.gumroad.com/. Security endpoints are passive and read-only and may only be used on targets the caller owns or is authorized to assess. Billing: paid endpoints accept a Gumroad license key from a MarginLumen kit purchase in the X-API-Key header, and ?preview=true returns a free redacted preview. Agents on Apify can run the same checks as Pay-Per-Event Actors. Details: https://marginlumen.com/developers/.",
+    "description": "Machine-readable contract for autonomous AI agents. STATUS: marginlumen.com is live and serves this specification and the other discovery files. The direct /api/v1/* JSON endpoints described here are LIVE, FREE and OPEN: they return deterministic JSON with no API key or payment. For bulk or scheduled runs, the same kinds of checks are also available as 5 public Apify Pay-Per-Event Actors. Live products: Apify Actors at https://apify.com/0xnut6, free tools at https://kentsmallt.github.io/ai-creator-tools/ and kits at https://nutty230.gumroad.com/. Security endpoints are passive and read-only and may only be used on targets the caller owns or is authorized to assess. Billing: every /api/v1/* endpoint is free and open; no API key, license key or payment is required. ?preview=true returns a shorter preview of the same schema. Agents on Apify can run the same checks as Pay-Per-Event Actors. Details: https://marginlumen.com/developers/.",
     "contact": {
       "name": "MarginLumen",
       "url": "https://kentsmallt.github.io/ai-creator-tools/",
@@ -14,7 +14,7 @@
   "servers": [
     {
       "url": "https://marginlumen.com",
-      "description": "marginlumen.com production server (live for static discovery files; direct /api/v1/* Cloudflare Worker endpoints rolling out)"
+      "description": "marginlumen.com production server (live; /api/v1/* JSON endpoints are free and open, no API key required)"
     }
   ],
   "tags": [
@@ -748,7 +748,7 @@
                       "name": "Health",
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/health",
-                      "status": "rolling_out",
+                      "status": "live",
                       "pricing": "Free",
                       "description": "GET /api/v1/health"
                     },
@@ -757,7 +757,7 @@
                       "name": "Passive Security Posture Pre-Check API",
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/security/posture-audit",
-                      "status": "rolling_out",
+                      "status": "live",
                       "pricing": "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/",
                       "description": "POST /api/v1/security/posture-audit"
                     },
@@ -766,7 +766,7 @@
                       "name": "Shopify ADA / WCAG Accessibility Pre-Audit API",
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit",
-                      "status": "rolling_out",
+                      "status": "live",
                       "pricing": "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/",
                       "description": "POST /api/v1/ecommerce/shopify-ada-audit"
                     },
@@ -775,7 +775,7 @@
                       "name": "Taiwan Cross-Border Tariff & Landed Cost Calculator API",
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
-                      "status": "rolling_out",
+                      "status": "live",
                       "pricing": "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/",
                       "description": "POST /api/v1/trade/tw-tariff-calc"
                     },
@@ -784,7 +784,7 @@
                       "name": "Tool Catalog",
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/catalog/tools",
-                      "status": "rolling_out",
+                      "status": "live",
                       "pricing": "Free",
                       "description": "GET /api/v1/catalog/tools"
                     },
@@ -2045,8 +2045,7 @@
           "status": {
             "type": "string",
             "enum": [
-              "live",
-              "rolling_out"
+              "live"
             ]
           },
           "pricing": {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fixed-Price Services: n8n Fixes, Lead List Hygiene, Shopify Margin Audits | MarginLumen</title>
+<title>Fixed-Price Services: n8n Fixes, Lead List Hygiene, Shopify Margin &amp; AI-Search Audits | MarginLumen</title>
 <meta name="description" content="Three fixed-price, AI-assisted micro-services delivered in 24–48 hours: $79 n8n workflow fix or 2-app automation, $99 audit of up to 1,000 leads for email DNS/MX/SPF/DMARC hygiene, $149 Shopify true net margin plus 3-competitor pricing snapshot. Pay only after scope confirmation.">
 <link rel="canonical" href="https://marginlumen.com/services/">
 <meta name="robots" content="index, follow">
@@ -83,6 +83,21 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
 @media (max-width:640px){.nav{flex-wrap:wrap;padding:10px 0}.nav nav{gap:4px 14px;justify-content:flex-start}.nav nav a{font-size:14px}.hero{padding:36px 0 24px}.card{padding:20px}.agents{padding:22px}.btn{width:100%}}
+
+.fallback{font-size:13.5px;color:var(--muted);margin-top:2px}
+.fallback a{font-weight:600}
+.copybtn{font:inherit;font-weight:600;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.who{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:8px}
+.who h2{margin-top:0}
+.who p{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table.sample-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.sample-table th,table.sample-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+table.sample-table th{background:#eef2ff}
+.flag-bad{color:#b91c1c;font-weight:600}
+.flag-warn{color:#92400e;font-weight:600}
+.migrate-note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:18px 22px;margin-top:22px}
+.migrate-note p{margin:6px 0 0;color:#7c2d12}
 </style>
 <script type="application/ld+json">
 {
@@ -144,6 +159,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
             "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
             "serviceType": "Shopify profit margin and competitor pricing audit",
             "description": "SKU-level true net margin model, price and promotion benchmark against up to 3 competitor stores, and an actionable profit-leak report. Delivered within 48 hours. A $79 Express single-store margin audit without the competitor set is also available.",
+            "provider": { "@id": "https://marginlumen.com/#organization" }
+          }
+        },
+        {
+          "@type": "Offer",
+          "price": "149",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://marginlumen.com/services/#aeo-geo",
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://marginlumen.com/services/#aeo-geo",
+            "name": "AEO / GEO AI-Search Visibility Audit",
+            "serviceType": "AI search visibility audit",
+            "description": "AI crawler access check, llms.txt, sitemap and JSON-LD gap list, buyer-question citation check and top 5 prioritized fixes. Delivered within 24 hours. Optional $499 24h technical fix PR.",
             "provider": { "@id": "https://marginlumen.com/#organization" }
           }
         },
@@ -222,9 +252,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
   <div class="hero">
     <div class="wrap">
       <h1>Fixed-price fixes and audits, delivered in 24–48 hours.</h1>
-      <p class="lead">Three small, clearly scoped services for automation builders, outbound teams and Shopify sellers. AI-assisted and checked by a person before delivery. One flat price per package, and you pay only after we confirm the scope by email.</p>
+      <p class="lead">Four clearly scoped services for automation builders, outbound teams, Shopify sellers and businesses that want to show up in AI search. AI-assisted and checked by a person before delivery. One flat price per package, and you pay only after we confirm the scope by email.</p>
       <div class="btns">
-        <a class="btn primary" href="#packages">See the 3 packages</a>
+        <a class="btn primary" href="#packages">See the packages</a>
         <a class="btn" href="#how-to-book">How booking works</a>
       </div>
       <div class="trust">
@@ -232,9 +262,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
         <span>Pay only after scope confirmation</span>
         <span>100% money-back if we miss the 24–48h window</span>
         <span>No passwords or store logins needed</span>
+        <span>Built by Kent Chiang · <a href="https://x.com/0xnut6" rel="noopener">@0xnut6</a></span>
       </div>
     </div>
   </div>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="who">
+        <h2>Who does the work</h2>
+        <p>Every order is handled by <strong>Kent Chiang · <a href="https://x.com/0xnut6" rel="noopener">@0xnut6</a> · <a href="https://github.com/kentsmallt" rel="noopener">github.com/kentsmallt</a></strong>, the independent developer behind MarginLumen. The free calculators are open source at <a href="https://github.com/kentsmallt/ai-creator-tools" rel="noopener">github.com/kentsmallt/ai-creator-tools</a>, and the same checks behind the lead and Shopify audits run as public <a href="https://apify.com/0xnut6" rel="noopener">Apify Actors</a>.</p>
+      </div>
+      <div class="migrate-note" id="lemon-squeezy">
+        <strong>Still selling on Lemon Squeezy?</strong>
+        <p>Lemon Squeezy stops processing payments on March 31, 2027. Fixed-price migration packages from $299 move checkout, webhooks, subscriptions and license-key checks to Paddle, Dodo Payments or Creem. <a href="/migrate/lemon-squeezy/">See the Lemon Squeezy migration packages →</a></p>
+      </div>
+    </div>
+  </section>
 
   <section id="packages">
     <div class="wrap">
@@ -268,6 +312,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
           </div>
           <div class="cta">
             <a class="btn primary" href="mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup&amp;body=Service%3A%20%2479%20%E2%80%94%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup%20%2824h%29%0A%0A1.%20Fix%20an%20existing%20workflow%2C%20or%20build%20a%20new%20one%3F%0A2.%20Apps%20involved%20%28up%20to%202%29%3A%0A3.%20What%20should%20happen%20%28expected%20result%29%3A%0A4.%20Error%20message%2C%20if%20it%20is%20a%20fix%20%28hide%20tokens%29%3A%0A5.%20Workflow%20export%20attached%3F%20%28yes%2Fno%20%E2%80%94%20please%20remove%20secrets%29%0A6.%20Sample%20input%3A%0A7.%20Walkthrough%20preference%3A%20written%20%2F%20Loom%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $79 n8n package</a>
+            <div class="fallback">
+              <!--email_off-->
+              <span>No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <!--/email_off-->
+              <!-- gumroad-checkout-slot: n8n-workflow-fix-79 (replace the mailto button above with the Gumroad checkout URL once the service product is published) -->
+            </div>
           </div>
         </article>
 
@@ -296,6 +346,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
           </div>
           <div class="cta">
             <a class="btn primary" href="mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit&amp;body=Service%3A%20%2499%20%E2%80%94%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit%20%2824h%29%0A%0A1.%20Approximate%20number%20of%20rows%20%28up%20to%201%2C000%29%3A%0A2.%20File%20format%20%28CSV%20%2F%20XLSX%20%2F%20Google%20Sheet%29%3A%0A3.%20Columns%20to%20keep%20in%20the%20output%3A%0A4.%20Anything%20specific%20you%20want%20flagged%3A%0A%0APlease%20attach%20the%20list%20after%20we%20confirm%20scope.%20I%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $99 lead audit</a>
+            <div class="fallback">
+              <!--email_off-->
+              <span>No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <!--/email_off-->
+              <!-- gumroad-checkout-slot: lead-hygiene-audit-99 (replace the mailto button above with the Gumroad checkout URL once the service product is published) -->
+            </div>
           </div>
           <p class="alt">Prefer to run it yourself? See <a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs our Apify email verifier</a>.</p>
         </article>
@@ -324,11 +380,120 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
           </div>
           <div class="cta">
             <a class="btn primary" href="mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot&amp;body=Service%3A%20%24149%20%E2%80%94%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot%20%2848h%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Competitor%20store%20URLs%20%28up%20to%203%29%3A%0A3.%20Number%20of%20SKUs%20to%20model%3A%0A4.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A5.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $149 snapshot</a>
+            <div class="fallback">
+              <!--email_off-->
+              <span>No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <!--/email_off-->
+              <!-- gumroad-checkout-slot: shopify-margin-snapshot-149 (replace the mailto button above with the Gumroad checkout URL once the service product is published) -->
+            </div>
             <a class="btn" href="mailto:support@marginlumen.com?subject=%2479%20Shopify%20Express%20Single-Store%20Margin%20Audit&amp;body=Service%3A%20%2479%20%E2%80%94%20Shopify%20Express%20Single-Store%20Margin%20Audit%20%2848h%2C%20no%20competitor%20set%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Number%20of%20SKUs%20to%20model%3A%0A3.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A4.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">$79 Express: single-store margin audit</a>
           </div>
           <p class="alt">DIY first? Try the free <a href="/tools/shopify-profit-margin-calculator/">Shopify profit margin calculator</a> or the <a href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=services&amp;utm_campaign=shopify-margin" rel="noopener">E-Commerce Profit &amp; CRO Command Kit ($19)</a>.</p>
         </article>
 
+
+        <article class="card" id="aeo-geo">
+          <span class="tag time">24h turnaround</span>
+          <h3>AEO / GEO AI-Search Visibility Audit</h3>
+          <p class="price">$149 <small>USD, fixed</small></p>
+          <p class="meta">One website. How readable it is for AI search and answer engines.</p>
+          <div class="grow">
+            <h4>What you get</h4>
+            <ul>
+              <li>AI crawler access check: robots.txt rules and HTTP responses for OAI-SearchBot, PerplexityBot, ClaudeBot and Googlebot</li>
+              <li>llms.txt, sitemap.xml and JSON-LD structured data gap list (Organization, Product, FAQ)</li>
+              <li>Buyer-question citation check: up to 25 questions your buyers ask AI assistants, noting who gets cited</li>
+              <li>Top 5 prioritized fixes (PDF + Markdown)</li>
+            </ul>
+            <h4>You send</h4>
+            <ul>
+              <li>Your website URL</li>
+              <li>Optional: up to 3 competitor URLs and the questions you want to be recommended for</li>
+            </ul>
+            <h4>Not included</h4>
+            <ul>
+              <li>Guaranteed rankings or citations in any AI assistant. The audit measures technical readability and observed citations; it cannot control what an AI model answers.</li>
+            </ul>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="mailto:support@marginlumen.com?subject=%24149%20AEO%2FGEO%20AI-Search%20Visibility%20Audit&amp;body=Service%3A%20%24149%20%E2%80%94%20AEO%2FGEO%20AI-Search%20Visibility%20Audit%20%2824h%29%0A%0A1.%20Your%20website%20URL%3A%0A2.%20Competitor%20URLs%20%28up%20to%203%2C%20optional%29%3A%0A3.%20Questions%20you%20want%20to%20be%20recommended%20for%20%28optional%29%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $149 AI-search audit</a>
+            <a class="btn" href="mailto:support@marginlumen.com?subject=%24499%2024h%20AEO%2FGEO%20Technical%20Fix%20PR&amp;body=Service%3A%20%24499%20%E2%80%94%2024h%20AEO%2FGEO%20Technical%20Fix%20PR%0A%0A1.%20Your%20website%20URL%3A%0A2.%20Where%20the%20code%20lives%20%28GitHub%20repo%2C%20CMS%2C%20site%20builder%29%3A%0A3.%20Already%20have%20the%20%24149%20audit%3F%20%28yes%2Fno%29%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">$499 option: 24h technical fix PR</a>
+            <div class="fallback">
+              <!--email_off-->
+              <span>No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%24149%20AEO%2FGEO%20AI-Search%20Visibility%20Audit" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <!--/email_off-->
+              <!-- gumroad-checkout-slot: aeo-geo-audit-149 (replace the mailto button above with the Gumroad checkout URL once the service product is published) -->
+            </div>
+          </div>
+          <p class="alt">The $499 fix PR writes your llms.txt, corrects robots.txt AI-crawler rules and adds Organization / Product / FAQ JSON-LD, delivered as a pull request or ready-to-paste files within 24 hours. DIY first? Try the free <a href="/tools/llms-txt-generator/">llms.txt generator</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="samples">
+    <div class="wrap">
+      <h2>See exactly what you get</h2>
+      <p class="sub">Sample deliverables with made-up data, showing the format of each delivery. Your files use your own store, list or website.</p>
+      <div class="samples">
+        <article class="sample">
+          <h3>$149 Shopify snapshot — profit-leak report (excerpt)</h3>
+          <div class="tablewrap"><table class="sample-table">
+            <thead><tr><th>SKU</th><th>Price</th><th>Net / order</th><th>Margin</th><th>Flag</th></tr></thead>
+            <tbody>
+              <tr><td>TEE-BLK-M</td><td>$29.00</td><td>$4.10</td><td>14.1%</td><td>OK</td></tr>
+              <tr><td>HOOD-GRY-L</td><td>$59.00</td><td>$3.20</td><td>5.4%</td><td class="flag-warn">Priced below competitors</td></tr>
+              <tr><td>CAP-NVY</td><td>$22.00</td><td>-$1.80</td><td>-8.2%</td><td class="flag-bad">Loses money after shipping</td></tr>
+            </tbody>
+          </table></div>
+          <p class="alt">Competitor median price (3 stores): tees $27.00 · hoodies $64.00</p>
+          <ol class="alt">
+            <li>CAP-NVY loses money after shipping.</li>
+            <li>Free-shipping threshold is too low.</li>
+            <li>HOOD-GRY-L is priced below competitors.</li>
+          </ol>
+          <p class="alt">Delivered as: margin sheet (CSV) · competitor benchmark (CSV) · profit-leak report (PDF)</p>
+        </article>
+        <article class="sample">
+          <h3>$99 lead audit — cleaned list (excerpt)</h3>
+          <div class="tablewrap"><table class="sample-table">
+            <thead><tr><th>Email</th><th>MX</th><th>SPF</th><th>DMARC</th><th>Disposable</th><th>Risk</th><th>Tier</th></tr></thead>
+            <tbody>
+              <tr><td>ops@example.com</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>10</td><td>low</td></tr>
+              <tr><td>sales@sample-shop.test</td><td>yes</td><td>yes</td><td>no</td><td>no</td><td>35</td><td class="flag-warn">medium</td></tr>
+              <tr><td>buyer@mailinator.com</td><td>yes</td><td>no</td><td>no</td><td>yes</td><td>90</td><td class="flag-bad">high</td></tr>
+            </tbody>
+          </table></div>
+          <p class="alt">Summary: 1,000 rows · low 712 · medium 201 · high 87 · duplicates removed 43</p>
+          <p class="alt">Delivered as: cleaned CSV · domain deliverability summary</p>
+        </article>
+        <article class="sample">
+          <h3>$79 n8n — test note (excerpt)</h3>
+          <div class="tablewrap"><table class="sample-table">
+            <tbody>
+              <tr><th>Workflow</th><td>lead-form-to-sheet-and-slack.json</td></tr>
+              <tr><th>Fix</th><td>Slack node used an expired credential mapping; webhook path mismatched the form POST URL</td></tr>
+              <tr><th>Test input</th><td>{"name":"Sample Lead","email":"lead@example.com"}</td></tr>
+              <tr><th>Test output</th><td>Row appended to Sheet, Slack message posted (status: success)</td></tr>
+              <tr><th>Walkthrough</th><td>Written steps + import guide</td></tr>
+            </tbody>
+          </table></div>
+          <p class="alt">Delivered as: tested workflow JSON export · test note · Loom or written walkthrough</p>
+        </article>
+        <article class="sample">
+          <h3>$149 AEO / GEO audit — AI readability (excerpt)</h3>
+          <div class="tablewrap"><table class="sample-table">
+            <thead><tr><th>Check</th><th>Result</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td>robots.txt allows OAI-SearchBot</td><td class="flag-bad">Blocked</td><td>1</td></tr>
+              <tr><td>PerplexityBot response</td><td>200 OK</td><td>—</td></tr>
+              <tr><td>llms.txt present</td><td class="flag-warn">Missing</td><td>2</td></tr>
+              <tr><td>Organization JSON-LD</td><td class="flag-warn">Missing</td><td>3</td></tr>
+              <tr><td>Buyer questions citing you (sample of 25)</td><td>2 of 25</td><td>—</td></tr>
+            </tbody>
+          </table></div>
+          <p class="alt">Delivered as: audit report (PDF) · fix list (Markdown) · optional $499 fix PR</p>
+        </article>
       </div>
     </div>
   </section>
@@ -337,6 +502,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
     <div class="wrap">
       <h2>How booking and payment work</h2>
       <p class="sub">No checkout before we agree on the job. Every booking button above opens an email to <a href="mailto:support@marginlumen.com">support@marginlumen.com</a> with a short scope template already filled in.</p>
+      <!--email_off-->
+      <p>If your browser has no email app, <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=MarginLumen%20service%20enquiry" target="_blank" rel="noopener">compose the email in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">copy support@marginlumen.com</button> and send it from any mail service.</p>
+      <!--/email_off-->
       <ol class="steps">
         <li><strong>Send the intake email</strong><span>Pick a package and fill in the template. Please do not send passwords, API tokens or card details.</span></li>
         <li><strong>We confirm scope</strong><span>We reply with the confirmed scope, what we need from you, the delivery time and a payment link.</span></li>
@@ -348,53 +516,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
         <p>The delivery window starts once the scope is confirmed, payment is received and we have the inputs listed for your package. If the job turns out to be outside the package scope, we tell you before starting and you owe nothing.</p>
       </div>
       <p class="note">Already bought a MarginLumen kit? Service payments are separate from kit purchases. Refund questions: <a href="/refund/">Refund Policy</a> or <a href="/contact/">Contact</a>.</p>
-    </div>
-  </section>
-
-  <section id="samples">
-    <div class="wrap">
-      <h2>What you get: sample deliverables</h2>
-      <p class="sub">Illustrative samples with made-up data, showing the format of each delivery. Your files use your own inputs.</p>
-      <div class="samples">
-        <div class="sample">
-          <h3>$79 n8n — test note (excerpt)</h3>
-<pre>Workflow: lead-form-to-sheet-and-slack.json
-Fix: Slack node used an expired
-  credential mapping; webhook path
-  mismatched the form's POST URL.
-Test input:  {"name":"Sample Lead",
-  "email":"lead@example.com"}
-Test output: row appended to Sheet,
-  Slack message posted (execution
-  status: success)
-Walkthrough: written steps + import guide</pre>
-        </div>
-        <div class="sample">
-          <h3>$99 lead audit — clean CSV (excerpt)</h3>
-<pre>email,domain,mx,spf,dmarc,disposable,risk_score,tier
-ops@example.com,example.com,yes,yes,yes,no,10,low
-sales@sample-shop.test,sample-shop.test,yes,yes,no,no,35,medium
-buyer@mailinator.com,mailinator.com,yes,no,no,yes,90,high
-
-Summary: 1,000 rows | low 712 |
-medium 201 | high 87 | duplicates
-removed 43</pre>
-        </div>
-        <div class="sample">
-          <h3>$149 Shopify — leak report (excerpt)</h3>
-<pre>SKU        Price  Net/order  Margin
-TEE-BLK-M  29.00  4.10       14.1%
-HOOD-GRY-L 59.00  3.20        5.4%
-CAP-NVY    22.00  -1.80      -8.2%
-
-Competitor median price (3 stores):
-  tees 27.00 | hoodies 64.00
-Top leaks:
-1. CAP-NVY loses money after shipping
-2. Free-shipping threshold too low
-3. HOOD-GRY-L priced below competitors</pre>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -431,6 +552,8 @@ Top leaks:
         <a href="/tools/shopify-discount-returns-profit/">Shopify Discount &amp; Returns Profit Calculator</a>
         <a href="/compare/funnel-stack-cost/">Funnel &amp; email stack cost comparison</a>
         <a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs Apify email verifier</a>
+        <a href="/compare/zapier-vs-make-vs-n8n-pricing-calculator/">Zapier vs Make vs n8n pricing</a>
+        <a href="/migrate/lemon-squeezy/">Lemon Squeezy migration</a>
         <a href="/tools/">All free tools</a>
       </div>
     </div>
@@ -464,5 +587,17 @@ curl -s https://marginlumen.com/api/v1/health</pre>
     </span>
   </div>
 </footer>
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-copy]');
+    if(!b) return;
+    var v = b.getAttribute('data-copy');
+    var done = function(){ var t=b.textContent; b.textContent='Copied'; setTimeout(function(){ b.textContent=t; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done, function(){ window.prompt('Copy this address:', v); }); }
+    else { window.prompt('Copy this address:', v); }
+  });
+})();
+</script>
 </body>
 </html>

@@ -279,3 +279,29 @@ test("named method exports are wired to the same handler", () => {
   assert.equal(mod.onRequestPost, mod.onRequest);
   assert.equal(mod.onRequestOptions, mod.onRequest);
 });
+
+test("HEAD /api/v1/health -> 200 with JSON headers and empty body", async () => {
+  const res = await call("https://marginlumen.com/api/v1/health", { method: "HEAD" });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("Content-Type"), "application/json; charset=utf-8");
+  assert.equal(res.headers.get("Access-Control-Allow-Origin"), "*");
+  assert.equal(await res.text(), "");
+  const viaExport = await mod.onRequestHead(ctx("https://marginlumen.com/api/v1/health", { method: "HEAD" }));
+  assert.equal(viaExport.status, 200);
+  assert.equal(await viaExport.text(), "");
+});
+
+test("HEAD /api/v1/health/ (trailing slash) -> 200; HEAD unknown path -> 404 JSON headers, empty body", async () => {
+  const ok = await call("https://marginlumen.com/api/v1/health/", { method: "HEAD" });
+  assert.equal(ok.status, 200);
+  const missing = await call("https://marginlumen.com/api/v1/does-not-exist", { method: "HEAD" });
+  assert.equal(missing.status, 404);
+  assert.match(missing.headers.get("Content-Type"), /application\/json/);
+  assert.equal(await missing.text(), "");
+});
+
+test("HEAD /api/v1/catalog/tools -> 200 empty body", async () => {
+  const res = await call("https://marginlumen.com/api/v1/catalog/tools", { method: "HEAD" });
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "");
+});
