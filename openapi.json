@@ -104,12 +104,8 @@
         "tags": [
           "Security"
         ],
-        "description": "Passive, read-only pre-deployment check for AI agents: accepts an authorized url or domain, an mcp_config object, and/or a repo_snapshot. No exploitation, no intrusive probing, no writes. Returns the exact sec_posture_audit.py Schema v1.0.0 report so an agent can gate on pass_fail / recommended_action. Only targets the caller owns or is authorized to assess.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
+        "description": "Passive, read-only pre-deployment check for AI agents: accepts an authorized url or domain, an mcp_config object, and/or a repo_snapshot. No exploitation, no intrusive probing, no writes. Returns the exact sec_posture_audit.py Schema v1.0.0 report so an agent can gate on pass_fail / recommended_action. Only targets the caller owns or is authorized to assess. Free and open: no API key or payment is required.",
+        "security": [],
         "requestBody": {
           "required": true,
           "content": {
@@ -335,59 +331,6 @@
               }
             }
           },
-          "401": {
-            "description": "Unauthorized — API key missing or invalid (only when API-key auth is used).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "example": {
-                  "error": {
-                    "status": 401,
-                    "code": "UNAUTHORIZED",
-                    "message": "Missing or invalid X-API-Key header.",
-                    "request_id": "req_01JEXAMPLE0000000000000000",
-                    "retryable": false
-                  }
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free redacted preview. See https://marginlumen.com/developers/. Agents on Apify can instead run the Pay-Per-Event Actors at https://apify.com/0xnut6.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentRequired"
-                },
-                "example": {
-                  "error": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
-                  "resource": {
-                    "url": "https://marginlumen.com/api/v1/security/posture-audit",
-                    "mimeType": "application/json"
-                  },
-                  "billing": {
-                    "primary": "gumroad_license_key",
-                    "header": "X-API-Key",
-                    "developers": "https://marginlumen.com/developers/",
-                    "kits": {
-                      "secretsweep_ci_kit": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
-                      "ai_devsecops_pro_bundle": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
-                    },
-                    "apify_pay_per_event": "https://apify.com/0xnut6",
-                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
-                  },
-                  "alternatives": {
-                    "api_key_header": "X-API-Key",
-                    "gumroad_license_key": "Send the license key from a Gumroad kit purchase as X-API-Key.",
-                    "apify_actors": "https://apify.com/0xnut6",
-                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
-                  }
-                }
-              }
-            }
-          },
           "429": {
             "description": "Too Many Requests — rate limit exceeded.",
             "headers": {
@@ -415,7 +358,8 @@
               }
             }
           }
-        }
+        },
+        "x-access": "free_open"
       }
     },
     "/api/v1/ecommerce/shopify-ada-audit": {
@@ -425,12 +369,8 @@
         "tags": [
           "E-Commerce"
         ],
-        "description": "Fetches the public storefront HTML once and returns a deterministic WCAG 2.1 AA violation and ADA risk report with Shopify detection, overlay-widget detection and Liquid/HTML fix snippets. Technical diagnostic only; not legal advice.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
+        "description": "Fetches the public storefront HTML once and returns a deterministic WCAG 2.1 AA violation and ADA risk report with Shopify detection, overlay-widget detection and Liquid/HTML fix snippets. Technical diagnostic only; not legal advice. Free and open: no API key or payment is required.",
+        "security": [],
         "requestBody": {
           "required": true,
           "content": {
@@ -604,59 +544,6 @@
               }
             }
           },
-          "401": {
-            "description": "Unauthorized — API key missing or invalid (only when API-key auth is used).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "example": {
-                  "error": {
-                    "status": 401,
-                    "code": "UNAUTHORIZED",
-                    "message": "Missing or invalid X-API-Key header.",
-                    "request_id": "req_01JEXAMPLE0000000000000000",
-                    "retryable": false
-                  }
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free redacted preview. See https://marginlumen.com/developers/. Agents on Apify can instead run the Pay-Per-Event Actors at https://apify.com/0xnut6.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentRequired"
-                },
-                "example": {
-                  "error": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
-                  "resource": {
-                    "url": "https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit",
-                    "mimeType": "application/json"
-                  },
-                  "billing": {
-                    "primary": "gumroad_license_key",
-                    "header": "X-API-Key",
-                    "developers": "https://marginlumen.com/developers/",
-                    "kits": {
-                      "secretsweep_ci_kit": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
-                      "ai_devsecops_pro_bundle": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
-                    },
-                    "apify_pay_per_event": "https://apify.com/0xnut6",
-                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
-                  },
-                  "alternatives": {
-                    "api_key_header": "X-API-Key",
-                    "gumroad_license_key": "Send the license key from a Gumroad kit purchase as X-API-Key.",
-                    "apify_actors": "https://apify.com/0xnut6",
-                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
-                  }
-                }
-              }
-            }
-          },
           "429": {
             "description": "Too Many Requests — rate limit exceeded.",
             "headers": {
@@ -684,7 +571,8 @@
               }
             }
           }
-        }
+        },
+        "x-access": "free_open"
       }
     },
     "/api/v1/trade/tw-tariff-calc": {
@@ -694,12 +582,8 @@
         "tags": [
           "Trade"
         ],
-        "description": "Computes Taiwan import customs value, HS-code duty, commodity tax, 5% business tax, the NT$2,000 low-value de minimis exemption (with the half-year 6-release frequency rule) and optional landed margin. Pure calculation; no external calls.",
-        "security": [
-          {
-            "ApiKeyAuth": []
-          }
-        ],
+        "description": "Computes Taiwan import customs value, HS-code duty, commodity tax, 5% business tax, the NT$2,000 low-value de minimis exemption (with the half-year 6-release frequency rule) and optional landed margin. Pure calculation; no external calls. Free and open: no API key or payment is required.",
+        "security": [],
         "requestBody": {
           "required": true,
           "content": {
@@ -784,59 +668,6 @@
               }
             }
           },
-          "401": {
-            "description": "Unauthorized — API key missing or invalid (only when API-key auth is used).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "example": {
-                  "error": {
-                    "status": 401,
-                    "code": "UNAUTHORIZED",
-                    "message": "Missing or invalid X-API-Key header.",
-                    "request_id": "req_01JEXAMPLE0000000000000000",
-                    "retryable": false
-                  }
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free redacted preview. See https://marginlumen.com/developers/. Agents on Apify can instead run the Pay-Per-Event Actors at https://apify.com/0xnut6.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentRequired"
-                },
-                "example": {
-                  "error": "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
-                  "resource": {
-                    "url": "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
-                    "mimeType": "application/json"
-                  },
-                  "billing": {
-                    "primary": "gumroad_license_key",
-                    "header": "X-API-Key",
-                    "developers": "https://marginlumen.com/developers/",
-                    "kits": {
-                      "secretsweep_ci_kit": "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
-                      "ai_devsecops_pro_bundle": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
-                    },
-                    "apify_pay_per_event": "https://apify.com/0xnut6",
-                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
-                  },
-                  "alternatives": {
-                    "api_key_header": "X-API-Key",
-                    "gumroad_license_key": "Send the license key from a Gumroad kit purchase as X-API-Key.",
-                    "apify_actors": "https://apify.com/0xnut6",
-                    "free_preview_hint": "Append ?preview=true for a free redacted schema preview."
-                  }
-                }
-              }
-            }
-          },
           "429": {
             "description": "Too Many Requests — rate limit exceeded.",
             "headers": {
@@ -864,7 +695,8 @@
               }
             }
           }
-        }
+        },
+        "x-access": "free_open"
       }
     },
     "/api/v1/catalog/tools": {
@@ -926,7 +758,7 @@
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/security/posture-audit",
                       "status": "rolling_out",
-                      "pricing": "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event",
+                      "pricing": "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/",
                       "description": "POST /api/v1/security/posture-audit"
                     },
                     {
@@ -935,7 +767,7 @@
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit",
                       "status": "rolling_out",
-                      "pricing": "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event",
+                      "pricing": "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/",
                       "description": "POST /api/v1/ecommerce/shopify-ada-audit"
                     },
                     {
@@ -944,7 +776,7 @@
                       "channel": "marginlumen_api",
                       "url": "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
                       "status": "rolling_out",
-                      "pricing": "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event",
+                      "pricing": "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/",
                       "description": "POST /api/v1/trade/tw-tariff-calc"
                     },
                     {
@@ -1382,91 +1214,6 @@
               },
               "retryable": {
                 "type": "boolean"
-              }
-            }
-          }
-        }
-      },
-      "PaymentRequired": {
-        "type": "object",
-        "description": "HTTP 402 body returned when a paid endpoint is called without a valid X-API-Key. It tells the caller to send a Gumroad license key in the X-API-Key header or use the free ?preview=true preview.",
-        "required": [
-          "error"
-        ],
-        "properties": {
-          "error": {
-            "type": "string",
-            "description": "Human- and machine-readable instruction to authenticate with a Gumroad license key."
-          },
-          "resource": {
-            "type": "object",
-            "properties": {
-              "url": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              },
-              "mimeType": {
-                "type": "string"
-              }
-            }
-          },
-          "billing": {
-            "type": "object",
-            "properties": {
-              "primary": {
-                "type": "string",
-                "enum": [
-                  "gumroad_license_key"
-                ]
-              },
-              "header": {
-                "type": "string",
-                "enum": [
-                  "X-API-Key"
-                ]
-              },
-              "developers": {
-                "type": "string",
-                "format": "uri"
-              },
-              "kits": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "string",
-                  "format": "uri"
-                }
-              },
-              "apify_pay_per_event": {
-                "type": "string",
-                "format": "uri"
-              },
-              "free_preview_hint": {
-                "type": "string"
-              }
-            }
-          },
-          "alternatives": {
-            "type": "object",
-            "properties": {
-              "api_key_header": {
-                "type": "string"
-              },
-              "gumroad_license_key": {
-                "type": "string"
-              },
-              "gumroad_kits": {
-                "type": "string"
-              },
-              "apify_actors": {
-                "type": "string"
-              },
-              "developers": {
-                "type": "string"
-              },
-              "free_preview_hint": {
-                "type": "string"
               }
             }
           }
@@ -2339,14 +2086,6 @@
             }
           }
         }
-      }
-    },
-    "securitySchemes": {
-      "ApiKeyAuth": {
-        "type": "apiKey",
-        "in": "header",
-        "name": "X-API-Key",
-        "description": "Gumroad license key from a MarginLumen kit purchase (for example SecretSweep CI Kit or the AI DevSecOps Pro Bundle), or a prepaid API key, sent in the X-API-Key header. Primary billing method."
       }
     }
   }

@@ -17,7 +17,7 @@
   "protocols": [
     "https+json",
     "openapi-3.1",
-    "gumroad-license-key (X-API-Key)",
+    "open-json (no API key)",
     "mcp (planned: marginlumen-sec-gate)",
     "apify-pay-per-event"
   ],
@@ -41,8 +41,9 @@
         "pass_fail",
         "recommended_action"
       ],
-      "price_usd_planned": 0.02,
-      "status": "rolling_out"
+      "status": "rolling_out",
+      "price_usd": 0,
+      "access": "free_open"
     },
     {
       "id": "ecommerce.shopify_ada_audit",
@@ -54,8 +55,9 @@
       ],
       "output_schema": "ShopifyAdaAuditReport",
       "output_schema_version": "1.0.0",
-      "price_usd_planned": 0.02,
-      "status": "rolling_out"
+      "status": "rolling_out",
+      "price_usd": 0,
+      "access": "free_open"
     },
     {
       "id": "trade.tw_tariff_calc",
@@ -70,8 +72,9 @@
       ],
       "output_schema": "TwTariffCalcResponse",
       "output_schema_version": "1.0.0",
-      "price_usd_planned": 0.01,
-      "status": "rolling_out"
+      "status": "rolling_out",
+      "price_usd": 0,
+      "access": "free_open"
     },
     {
       "id": "catalog.tools",
@@ -79,8 +82,9 @@
       "method": "GET",
       "endpoint": "https://marginlumen.com/api/v1/catalog/tools",
       "output_schema": "CatalogResponse",
-      "price_usd_planned": 0,
-      "status": "rolling_out"
+      "status": "rolling_out",
+      "price_usd": 0,
+      "access": "free_open"
     },
     {
       "id": "health",
@@ -88,8 +92,9 @@
       "method": "GET",
       "endpoint": "https://marginlumen.com/api/v1/health",
       "output_schema": "HealthResponse",
-      "price_usd_planned": 0,
-      "status": "rolling_out"
+      "status": "rolling_out",
+      "price_usd": 0,
+      "access": "free_open"
     }
   ],
   "live_properties": {
@@ -188,13 +193,12 @@
     ]
   },
   "pricing": {
-    "model": "gumroad_license_key",
+    "model": "free_open_api",
     "currency": "USD",
-    "primary_billing": "Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header.",
-    "license_key_header": "X-API-Key",
-    "license_verification": "Gumroad license verification",
-    "free_preview": "Append ?preview=true to a paid endpoint.",
+    "api_access": "All /api/v1/* endpoints are free, open, deterministic JSON endpoints. No API key or payment is required.",
+    "optional_preview": "Append ?preview=true for a shorter preview of the same schema.",
     "apify_pay_per_event": "https://apify.com/0xnut6",
+    "done_for_you_services": "https://marginlumen.com/services/",
     "kits": [
       {
         "id": "secretsweep-ci-kit",
@@ -209,9 +213,11 @@
     ],
     "free_endpoints": [
       "/api/v1/health",
-      "/api/v1/catalog/tools"
+      "/api/v1/catalog/tools",
+      "/api/v1/trade/tw-tariff-calc",
+      "/api/v1/security/posture-audit",
+      "/api/v1/ecommerce/shopify-ada-audit"
     ],
-    "payment_required_status": 402,
     "developers_url": "https://marginlumen.com/developers/"
   },
   "rate_limits": {
@@ -224,10 +230,8 @@
   },
   "authentication": [
     {
-      "type": "api_key",
-      "in": "header",
-      "name": "X-API-Key",
-      "description": "Gumroad license key from a MarginLumen kit purchase, or a prepaid key. Primary billing method."
+      "type": "none",
+      "description": "The /api/v1/* JSON endpoints are free and open; no API key is required."
     }
   ],
   "safety_policy": {
@@ -290,5 +294,64 @@
       "name": "ZeroBounce vs Apify Email Verifier",
       "url": "https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/"
     }
-  ]
+  ],
+  "services": {
+    "url": "https://marginlumen.com/services/",
+    "currency": "USD",
+    "pricing_model": "fixed_price_per_package",
+    "payment_terms": "Pay only after scope confirmation by email. 100% money-back if the 24-48h delivery window is missed.",
+    "intake": "Email support@marginlumen.com with the package scope; payment instructions are sent after scope confirmation.",
+    "packages": [
+      {
+        "id": "svc-n8n-fix",
+        "name": "n8n Workflow Fix or 2-App Automation Setup",
+        "price_usd": 79,
+        "turnaround_hours": 24,
+        "deliverables": [
+          "tested workflow JSON export",
+          "test note with sample input/output",
+          "Loom or written walkthrough",
+          "1 revision"
+        ],
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup"
+      },
+      {
+        "id": "svc-lead-hygiene",
+        "name": "1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit",
+        "price_usd": 99,
+        "turnaround_hours": 24,
+        "deliverables": [
+          "clean CSV (syntax, dedupe, disposable flag)",
+          "MX/SPF/DMARC status per domain",
+          "bounce-risk score per row",
+          "domain deliverability summary"
+        ],
+        "limits": "DNS and mail-authentication checks only; no SMTP mailbox probing.",
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit"
+      },
+      {
+        "id": "svc-shopify-margin-snapshot",
+        "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
+        "price_usd": 149,
+        "turnaround_hours": 48,
+        "deliverables": [
+          "SKU-level true net margin model",
+          "3-competitor price/promotion benchmark CSV",
+          "actionable profit-leak report"
+        ],
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot"
+      },
+      {
+        "id": "svc-shopify-express-margin",
+        "name": "Shopify Express Single-Store Margin Audit",
+        "price_usd": 79,
+        "turnaround_hours": 48,
+        "deliverables": [
+          "single-store true net margin walk-through",
+          "profit-leak list"
+        ],
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%2479%20Shopify%20Express%20Single-Store%20Margin%20Audit"
+      }
+    ]
+  }
 }

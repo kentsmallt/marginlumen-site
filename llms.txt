@@ -4,19 +4,19 @@
 
 > Status: marginlumen.com is live and serves this discovery file, the landing page and the agent manifests. Live execution currently routes through our 5 public Apify Pay-Per-Event Actors at https://apify.com/0xnut6, while the direct /api/v1/* Cloudflare Worker endpoints on marginlumen.com are rolling out. All apify.com, kentsmallt.github.io and nutty230.gumroad.com links listed here were verified live (HTTP 200) on 2026-12-25.
 
-MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas, explicit pass/fail gates, paid API access with a Gumroad license key sent as the X-API-Key header, plus Apify Pay-Per-Event Actors, and a strict passive, read-only, authorization-required safety policy.
+MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas, explicit pass/fail gates, free open /api/v1/* JSON endpoints (no API key), Apify Pay-Per-Event Actors for bulk runs, fixed-price done-for-you services, and a strict passive, read-only, authorization-required safety policy.
 
 ## Machine-Readable Endpoints (marginlumen.com, direct /api/v1/* rolling out)
 
-- [Passive Security Posture Pre-Check API](https://marginlumen.com/api/v1/security/posture-audit): POST. Accepts an authorized `url`, `domain`, `mcp_config` or `repo_snapshot`; returns deterministic JSON Schema v1.0.0 (`schema_version`, `risk_score` 0-100, `grade` A-F, `pass_fail` PASS/WARN/FAIL, `recommended_action` PROCEED/PROCEED_WITH_CAUTION/BLOCK_AND_REMEDIATE, `summary_counts`, `scorecard`, `findings[]`). Passive, read-only, authorized targets only. Paid calls: Gumroad license key as X-API-Key; free with ?preview=true.
-- [Shopify ADA / WCAG Accessibility Pre-Audit API](https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit): POST. Deterministic WCAG 2.1 AA violation and ADA risk report for a public Shopify storefront, with Liquid/HTML fix snippets. Paid calls: Gumroad license key as X-API-Key; free with ?preview=true.
-- [Taiwan Cross-Border Tariff & Landed Cost Calculator API](https://marginlumen.com/api/v1/trade/tw-tariff-calc): POST. HS-code duty, commodity tax, 5% business tax, NT$2,000 low-value de minimis threshold (half-year 6-release limit) and landed margin breakdown. Paid calls: Gumroad license key as X-API-Key; free with ?preview=true.
+- [Passive Security Posture Pre-Check API](https://marginlumen.com/api/v1/security/posture-audit): POST. Accepts an authorized `url`, `domain`, `mcp_config` or `repo_snapshot`; returns deterministic JSON Schema v1.0.0 (`schema_version`, `risk_score` 0-100, `grade` A-F, `pass_fail` PASS/WARN/FAIL, `recommended_action` PROCEED/PROCEED_WITH_CAUTION/BLOCK_AND_REMEDIATE, `summary_counts`, `scorecard`, `findings[]`). Passive, read-only, authorized targets only. Free and open: no API key or payment required (?preview=true returns a shorter preview).
+- [Shopify ADA / WCAG Accessibility Pre-Audit API](https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit): POST. Deterministic WCAG 2.1 AA violation and ADA risk report for a public Shopify storefront, with Liquid/HTML fix snippets. Free and open: no API key or payment required (?preview=true returns a shorter preview).
+- [Taiwan Cross-Border Tariff & Landed Cost Calculator API](https://marginlumen.com/api/v1/trade/tw-tariff-calc): POST. HS-code duty, commodity tax, 5% business tax, NT$2,000 low-value de minimis threshold (half-year 6-release limit) and landed margin breakdown. Free and open: no API key or payment required (?preview=true returns a shorter preview).
 - [Tool Catalog API](https://marginlumen.com/api/v1/catalog/tools): GET. Machine-readable list of MarginLumen APIs, Apify Actors, free web tools and Gumroad kits.
 - [Health](https://marginlumen.com/api/v1/health): GET. Service status and schema versions.
 
 ## Agent Discovery Files
 
-- [OpenAPI 3.1.0 specification](https://marginlumen.com/openapi.json): Full request/response schemas, examples and 400/401/402/429 errors.
+- [OpenAPI 3.1.0 specification](https://marginlumen.com/openapi.json): Full request/response schemas, examples and 400/404/405 errors.
 - [Agent discovery manifest](https://marginlumen.com/agents.json): Provider, capabilities, pricing, rate limits, auth and safety policy.
 - [Well-known agent manifest](https://marginlumen.com/.well-known/agent.json): Identical copy of agents.json.
 - [llms-full.txt](https://marginlumen.com/llms-full.txt): Expanded descriptions, schema fields and full catalog.
@@ -36,9 +36,18 @@ MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas
 - [Kajabi vs Systeme.io (2026)](https://marginlumen.com/compare/kajabi-vs-systeme-io-2026/): In-browser creator/course stack cost calculator by products, contacts and monthly revenue, plus where Kajabi still wins. Contains a disclosed affiliate link.
 - [ZeroBounce vs Apify Email Verifier](https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/): Bulk email verification cost from 1,000 to 500,000 emails/month; Apify Pay-Per-Event DNS-layer pre-filter (syntax, typo, disposable, MX, SPF, DMARC; no SMTP pinging) at $0.50 per 1,000 vs ZeroBounce and NeverBounce credit packs.
 
+## Fixed-Price Done-For-You Services (https://marginlumen.com/services/)
+
+Fixed-price, AI-assisted micro-services for humans and for agents booking on behalf of a user. Payment terms: pay only after scope confirmation by email to support@marginlumen.com; 100% money-back if the 24-48h delivery window is missed.
+
+- [n8n Workflow Fix or 2-App Automation Setup](https://marginlumen.com/services/#n8n): USD 79 fixed. Turnaround 24h. Fix one broken n8n workflow or build one new workflow connecting up to 2 apps. Deliverables: tested workflow JSON export, test note, Loom or written walkthrough, 1 revision.
+- [1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit](https://marginlumen.com/services/#lead-hygiene): USD 99 fixed. Turnaround 24h. Up to 1,000 lead rows. Deliverables: clean CSV, MX/SPF/DMARC status, bounce-risk score per row, domain deliverability summary. DNS/authentication checks only; no SMTP mailbox probing.
+- [Shopify True Net Margin + 3-Competitor Pricing Snapshot](https://marginlumen.com/services/#shopify-margin): USD 149 fixed. Turnaround 48h. Deliverables: SKU-level true net margin model, 3-competitor price/promotion benchmark, actionable profit-leak report. Express option: USD 79 single-store margin audit without competitors.
+- Structured service metadata: `services` object in [agents.json](https://marginlumen.com/agents.json).
+
 ## Developers, API Access & Contact
 
-- [Developer & API page](https://marginlumen.com/developers/): Free `?preview=true` preview; paid calls use a Gumroad license key in the `X-API-Key` header. Apify Pay-Per-Event Actors are the execution layer for agents on Apify.
+- [Developer & API page](https://marginlumen.com/developers/): The /api/v1/* JSON endpoints are free and open; no API key is required. Apify Pay-Per-Event Actors are available for bulk or scheduled runs on Apify.
 - [Contact](https://marginlumen.com/contact/): support@marginlumen.com, partners@marginlumen.com, GitHub issues fallback.
 - [Terms of Service](https://marginlumen.com/terms/)
 - [Refund Policy](https://marginlumen.com/refund/)

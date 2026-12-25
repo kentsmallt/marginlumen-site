@@ -1,30 +1,74 @@
 // Cloudflare Pages Function: /api/v1/* (and /api/v1)
-// Wraps the tested shared API handler (functions/_lib/*, byte-identical copies of the tested worker sources)
+// Wraps the shared API handler (functions/_lib/*, byte-identical copies of the worker sources)
 // so every /api/v1/* response is real JSON, never the SPA HTML fallback.
-// Pages passes context.env (vars/secrets: API_KEYS_CSV, GUMROAD_PRODUCT_IDS, ...).
+//
+// Access model (2026-12-26): the /api/v1/* endpoints are FREE, OPEN, deterministic JSON endpoints.
+// No API key, license key or per-call payment is required. The shared handler still contains its
+// legacy payment gate, so for POST requests to the tool endpoints (unless ?preview=true is asked
+// for) this wrapper authorizes the call internally with a private in-process key that is added to
+// env.API_KEYS_CSV for this request only. The caller never sees or needs that key, and the full
+// (non-preview) report is returned. ?preview=true still returns the shorter preview.
 import { handleRequest } from "../../_lib/index.mjs";
 
+const TOOL_ROUTES = new Set([
+  "/api/v1/trade/tw-tariff-calc",
+  "/api/v1/security/posture-audit",
+  "/api/v1/ecommerce/shopify-ada-audit",
+]);
 
-// Billing contract: Gumroad license key sent as X-API-Key, free ?preview=true, or Apify Pay-Per-Event.
-// Legacy per-call payment fields and notices from the shared handler (legacy payment version fields,
-// accepts, PAYMENT-REQUIRED headers, preview notices mentioning per-call crypto payment)
-// are removed here so every JSON response matches openapi.json and /developers/.
-const LICENSE_BILLING = {
-  primary: "gumroad_license_key",
-  header: "X-API-Key",
+const INTERNAL_OPEN_KEY = "ml_internal_open_" + crypto.randomUUID();
+
+const UPGRADE = {
+  bulk_and_scheduled_runs: "https://apify.com/0xnut6",
+  done_for_you_services: "https://marginlumen.com/services/",
+  free_tools: "https://marginlumen.com/tools/",
   developers: "https://marginlumen.com/developers/",
-  kits: {
-    secretsweep_ci_kit: "https://nutty230.gumroad.com/l/secretsweep-ci-kit",
-    ai_devsecops_pro_bundle: "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle",
-  },
-  apify_pay_per_event: "https://apify.com/0xnut6",
-  free_preview_hint: "Append ?preview=true for a free redacted schema preview.",
 };
 
-const LICENSE_PRICING = "Gumroad license key as X-API-Key (one-time kit purchase); free ?preview=true; or Apify Pay-Per-Event";
+const OPEN_BILLING = {
+  model: "free_open",
+  price: "free",
+  authentication: "none",
+  payment_required: false,
+  note: "All /api/v1/* endpoints are free, open, deterministic JSON endpoints. No API key or payment is required.",
+  optional_preview: "Append ?preview=true for a shorter preview of the same schema.",
+  upgrade: { ...UPGRADE },
+};
 
-function stripLegacyPaymentHeaders(headers) {
-  for (const name of ["PAYMENT-REQUIRED", "X-PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE"]) headers.delete(name);
+const OPEN_PRICING = "Free open JSON endpoint (no API key); bulk/scheduled runs via Apify Pay-Per-Event; done-for-you work at https://marginlumen.com/services/";
+
+function normalizePath(url) {
+  return url.pathname.replace(/\/+$/, "") || "/";
+}
+
+// Returns { request, env, opened } with the internal authorization applied when appropriate.
+function openAccess(request, env) {
+  const url = new URL(request.url);
+  const path = normalizePath(url);
+  if (request.method !== "POST" || !TOOL_ROUTES.has(path)) return { request, env, opened: false };
+  if (url.searchParams.get("preview") === "true") return { request, env, opened: false };
+  const headers = new Headers(request.headers);
+  headers.set("X-API-Key", INTERNAL_OPEN_KEY);
+  // Legacy per-call payment headers are irrelevant for open access; drop them so the shared
+  // handler never contacts an external payment facilitator.
+  headers.delete("PAYMENT-SIGNATURE");
+  headers.delete("X-PAYMENT");
+  const keys = String(env.API_KEYS_CSV || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  keys.push(INTERNAL_OPEN_KEY);
+  const opened = new Request(request.url, {
+    method: "POST",
+    headers,
+    body: request.body,
+    duplex: "half",
+  });
+  return { request: opened, env: { ...env, API_KEYS_CSV: keys.join(",") }, opened: true };
+}
+
+function stripPaymentHeaders(headers) {
+  for (const name of ["PAYMENT-REQUIRED", "X-PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE", "WWW-Authenticate"]) headers.delete(name);
   const expose = headers.get("Access-Control-Expose-Headers");
   if (expose) {
     const kept = expose.split(",").map((s) => s.trim()).filter((s) => s && !/payment/i.test(s));
@@ -34,66 +78,30 @@ function stripLegacyPaymentHeaders(headers) {
   return headers;
 }
 
-async function rewriteLicense402(response) {
+// Safety net: if the shared handler still answers 402 for any reason, do not leak legacy payment data.
+async function rewrite402(response) {
   if (response.status !== 402) return response;
-  let old = {};
-  try { old = await response.json(); } catch { old = {}; }
-  const reason = typeof old.error === "string" ? old.error : "";
-  const invalid = /invalid/i.test(reason);
-  const resource = old.resource && typeof old.resource === "object" ? old.resource : undefined;
+  const headers = stripPaymentHeaders(new Headers(response.headers));
   const body = {
-    status: 402,
-    code: invalid ? "INVALID_API_KEY" : "API_KEY_REQUIRED",
-    error: invalid
-      ? "Invalid X-API-Key. Send a Gumroad license key from a MarginLumen kit purchase in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/."
-      : "API key required. Buy a MarginLumen kit on Gumroad and send its license key in the X-API-Key header, or append ?preview=true for a free preview. See https://marginlumen.com/developers/.",
-    ...(resource ? { resource } : {}),
-    billing: { ...LICENSE_BILLING },
-    alternatives: {
-      api_key_header: "X-API-Key",
-      gumroad_license_key: "Send the license key from a Gumroad kit purchase as X-API-Key.",
-      gumroad_kits: "https://nutty230.gumroad.com/",
-      apify_actors: "https://apify.com/0xnut6",
-      developers: "https://marginlumen.com/developers/",
-      free_preview_hint: "Append ?preview=true for a free redacted schema preview.",
+    error: {
+      status: 402,
+      code: "ACCESS_UNAVAILABLE",
+      message: "This endpoint could not be served as an open request. Retry, or use the Apify Pay-Per-Event Actors at https://apify.com/0xnut6.",
+      retryable: true,
     },
+    upgrade: { ...UPGRADE },
   };
-  const headers = stripLegacyPaymentHeaders(new Headers(response.headers));
-  headers.set("WWW-Authenticate", 'ApiKey realm="marginlumen", header="X-API-Key"');
   return new Response(JSON.stringify(body, null, 2), { status: 402, headers });
-}
-
-// Health and catalog: replace legacy billing metadata with the license-key model.
-async function rewriteDiscoveryBilling(response, path) {
-  if (response.status !== 200) return response;
-  if (path !== "/api/v1/health" && path !== "/api/v1/catalog/tools") return response;
-  let body;
-  try { body = await response.json(); } catch { return response; }
-  if (path === "/api/v1/health") {
-    body.billing = {
-      primary: "gumroad_license_key",
-      api_key_header: "X-API-Key",
-      free_preview: "?preview=true",
-      apify_pay_per_event: "https://apify.com/0xnut6",
-      developers: "https://marginlumen.com/developers/",
-    };
-  }
-  if (path === "/api/v1/catalog/tools" && Array.isArray(body.tools)) {
-    for (const tool of body.tools) {
-      if (tool && typeof tool.pricing === "string" && LEGACY_RE.test(tool.pricing)) tool.pricing = LICENSE_PRICING;
-    }
-  }
-  return new Response(JSON.stringify(body, null, 2), { status: 200, headers: new Headers(response.headers) });
 }
 
 // Final safety net: no JSON response body may mention the legacy per-call payment protocol.
 const LEGACY_RE = new RegExp("x" + "402", "i");
-const LEGACY_PAY_RE = new RegExp("Pay via x" + "402 \\(\\$[0-9.]+ USDC\\) or X-API-Key", "gi");
 
 function scrubLegacyStrings(value) {
   if (typeof value === "string") {
-    const replaced = value.replace(LEGACY_PAY_RE, (m, off) => (/\.\s*$/.test(value.slice(0, off)) ? "Use" : "use") + " a Gumroad license key in the X-API-Key header");
-    return LEGACY_RE.test(replaced) ? replaced.replace(new RegExp("x" + "402", "gi"), "license-key billing") : replaced;
+    return value
+      .replace(new RegExp("\\s*(Remove \\?preview=true and )?[Pp]ay via x" + "402 \\(\\$[0-9.]+ USDC\\) or X-API-Key for (full audit|full report|production SLA)\\.", "g"), " This endpoint is free and open; no API key or payment is required.")
+      .replace(new RegExp("x" + "402", "gi"), "legacy payment");
   }
   if (Array.isArray(value)) return value.map(scrubLegacyStrings);
   if (value && typeof value === "object") {
@@ -107,14 +115,48 @@ function scrubLegacyStrings(value) {
   return value;
 }
 
-async function scrubLegacyBody(response) {
-  const ct = response.headers.get("Content-Type") || "";
-  if (!/json/i.test(ct) || response.status === 204) return response;
+async function finalizeJson(response, { path, method, opened }) {
+  const headers = stripPaymentHeaders(new Headers(response.headers));
+  if (opened) headers.set("X-MarginLumen-Mode", "open");
+  const ct = headers.get("Content-Type") || "";
+  if (response.status === 204 || !/json/i.test(ct)) {
+    return new Response(response.status === 204 ? null : response.body, { status: response.status, headers });
+  }
   const text = await response.text();
-  if (!LEGACY_RE.test(text)) return new Response(text, { status: response.status, headers: new Headers(response.headers) });
   let body;
-  try { body = JSON.parse(text); } catch { return new Response(text, { status: response.status, headers: new Headers(response.headers) }); }
-  return new Response(JSON.stringify(scrubLegacyStrings(body), null, 2), { status: response.status, headers: new Headers(response.headers) });
+  try { body = JSON.parse(text); } catch { return new Response(text, { status: response.status, headers }); }
+
+  if (response.status === 200 && method === "GET" && path === "/api/v1/health") {
+    body = { status: "ok", service: "marginlumen-api", ...body, timestamp: new Date().toISOString() };
+    body.status = "ok";
+    body.service = "marginlumen-api";
+    body.billing = { ...OPEN_BILLING, upgrade: { ...UPGRADE } };
+    body.usage = {
+      docs: "https://marginlumen.com/developers/",
+      openapi: "https://marginlumen.com/openapi.json",
+      example: 'curl -s -X POST https://marginlumen.com/api/v1/trade/tw-tariff-calc -H "content-type: application/json" -d \'{"hs_code":"8517.13","goods_value":100,"currency":"USD","fx_rate_to_twd":32}\'',
+    };
+  }
+  if (response.status === 200 && path === "/api/v1/catalog/tools" && Array.isArray(body.tools)) {
+    for (const tool of body.tools) {
+      if (tool && tool.channel === "marginlumen_api") {
+        tool.pricing = OPEN_PRICING;
+        tool.access = "free_open";
+      }
+    }
+    body.access = { ...OPEN_BILLING, upgrade: { ...UPGRADE } };
+  }
+  if (opened && response.status === 200 && body && typeof body === "object" && !Array.isArray(body)) {
+    body.access = {
+      model: "free_open",
+      upgrade: {
+        bulk_and_scheduled_runs: UPGRADE.bulk_and_scheduled_runs,
+        done_for_you_services: UPGRADE.done_for_you_services,
+      },
+    };
+  }
+  body = scrubLegacyStrings(body);
+  return new Response(JSON.stringify(body, null, 2), { status: response.status, headers });
 }
 
 const JSON_CT = "application/json; charset=utf-8";
@@ -132,27 +174,12 @@ export async function onRequest(context) {
   const { request } = context;
   const env = { ...(context.env || {}) };
   try {
-    const response = await handleRequest(request, env);
     const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, "") || "/";
-
-    // Health: identify the Pages API service and add a response timestamp.
-    if (request.method === "GET" && path === "/api/v1/health" && response.status === 200) {
-      const body = await response.json();
-      const payload = {
-        status: "ok",
-        service: "marginlumen-api",
-        ...body,
-        timestamp: new Date().toISOString(),
-      };
-      payload.status = "ok";
-      payload.service = "marginlumen-api";
-      const headers = new Headers(response.headers);
-      const health = new Response(JSON.stringify(payload, null, 2), { status: 200, headers });
-      return withJsonHeaders(await scrubLegacyBody(await rewriteDiscoveryBilling(health, path)));
-    }
-    const cleaned = await rewriteDiscoveryBilling(await rewriteLicense402(response), path);
-    return withJsonHeaders(await scrubLegacyBody(cleaned));
+    const path = normalizePath(url);
+    const access = openAccess(request, env);
+    const response = await handleRequest(access.request, access.env);
+    const cleaned = await rewrite402(response);
+    return withJsonHeaders(await finalizeJson(cleaned, { path, method: request.method, opened: access.opened }));
   } catch (err) {
     return withJsonHeaders(
       new Response(

@@ -62,8 +62,10 @@ test("GET /api/v1/health -> 200 JSON with status ok, service marginlumen-api, en
   assert.equal(body.service, "marginlumen-api");
   assert.ok(Array.isArray(body.endpoints) && body.endpoints.includes("/api/v1/trade/tw-tariff-calc"));
   assert.ok(!Number.isNaN(Date.parse(body.timestamp)));
-  assert.equal(body.billing.primary, "gumroad_license_key");
-  assert.equal(body.billing.api_key_header, "X-API-Key");
+  assert.equal(body.billing.model, "free_open");
+  assert.equal(body.billing.payment_required, false);
+  assert.equal(body.billing.authentication, "none");
+  assert.equal(body.billing.upgrade.done_for_you_services, "https://marginlumen.com/services/");
   assert.equal(JSON.stringify(body).toLowerCase().includes("x402"), false, "health must not advertise x402");
 });
 
@@ -94,50 +96,85 @@ function assertNoLegacyPaymentFields(value, where) {
   walk(value);
 }
 
-test("POST paid endpoints without X-API-Key -> 402 JSON license-key contract (0 x402 fields, never HTML)", async () => {
-  for (const p of ["/api/v1/trade/tw-tariff-calc", "/api/v1/security/posture-audit", "/api/v1/ecommerce/shopify-ada-audit"]) {
-    const res = await call("https://marginlumen.com" + p, post({ hs_code: "8517.13", goods_value: 100, currency: "USD" }));
-    for (const h of ["PAYMENT-REQUIRED", "X-PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE"]) {
-      assert.equal(res.headers.get(h), null, `${p} must not send ${h}`);
-    }
-    assert.doesNotMatch(res.headers.get("Access-Control-Expose-Headers") || "", /payment/i);
-    const body = await expectJson(res, 402);
-    assert.equal(body.status, 402);
-    assert.equal(body.code, "API_KEY_REQUIRED");
-    assert.match(body.error, /Gumroad/);
-    assert.match(body.error, /license key/);
-    assert.match(body.error, /X-API-Key/);
-    assert.match(body.error, /preview=true/);
-    assert.equal(body.billing.primary, "gumroad_license_key");
-    assert.equal(body.billing.header, "X-API-Key");
-    assert.equal(body.billing.developers, "https://marginlumen.com/developers/");
-    assert.equal(body.billing.kits.secretsweep_ci_kit, "https://nutty230.gumroad.com/l/secretsweep-ci-kit");
-    assert.equal(body.billing.kits.ai_devsecops_pro_bundle, "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle");
-    assert.equal(body.billing.apify_pay_per_event, "https://apify.com/0xnut6");
-    assert.equal(body.alternatives.api_key_header, "X-API-Key");
-    assert.deepEqual(Object.keys(body).sort(), ["alternatives", "billing", "code", "error", "resource", "status"]);
-    assertNoLegacyPaymentFields(body, p);
+const TARIFF_BODY = { hs_code: "8517.13", goods_value: 100, currency: "USD", fx_rate_to_twd: 32, international_freight: 10, duty_rate_pct: 10, selling_price_twd: 6000 };
+
+test("POST tool endpoints without any key -> 200 full deterministic JSON (free/open, 0 x402 fields, no payment headers)", async () => {
+  for (const h of ["PAYMENT-REQUIRED", "X-PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE"]) {
+    // checked per response below
+  }
+  const res = await call("https://marginlumen.com/api/v1/trade/tw-tariff-calc", post(TARIFF_BODY));
+  for (const h of ["PAYMENT-REQUIRED", "X-PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE"]) {
+    assert.equal(res.headers.get(h), null, `open tariff must not send ${h}`);
+  }
+  assert.doesNotMatch(res.headers.get("Access-Control-Expose-Headers") || "", /payment/i);
+  assert.equal(res.headers.get("X-MarginLumen-Mode"), "open");
+  const body = await expectJson(res, 200);
+  assert.equal(body.landed_cost_twd, 4065.6);
+  assert.equal(body.access.model, "free_open");
+  assert.equal(body.access.upgrade.done_for_you_services, "https://marginlumen.com/services/");
+  assertNoLegacyPaymentFields(body, "open tariff");
+
+  const sec = await expectJson(
+    await call(
+      "https://marginlumen.com/api/v1/security/posture-audit",
+      post({ target_name: "fixture-mcp", authorization_confirmed: true, mcp_config: { server: "http://remote-mcp.example.com", apiKey: "AKIAIOSFODNN7EXAMPLE" } })
+    ),
+    200
+  );
+  assert.equal(sec.schema_version, "1.0.0");
+  assert.equal(sec.preview_notice, undefined, "open call must return the full report, not the preview");
+  assertNoLegacyPaymentFields(sec, "open security");
+
+  const sampleHtml = '<!doctype html><html><head><meta name="viewport" content="width=device-width, user-scalable=no"><script src="https://cdn.shopify.com/s/files/1/theme.js"></script></head><body><img src="/shoe.jpg"></body></html>';
+  const original = globalThis.fetch;
+  globalThis.fetch = async () => new Response(sampleHtml, { status: 200, headers: { "Content-Type": "text/html" } });
+  try {
+    const ada = await expectJson(
+      await call("https://marginlumen.com/api/v1/ecommerce/shopify-ada-audit", post({ url: "https://demo-store.example.com/" })),
+      200
+    );
+    assert.equal(ada.preview_notice, undefined);
+    assertNoLegacyPaymentFields(ada, "open ada");
+  } finally {
+    globalThis.fetch = original;
   }
 });
 
-test("POST paid endpoint with invalid X-API-Key -> 402 INVALID_API_KEY license-key contract", async () => {
-  const res = await call(
-    "https://marginlumen.com/api/v1/trade/tw-tariff-calc",
-    post({ hs_code: "8517.13", goods_value: 100, currency: "USD" }, { "X-API-Key": "not-a-real-key" })
-  );
+test("POST tool endpoint with an unknown X-API-Key -> still 200 (no key required)", async () => {
+  const res = await call("https://marginlumen.com/api/v1/trade/tw-tariff-calc", post(TARIFF_BODY, { "X-API-Key": "not-a-real-key" }));
   assert.equal(res.headers.get("PAYMENT-REQUIRED"), null);
-  const body = await expectJson(res, 402);
-  assert.equal(body.code, "INVALID_API_KEY");
-  assert.match(body.error, /^Invalid X-API-Key\. Send a Gumroad license key/);
-  assertNoLegacyPaymentFields(body, "invalid key");
+  const body = await expectJson(res, 200);
+  assert.equal(body.landed_cost_twd, 4065.6);
+  assertNoLegacyPaymentFields(body, "unknown key");
 });
 
-test("GET /api/v1/catalog/tools -> pricing uses Gumroad license key / Apify Pay-Per-Event (0 x402)", async () => {
+test("Legacy payment signature headers are ignored and never trigger an external facilitator call", async () => {
+  const original = globalThis.fetch;
+  let outbound = 0;
+  globalThis.fetch = async () => { outbound++; throw new Error("no outbound calls expected"); };
+  try {
+    const body = await expectJson(
+      await call("https://marginlumen.com/api/v1/trade/tw-tariff-calc", post(TARIFF_BODY, { "PAYMENT-SIGNATURE": "bm90LWpzb24=" })),
+      200
+    );
+    assert.equal(body.landed_cost_twd, 4065.6);
+    assert.equal(outbound, 0);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("GET /api/v1/catalog/tools -> marginlumen_api tools priced as free open JSON (0 x402)", async () => {
   const body = await expectJson(await call("https://marginlumen.com/api/v1/catalog/tools"), 200);
   assertNoLegacyPaymentFields(body, "catalog");
-  const apiTools = body.tools.filter((t) => String(t.id || "").startsWith("ml-") && /X-API-Key/.test(String(t.pricing || "")));
-  assert.ok(apiTools.length >= 1);
-  for (const t of apiTools) assert.match(t.pricing, /Gumroad license key/);
+  const apiTools = body.tools.filter((t) => t.channel === "marginlumen_api");
+  assert.ok(apiTools.length >= 3);
+  for (const t of apiTools) {
+    assert.match(t.pricing, /^Free open JSON endpoint/);
+    assert.equal(t.access, "free_open");
+  }
+  assert.equal(body.access.model, "free_open");
+  assert.equal(body.access.upgrade.bulk_and_scheduled_runs, "https://apify.com/0xnut6");
 });
 
 test("POST /api/v1/trade/tw-tariff-calc with X-API-Key -> 200 deterministic JSON", async () => {

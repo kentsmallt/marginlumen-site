@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-Price Services: n8n Fixes, Lead List Hygiene, Shopify Margin Audits | MarginLumen</title>
+<meta name="description" content="Three fixed-price, AI-assisted micro-services delivered in 24–48 hours: $79 n8n workflow fix or 2-app automation, $99 audit of up to 1,000 leads for email DNS/MX/SPF/DMARC hygiene, $149 Shopify true net margin plus 3-competitor pricing snapshot. Pay only after scope confirmation.">
+<link rel="canonical" href="https://marginlumen.com/services/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="Fixed-Price Services: n8n Fixes, Lead List Hygiene, Shopify Margin Audits | MarginLumen">
+<meta property="og:description" content="$79 n8n fix or 2-app automation (24h), $99 lead list DNS/MX/SPF/DMARC hygiene audit (24h), $149 Shopify true net margin + 3-competitor snapshot (48h). Pay only after scope confirmation.">
+<meta property="og:url" content="https://marginlumen.com/services/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="/.well-known/agents.json" title="Agent discovery manifest">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--brand2:#0ea5e9;--ok:#047857;--warn:#92400e;--code:#0b1220}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);white-space:nowrap}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px}
+.nav nav a{color:var(--muted);font-size:15px}
+.nav nav a[aria-current="page"]{color:var(--ink);font-weight:600}
+.hero{padding:56px 0 36px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:780px;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:center}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--muted);font-size:14px}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:700}
+section{padding:40px 0}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px;max-width:800px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card h3{margin:10px 0 6px;font-size:20px;line-height:1.3}
+.price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:6px 0 0}
+.price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.meta{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.card ul{margin:0 0 6px;padding-left:18px;color:var(--muted);font-size:15px}
+.card .grow{flex:1}
+.card .cta{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.alt{font-size:14px;color:var(--muted);margin:10px 0 0}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.tag.live{background:#d1fae5;color:var(--ok)}
+.tag.time{background:#dbeafe;color:#1e40af}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:step;list-style:none;padding:0;margin:0}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.steps li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;margin-bottom:8px}
+.steps strong{display:block;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:14.5px}
+.guarantee{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:20px 22px;margin-top:22px}
+.guarantee strong{color:var(--ok)}
+.guarantee p{margin:6px 0 0;color:#065f46}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.sample{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.sample h3{margin:0 0 10px;font-size:16px}
+pre{background:#0b1220;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cbd5e1;margin:0;white-space:pre}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.faq-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.faq-item h3{margin:0 0 6px;font-size:16px;line-height:1.35}
+.faq-item p{margin:0;color:var(--muted);font-size:14.5px}
+.links-row{display:flex;flex-wrap:wrap;gap:10px 18px;font-weight:600}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin-top:18px}
+.agents{background:var(--code);color:#e2e8f0;border-radius:18px;padding:30px}
+.agents h2{color:#fff;font-size:22px}
+.agents p{color:#94a3b8;margin:0 0 12px}
+.agents a{color:#7dd3fc}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+@media (max-width:640px){.nav{flex-wrap:wrap;padding:10px 0}.nav nav{gap:4px 14px;justify-content:flex-start}.nav nav a{font-size:14px}.hero{padding:36px 0 24px}.card{padding:20px}.agents{padding:22px}.btn{width:100%}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://marginlumen.com/#organization",
+      "name": "MarginLumen",
+      "url": "https://marginlumen.com/",
+      "email": "support@marginlumen.com"
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": "https://marginlumen.com/services/#catalog",
+      "name": "MarginLumen fixed-price services",
+      "url": "https://marginlumen.com/services/",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "price": "79",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://marginlumen.com/services/#n8n",
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://marginlumen.com/services/#n8n",
+            "name": "n8n Workflow Fix or 2-App Automation Setup",
+            "serviceType": "n8n workflow automation",
+            "description": "Fix one broken n8n workflow or build one new workflow connecting up to 2 apps. Delivered as a tested workflow JSON export plus a Loom or written walkthrough within 24 hours of scope confirmation.",
+            "provider": { "@id": "https://marginlumen.com/#organization" },
+            "termsOfService": "https://marginlumen.com/services/#how-to-book"
+          }
+        },
+        {
+          "@type": "Offer",
+          "price": "99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://marginlumen.com/services/#lead-hygiene",
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://marginlumen.com/services/#lead-hygiene",
+            "name": "1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit",
+            "serviceType": "Email list hygiene audit",
+            "description": "Clean and audit up to 1,000 lead rows you already have: syntax, duplicate removal, disposable-domain flag, MX, SPF and DMARC status, bounce-risk score per row, plus a domain deliverability summary. Delivered as a clean CSV within 24 hours. DNS and mail-authentication checks only; no SMTP mailbox probing.",
+            "provider": { "@id": "https://marginlumen.com/#organization" }
+          }
+        },
+        {
+          "@type": "Offer",
+          "price": "149",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://marginlumen.com/services/#shopify-margin",
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://marginlumen.com/services/#shopify-margin",
+            "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
+            "serviceType": "Shopify profit margin and competitor pricing audit",
+            "description": "SKU-level true net margin model, price and promotion benchmark against up to 3 competitor stores, and an actionable profit-leak report. Delivered within 48 hours. A $79 Express single-store margin audit without the competitor set is also available.",
+            "provider": { "@id": "https://marginlumen.com/#organization" }
+          }
+        },
+        {
+          "@type": "Offer",
+          "price": "79",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://marginlumen.com/services/#shopify-margin",
+          "itemOffered": {
+            "@type": "Service",
+            "@id": "https://marginlumen.com/services/#shopify-express",
+            "name": "Shopify Express Single-Store Margin Audit",
+            "serviceType": "Shopify profit margin audit",
+            "description": "Single-store true net margin walk-through and profit-leak list, without the 3-competitor benchmark. Delivered within 48 hours.",
+            "provider": { "@id": "https://marginlumen.com/#organization" }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://marginlumen.com/services/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When do I pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Only after we confirm the scope by email. Send the intake details first; we reply with the confirmed scope, delivery time and payment link. Nothing is charged before that." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if you miss the delivery window?",
+          "acceptedAnswer": { "@type": "Answer", "text": "100% money-back if we miss the 24–48 hour delivery window. The window starts once scope is confirmed, payment is received and we have the inputs listed for your package." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need my passwords or store login?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Keep credentials inside your own n8n; share a workflow export with secrets removed. The Shopify snapshot uses your public storefront and the cost and fee numbers you choose to share." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the lead audit confirm that each mailbox exists?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It checks syntax, duplicates, disposable domains and DNS mail authentication (MX, SPF, DMARC) and scores bounce risk from those signals. It does not SMTP-probe individual mailboxes." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "MarginLumen", "item": "https://marginlumen.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://marginlumen.com/services/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="MarginLumen home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d4ed8"/><path d="M7 22V10h3.2l5.8 7.2L21.8 10H25v12h-3.3v-6.6l-4.6 5.6h-2.2l-4.6-5.6V22z" fill="#fff"/></svg>
+      MarginLumen
+    </a>
+    <nav aria-label="Primary">
+      <a href="/tools/">Free tools</a>
+      <a href="/services/" aria-current="page">Services</a>
+      <a href="/compare/funnel-stack-cost/">Compare</a>
+      <a href="/developers/">Developers</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Fixed-price fixes and audits, delivered in 24–48 hours.</h1>
+      <p class="lead">Three small, clearly scoped services for automation builders, outbound teams and Shopify sellers. AI-assisted and checked by a person before delivery. One flat price per package, and you pay only after we confirm the scope by email.</p>
+      <div class="btns">
+        <a class="btn primary" href="#packages">See the 3 packages</a>
+        <a class="btn" href="#how-to-book">How booking works</a>
+      </div>
+      <div class="trust">
+        <span>Fixed price, no hourly billing</span>
+        <span>Pay only after scope confirmation</span>
+        <span>100% money-back if we miss the 24–48h window</span>
+        <span>No passwords or store logins needed</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="packages">
+    <div class="wrap">
+      <h2>Packages</h2>
+      <p class="sub">Each package is one job with a defined input and output. If your job is bigger, tell us in the intake email and we will quote it separately before anything starts.</p>
+      <div class="grid">
+
+        <article class="card" id="n8n">
+          <span class="tag time">24h turnaround</span>
+          <h3>n8n Workflow Fix or 2-App Automation Setup</h3>
+          <p class="price">$79 <small>USD, fixed</small></p>
+          <p class="meta">One workflow. A fix, or one new flow connecting up to 2 apps.</p>
+          <div class="grow">
+            <h4>What you get</h4>
+            <ul>
+              <li>Tested workflow JSON export, ready to import into your n8n</li>
+              <li>Short test note with the sample input and output used</li>
+              <li>Loom or written walkthrough of what changed and why</li>
+              <li>1 revision</li>
+            </ul>
+            <h4>You send</h4>
+            <ul>
+              <li>Workflow export (secrets removed) or a description of the flow</li>
+              <li>The apps involved and the result you expect</li>
+              <li>The error message, if it is a fix</li>
+            </ul>
+            <h4>Not included</h4>
+            <ul>
+              <li>Voice agents, multi-workflow systems, VPS or server setup, ongoing monitoring</li>
+            </ul>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup&amp;body=Service%3A%20%2479%20%E2%80%94%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup%20%2824h%29%0A%0A1.%20Fix%20an%20existing%20workflow%2C%20or%20build%20a%20new%20one%3F%0A2.%20Apps%20involved%20%28up%20to%202%29%3A%0A3.%20What%20should%20happen%20%28expected%20result%29%3A%0A4.%20Error%20message%2C%20if%20it%20is%20a%20fix%20%28hide%20tokens%29%3A%0A5.%20Workflow%20export%20attached%3F%20%28yes%2Fno%20%E2%80%94%20please%20remove%20secrets%29%0A6.%20Sample%20input%3A%0A7.%20Walkthrough%20preference%3A%20written%20%2F%20Loom%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $79 n8n package</a>
+          </div>
+        </article>
+
+        <article class="card" id="lead-hygiene">
+          <span class="tag time">24h turnaround</span>
+          <h3>1,000-Lead Email DNS/MX/SPF/DMARC Hygiene &amp; Risk Audit</h3>
+          <p class="price">$99 <small>USD, fixed</small></p>
+          <p class="meta">Up to 1,000 lead rows you already have.</p>
+          <div class="grow">
+            <h4>What you get</h4>
+            <ul>
+              <li>Clean CSV: syntax check, duplicates removed, disposable-domain flag</li>
+              <li>MX, SPF and DMARC status per domain</li>
+              <li>Bounce-risk score and risk tier per row</li>
+              <li>Domain deliverability summary with valid / risky / invalid counts</li>
+            </ul>
+            <h4>You send</h4>
+            <ul>
+              <li>Your lead list as CSV or spreadsheet (email column required)</li>
+              <li>Any columns you want kept in the output</li>
+            </ul>
+            <h4>Honest limit</h4>
+            <ul>
+              <li>DNS and mail-authentication checks only. We do not SMTP-probe individual mailboxes, so this is a hygiene and risk audit, not mailbox confirmation.</li>
+            </ul>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit&amp;body=Service%3A%20%2499%20%E2%80%94%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit%20%2824h%29%0A%0A1.%20Approximate%20number%20of%20rows%20%28up%20to%201%2C000%29%3A%0A2.%20File%20format%20%28CSV%20%2F%20XLSX%20%2F%20Google%20Sheet%29%3A%0A3.%20Columns%20to%20keep%20in%20the%20output%3A%0A4.%20Anything%20specific%20you%20want%20flagged%3A%0A%0APlease%20attach%20the%20list%20after%20we%20confirm%20scope.%20I%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $99 lead audit</a>
+          </div>
+          <p class="alt">Prefer to run it yourself? See <a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs our Apify email verifier</a>.</p>
+        </article>
+
+        <article class="card" id="shopify-margin">
+          <span class="tag time">48h turnaround</span>
+          <h3>Shopify True Net Margin + 3-Competitor Pricing Snapshot</h3>
+          <p class="price">$149 <small>USD, fixed</small></p>
+          <p class="meta">One store plus up to 3 competitor stores.</p>
+          <div class="grow">
+            <h4>What you get</h4>
+            <ul>
+              <li>SKU-level true net margin model (price, COGS, fees, shipping, discounts, returns, ads)</li>
+              <li>3-competitor price and promotion benchmark (CSV)</li>
+              <li>Actionable profit-leak report with prioritized fixes</li>
+            </ul>
+            <h4>You send</h4>
+            <ul>
+              <li>Your store URL and up to 3 competitor store URLs</li>
+              <li>Optional: product costs, shipping and ad spend per order (or a product CSV export)</li>
+            </ul>
+            <h4>Not included</h4>
+            <ul>
+              <li>Theme edits, ad account work, ongoing price monitoring</li>
+            </ul>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot&amp;body=Service%3A%20%24149%20%E2%80%94%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot%20%2848h%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Competitor%20store%20URLs%20%28up%20to%203%29%3A%0A3.%20Number%20of%20SKUs%20to%20model%3A%0A4.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A5.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $149 snapshot</a>
+            <a class="btn" href="mailto:support@marginlumen.com?subject=%2479%20Shopify%20Express%20Single-Store%20Margin%20Audit&amp;body=Service%3A%20%2479%20%E2%80%94%20Shopify%20Express%20Single-Store%20Margin%20Audit%20%2848h%2C%20no%20competitor%20set%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Number%20of%20SKUs%20to%20model%3A%0A3.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A4.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">$79 Express: single-store margin audit</a>
+          </div>
+          <p class="alt">DIY first? Try the free <a href="/tools/shopify-profit-margin-calculator/">Shopify profit margin calculator</a> or the <a href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=services&amp;utm_campaign=shopify-margin" rel="noopener">E-Commerce Profit &amp; CRO Command Kit ($19)</a>.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-book">
+    <div class="wrap">
+      <h2>How booking and payment work</h2>
+      <p class="sub">No checkout before we agree on the job. Every booking button above opens an email to <a href="mailto:support@marginlumen.com">support@marginlumen.com</a> with a short scope template already filled in.</p>
+      <ol class="steps">
+        <li><strong>Send the intake email</strong><span>Pick a package and fill in the template. Please do not send passwords, API tokens or card details.</span></li>
+        <li><strong>We confirm scope</strong><span>We reply with the confirmed scope, what we need from you, the delivery time and a payment link.</span></li>
+        <li><strong>Pay after confirmation</strong><span>Pay only after scope confirmation. Payment instructions are included in that reply.</span></li>
+        <li><strong>Delivery in 24–48h</strong><span>You receive the files and walkthrough by email, plus 1 revision on the n8n package.</span></li>
+      </ol>
+      <div class="guarantee">
+        <strong>Pay only after scope confirmation — 100% money-back if we miss the 24–48h delivery window.</strong>
+        <p>The delivery window starts once the scope is confirmed, payment is received and we have the inputs listed for your package. If the job turns out to be outside the package scope, we tell you before starting and you owe nothing.</p>
+      </div>
+      <p class="note">Already bought a MarginLumen kit? Service payments are separate from kit purchases. Refund questions: <a href="/refund/">Refund Policy</a> or <a href="/contact/">Contact</a>.</p>
+    </div>
+  </section>
+
+  <section id="samples">
+    <div class="wrap">
+      <h2>What you get: sample deliverables</h2>
+      <p class="sub">Illustrative samples with made-up data, showing the format of each delivery. Your files use your own inputs.</p>
+      <div class="samples">
+        <div class="sample">
+          <h3>$79 n8n — test note (excerpt)</h3>
+<pre>Workflow: lead-form-to-sheet-and-slack.json
+Fix: Slack node used an expired
+  credential mapping; webhook path
+  mismatched the form's POST URL.
+Test input:  {"name":"Sample Lead",
+  "email":"lead@example.com"}
+Test output: row appended to Sheet,
+  Slack message posted (execution
+  status: success)
+Walkthrough: written steps + import guide</pre>
+        </div>
+        <div class="sample">
+          <h3>$99 lead audit — clean CSV (excerpt)</h3>
+<pre>email,domain,mx,spf,dmarc,disposable,risk_score,tier
+ops@example.com,example.com,yes,yes,yes,no,10,low
+sales@sample-shop.test,sample-shop.test,yes,yes,no,no,35,medium
+buyer@mailinator.com,mailinator.com,yes,no,no,yes,90,high
+
+Summary: 1,000 rows | low 712 |
+medium 201 | high 87 | duplicates
+removed 43</pre>
+        </div>
+        <div class="sample">
+          <h3>$149 Shopify — leak report (excerpt)</h3>
+<pre>SKU        Price  Net/order  Margin
+TEE-BLK-M  29.00  4.10       14.1%
+HOOD-GRY-L 59.00  3.20        5.4%
+CAP-NVY    22.00  -1.80      -8.2%
+
+Competitor median price (3 stores):
+  tees 27.00 | hoodies 64.00
+Top leaks:
+1. CAP-NVY loses money after shipping
+2. Free-shipping threshold too low
+3. HOOD-GRY-L priced below competitors</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>When do I pay?</h3>
+          <p>Only after we confirm the scope by email. Send the intake details first; we reply with the confirmed scope, delivery time and payment link. Nothing is charged before that.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What if you miss the delivery window?</h3>
+          <p>100% money-back if we miss the 24–48 hour delivery window. The window starts once scope is confirmed, payment is received and we have the inputs listed for your package.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do you need my passwords or store login?</h3>
+          <p>No. Keep credentials inside your own n8n and share a workflow export with secrets removed. The Shopify snapshot uses your public storefront and the cost and fee numbers you choose to share.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the lead audit confirm that each mailbox exists?</h3>
+          <p>No. It checks syntax, duplicates, disposable domains and DNS mail authentication (MX, SPF, DMARC) and scores bounce risk from those signals. It does not SMTP-probe individual mailboxes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="wrap">
+      <h2>Free tools and comparisons</h2>
+      <p class="sub">Check the numbers yourself before or after booking.</p>
+      <div class="links-row">
+        <a href="/tools/shopify-profit-margin-calculator/">Shopify Profit Margin Calculator</a>
+        <a href="/tools/shopify-discount-returns-profit/">Shopify Discount &amp; Returns Profit Calculator</a>
+        <a href="/compare/funnel-stack-cost/">Funnel &amp; email stack cost comparison</a>
+        <a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs Apify email verifier</a>
+        <a href="/tools/">All free tools</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="wrap">
+      <div class="agents">
+        <h2>For AI agents</h2>
+        <p>These packages are listed with structured pricing and turnaround in <a href="/agents.json">agents.json</a> and <a href="/llms.txt">llms.txt</a>. The deterministic <code>/api/v1/*</code> JSON endpoints are free and need no API key; bulk and scheduled runs are available as <a href="https://apify.com/0xnut6">Apify Pay-Per-Event Actors</a>.</p>
+<pre>curl -s https://marginlumen.com/agents.json
+curl -s https://marginlumen.com/api/v1/health</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MarginLumen · marginlumen.com</span>
+    <span>
+      <a href="/tools/">Free tools</a> ·
+      <a href="/services/">Services</a> ·
+      <a href="/compare/funnel-stack-cost/">Compare</a> ·
+      <a href="/developers/">Developers</a> ·
+      <a href="/contact/">Contact</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/terms/">Terms</a> ·
+      <a href="/refund/">Refunds</a> ·
+      <a href="https://nutty230.gumroad.com/">Gumroad</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

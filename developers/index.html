@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MarginLumen API &amp; MCP for Developers and AI Agents</title>
-<meta name="description" content="Developer docs for the MarginLumen JSON API: free preview, Gumroad license key as X-API-Key, Apify Pay-Per-Event Actors, llms.txt, agents.json and OpenAPI discovery.">
+<meta name="description" content="Developer docs for the free, open MarginLumen JSON API: no API key required, Apify Pay-Per-Event Actors for bulk runs, llms.txt, agents.json and OpenAPI discovery.">
 <link rel="canonical" href="https://marginlumen.com/developers/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MarginLumen">
 <meta property="og:title" content="MarginLumen API &amp; MCP for Developers and AI Agents">
-<meta property="og:description" content="Developer docs for the MarginLumen JSON API: free preview, Gumroad license key as X-API-Key, Apify Pay-Per-Event Actors, llms.txt, agents.json and OpenAPI discovery.">
+<meta property="og:description" content="Developer docs for the free, open MarginLumen JSON API: no API key required, Apify Pay-Per-Event Actors for bulk runs, llms.txt, agents.json and OpenAPI discovery.">
 <meta property="og:url" content="https://marginlumen.com/developers/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,25 +54,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-betw
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/services/">Services</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
 <main><div class="wrap">
 <h1>MarginLumen API for developers and AI agents</h1>
-<p class="lead">Deterministic JSON endpoints for tariff and landed-cost math, passive security posture checks and Shopify accessibility pre-audits. Paid access uses a Gumroad license key sent as <code>X-API-Key</code>. Pay-Per-Event execution is also available through our Apify Actors.</p>
+<p class="lead">Deterministic JSON endpoints for tariff and landed-cost math, passive security posture checks and Shopify accessibility pre-audits. Every endpoint is free and open: no API key or payment is required. For bulk or scheduled runs, the same kinds of checks are available as Pay-Per-Event Apify Actors. For done-for-you work, see <a href="/services/">fixed-price services</a>.</p>
 <div class="card">
 <h2>Status</h2>
 <p>The discovery files on this domain are live: <a href="/llms.txt">llms.txt</a>, <a href="/.well-known/agents.json">/.well-known/agents.json</a> and <a href="/openapi.json">openapi.json</a>. The direct <code>/api/v1/*</code> endpoints are rolling out. Until they return JSON, use the free browser tools or the Apify Actors below.</p>
 </div>
 <div class="card">
-<h2>Authentication: Gumroad license key as X-API-Key</h2>
+<h2>Access: free and open, no API key</h2>
 <ol>
-<li>Try any paid endpoint for free with <code>?preview=true</code>. The preview returns a redacted schema sample.</li>
-<li>Buy a kit that includes API access on Gumroad, for example <a href="https://nutty230.gumroad.com/l/secretsweep-ci-kit?utm_source=marginlumen&amp;utm_medium=developers&amp;utm_campaign=api" rel="noopener">SecretSweep CI Kit ($29)</a> or the <a href="https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle?utm_source=marginlumen&amp;utm_medium=developers&amp;utm_campaign=api" rel="noopener">AI DevSecOps Pro Bundle ($79)</a>. These are one-time purchases.</li>
-<li>Send the license key from your Gumroad receipt in the <code>X-API-Key</code> header. The API checks it with Gumroad license verification. Refunded or charged-back keys are rejected.</li>
+<li>POST JSON to any tool endpoint. The full deterministic result is returned; no API key, license key or payment is needed.</li>
+<li>Append <code>?preview=true</code> if you only want a shorter preview of the same schema.</li>
+<li>Bulk or scheduled runs: use the <a href="https://apify.com/0xnut6" rel="noopener">Apify Pay-Per-Event Actors</a>. Done-for-you audits and automation fixes: <a href="/services/">MarginLumen services</a>.</li>
 </ol>
-<pre>curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc?preview=true"   -H "content-type: application/json"   -d '{"hs_code":"6109.10","goods_value":50,"currency":"USD"}'
+<pre>curl -s https://marginlumen.com/api/v1/health
 
-curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc"   -H "content-type: application/json"   -H "X-API-Key: YOUR_GUMROAD_LICENSE_KEY"   -d '{"hs_code":"8517.13","goods_value":100,"currency":"USD","fx_rate_to_twd":32}'</pre>
-<p class="note">Without a valid key, a paid endpoint answers with HTTP 402 and a JSON message that points back to the license-key flow and the free preview.</p>
+curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc"   -H "content-type: application/json"   -d '{"hs_code":"8517.13","goods_value":100,"currency":"USD","fx_rate_to_twd":32}'</pre>
+<p class="note">Errors are JSON too: 400 for invalid input, 404 for unknown paths, 405 for the wrong method. Security checks are passive and read-only and require authorization for the target.</p>
 </div>
 <div class="card">
 <h2>Endpoints</h2>
@@ -81,9 +81,9 @@ curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc"   -H "cont
 <tbody>
 <tr><td><code>/api/v1/health</code></td><td>GET</td><td>Free</td></tr>
 <tr><td><code>/api/v1/catalog/tools</code></td><td>GET</td><td>Free</td></tr>
-<tr><td><code>/api/v1/trade/tw-tariff-calc</code></td><td>POST</td><td>Free preview, or X-API-Key</td></tr>
-<tr><td><code>/api/v1/security/posture-audit</code></td><td>POST</td><td>Free preview, or X-API-Key</td></tr>
-<tr><td><code>/api/v1/ecommerce/shopify-ada-audit</code></td><td>POST</td><td>Free preview, or X-API-Key</td></tr>
+<tr><td><code>/api/v1/trade/tw-tariff-calc</code></td><td>POST</td><td>Free, open (no API key)</td></tr>
+<tr><td><code>/api/v1/security/posture-audit</code></td><td>POST</td><td>Free, open (no API key)</td></tr>
+<tr><td><code>/api/v1/ecommerce/shopify-ada-audit</code></td><td>POST</td><td>Free, open (no API key)</td></tr>
 </tbody></table></div>
 <p>Request and response schemas: <a href="/openapi.json">openapi.json</a>.</p>
 </div>
@@ -106,6 +106,7 @@ curl -s -X POST "https://marginlumen.com/api/v1/trade/tw-tariff-calc"   -H "cont
 <p>Security checks are passive and read-only and require authorization for the target. Output is a technical diagnostic, not legal, tax or customs advice. Questions: <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>.</p>
 </div>
 </div></main>
-<footer><div class="wrap"><span>© 2026 MarginLumen · marginlumen.com</span><span><a href="/tools/">Free tools</a> · <a href="/developers/">Developers</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 MarginLumen · marginlumen.com</span><span><a href="/tools/">Free tools</a> ·
+      <a href="/services/">Services</a> · <a href="/developers/">Developers</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></span></div></footer>
 </body>
 </html>
