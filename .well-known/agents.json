@@ -299,8 +299,8 @@
     "url": "https://marginlumen.com/services/",
     "currency": "USD",
     "pricing_model": "fixed_price_per_package",
-    "payment_terms": "Pay only after scope confirmation by email. 100% money-back if the 24-48h delivery window is missed.",
-    "intake": "Email support@marginlumen.com with the package scope; payment instructions are sent after scope confirmation.",
+    "payment_terms": "The USD 79 n8n package and USD 99 lead audit offer direct card checkout on Gumroad (intake ZIP downloads immediately after payment); a free scope check by email to support@marginlumen.com is available for every package. Other packages: booked by email, payment link or invoice after scope confirmation. 100% money-back if the 24-48h delivery window is missed; full refund if a prepaid job is outside the package scope.",
+    "intake": "USD 79 n8n: https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79 . USD 99 lead audit: https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99 . Or email support@marginlumen.com with the package scope for a free scope check.",
     "packages": [
       {
         "id": "svc-n8n-fix",
@@ -313,7 +313,8 @@
           "Loom or written walkthrough",
           "1 revision"
         ],
-        "intake_mailto": "mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup"
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup",
+        "checkout_url": "https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79"
       },
       {
         "id": "svc-lead-hygiene",
@@ -327,7 +328,8 @@
           "domain deliverability summary"
         ],
         "limits": "DNS and mail-authentication checks only; no SMTP mailbox probing.",
-        "intake_mailto": "mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit"
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit",
+        "checkout_url": "https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99"
       },
       {
         "id": "svc-shopify-margin-snapshot",
