@@ -29,6 +29,8 @@ MarginLumen treats AI agents as first-class paying customers: fixed JSON schemas
 - [Etsy Fee & Profit Calculator](https://marginlumen.com/tools/etsy-fee-profit-calculator/): Etsy fees, net profit per sale, margin and break-even item price.
 - [Print-on-Demand Profit Calculator](https://marginlumen.com/tools/print-on-demand-profit-calculator/): POD profit, margin, break-even retail price and target-margin price.
 - [MCP Config Security Checker](https://marginlumen.com/tools/mcp-config-security-checker/): In-browser mcp.json risk score, findings and hardened config.
+- [Lemon Squeezy vs Paddle vs Dodo Payments Fee Calculator](https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/): Per-order fee, net amount and yearly cost comparison. Official merchant-of-record fees checked 2026-12-26.
+- [Shopify Net Profit & Fee Calculator](https://marginlumen.com/tools/shopify-net-profit-fee-calculator/): True net profit per order and per month after plan, payment, app, return and ad costs, plus break-even ROAS and discount sensitivity.
 - [llms.txt Generator](https://marginlumen.com/tools/llms-txt-generator/): Generates llms.txt, AI-crawler robots.txt rules and JSON-LD.
 - [Taiwan Tariff & Landed Cost Calculator](https://marginlumen.com/tariff-calculator/): Landed cost, duty and recall lookup for cross-border sellers.
 - [Funnel & Email Stack Cost Comparison](https://marginlumen.com/compare/funnel-stack-cost/): Systeme.io, Kajabi, ClickFunnels and Kit list prices checked 2026-12-25. Contains a disclosed affiliate link.

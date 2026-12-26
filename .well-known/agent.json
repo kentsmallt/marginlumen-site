@@ -293,6 +293,16 @@
     {
       "name": "ZeroBounce vs Apify Email Verifier",
       "url": "https://marginlumen.com/compare/zerobounce-vs-apify-email-verifier/"
+    },
+    {
+      "name": "Lemon Squeezy vs Paddle vs Dodo Payments Fee Calculator",
+      "url": "https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/",
+      "description": "Compare merchant-of-record fees per order, net amount and yearly cost. Official fees checked 2026-12-26."
+    },
+    {
+      "name": "Shopify Net Profit & Fee Calculator",
+      "url": "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/",
+      "description": "True net profit per order and per month after Shopify plan, payment, app, return and ad costs, plus break-even ROAS."
     }
   ],
   "services": {

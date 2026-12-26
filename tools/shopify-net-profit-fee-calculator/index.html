@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Net Profit &amp; Fee Calculator: True Profit, Fee Rate &amp; Break-Even ROAS | MarginLumen</title>
+<meta name="description" content="Calculate Shopify true net profit per order and per month after plan fees, payment fees, currency conversion, apps, returns and ad ROAS, plus break-even ROAS and discount sensitivity.">
+<link rel="canonical" href="https://marginlumen.com/tools/shopify-net-profit-fee-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="Shopify Net Profit &amp; Fee Calculator: True Profit, Fee Rate &amp; Break-Even ROAS | MarginLumen">
+<meta property="og:description" content="Calculate Shopify true net profit per order and per month after plan fees, payment fees, currency conversion, apps, returns and ad ROAS, plus break-even ROAS and discount sensitivity.">
+<meta property="og:url" content="https://marginlumen.com/tools/shopify-net-profit-fee-calculator/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shopify Net Profit &amp; Fee Calculator: True Profit, Fee Rate &amp; Break-Even ROAS | MarginLumen">
+<meta name="twitter:description" content="Calculate Shopify true net profit per order and per month after plan fees, payment fees, currency conversion, apps, returns and ad ROAS, plus break-even ROAS and discount sensitivity.">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--card2:#1b2440;--text:#e8eefc;--muted:#9fb0d0;--accent:#5eead4;--accent2:#818cf8;--danger:#fb7185;--warn:#fbbf24;--ok:#34d399;--border:#26304f;--radius:14px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#ffffff;--card2:#eef2fb;--text:#0f172a;--muted:#475569;--accent:#0d9488;--accent2:#4f46e5;--danger:#e11d48;--warn:#b45309;--ok:#047857;--border:#dbe2f0}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}
+header.site{border-bottom:1px solid var(--border);background:var(--card)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+.nav nav{display:flex;flex-wrap:wrap;gap:14px}.nav nav a{text-decoration:none;color:var(--muted);font-size:.92rem}.nav nav a:hover,.nav nav a[aria-current]{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;margin:.2em 0}
+h2{font-size:1.35rem;margin-top:1.8em}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card h3{margin-top:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;resize:vertical}
+input[type=range]{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 140px}
+button,.btn{display:inline-block;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;text-decoration:none}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
+@media (prefers-color-scheme: light){button.primary,.btn.primary{color:#fff}}
+button:hover,.btn:hover{filter:brightness(1.08)}
+pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.84rem;min-height:80px;max-height:520px}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.out-head h3{margin:0}
+.small{font-size:.85rem;color:var(--muted)}
+.cta{margin-top:36px;border:1px solid var(--accent2);border-radius:var(--radius);padding:22px;background:linear-gradient(135deg,rgba(129,140,248,.14),rgba(94,234,212,.10))}
+.cta h2{margin-top:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.78rem;font-weight:700;border:1px solid var(--border)}
+.sev-critical{color:#fff;background:#be123c;border-color:#be123c}.sev-high{color:var(--danger)}.sev-medium{color:var(--warn)}.sev-low{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+.score{font-size:2.6rem;font-weight:800}
+.meter{height:12px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--border)}.meter>div{height:100%;width:0;transition:width .3s}
+.stage{position:relative;width:100%;max-width:320px;margin:0 auto}
+canvas#preview{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--border);background:#111}
+.checks label{display:inline-flex;gap:6px;align-items:center;font-weight:500;margin-right:12px}
+.ok{color:var(--ok)}.bad{color:var(--danger)}
+.warnbox{border-left:4px solid var(--warn);padding:8px 12px;background:var(--card2);border-radius:8px;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:22px 20px;color:var(--muted);font-size:.88rem;text-align:center}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:600}
+
+/* Red-Team QA Round 3: prevent CSS Grid mobile overflow on long table/code cells */
+html,body{overflow-x:clip}
+.cols>*,.card{min-width:0}
+.card table{table-layout:fixed;width:100%;word-break:break-word}
+th,td{overflow-wrap:anywhere}
+
+/* Round 7: programmatic tools & comparison tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:12px 0;border:1px solid var(--border);border-radius:10px}
+.table-wrap table{margin:0;min-width:480px;table-layout:auto}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.kpi .k-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-val{font-size:1.45rem;font-weight:800;margin-top:4px;line-height:1.2}
+.kpi .k-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.pill-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card2);border:1px solid var(--border);color:var(--accent);margin-bottom:10px}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-sm{padding:6px 10px;font-size:.84rem;border-radius:8px}
+.dropzone{border:2px dashed var(--border);border-radius:10px;padding:14px;text-align:center;background:var(--card2);margin-bottom:10px;cursor:pointer}
+.dropzone.drag{border-color:var(--accent)}
+.breadcrumb{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media (max-width:720px){.honest-grid{grid-template-columns:1fr}}
+.tag-win{color:var(--ok);font-weight:700}
+.tag-warn{color:var(--warn);font-weight:700}
+
+.result-cta a.btn,.cta a.btn{display:inline-block;padding:9px 14px;border-radius:10px;border:1px solid var(--border);text-decoration:none;font-weight:600}
+.result-cta a.btn.primary,.cta a.btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1020}
+.table-wrap,table{max-width:100%}
+table{display:table}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+
+.tablewrap{overflow-x:auto}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.result{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card2)}
+.result .price{display:block;font-size:1.6rem;font-weight:800}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["WebApplication", "SoftwareApplication"], "name": "Shopify Net Profit and Fee Calculator", "url": "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/", "description": "Calculate Shopify true net profit per order and per month after plan fees, payment fees, currency conversion, apps, returns and ad ROAS, plus break-even ROAS and discount sensitivity.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "MarginLumen", "url": "https://marginlumen.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is Shopify net profit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly kept revenue is orders times price plus shipping charged, after the return rate. The calculator subtracts product cost, seller shipping cost, payment processing, any third-party provider fee, currency conversion fee, the Shopify subscription, app fees and ad spend. Returned orders are assumed not to be restocked, and payment fees on refunded orders are assumed not to be recovered."}}, {"@type": "Question", "name": "Which Shopify fees were verified on 2026-12-26?", "acceptedAnswer": {"@type": "Answer", "text": "The pricing page showed Basic at NT$690 per month billed yearly or NT$799 monthly, Grow at NT$1,850 or NT$1,999, and Advanced at NT$11,500 or NT$12,900. Third-party payment provider fees were 2% on Basic, 1% on Grow and 0.6% on Advanced. A Shopify Payments card rate and a currency conversion fee were not shown, so those fields should be copied from your bill."}}, {"@type": "Question", "name": "What is break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Break-even ROAS is gross revenue divided by profit before ad spend, when that profit is positive. Ad spend is modeled as gross revenue divided by the ROAS you enter."}}, {"@type": "Question", "name": "Does this page use an affiliate link?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Systeme.io link is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/services/">Services</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main>
+<p class="small"><a href="/">MarginLumen</a> › <a href="/tools/">Free tools</a> › Shopify Net Profit &amp; Fee Calculator</p>
+<h1>Shopify Net Profit &amp; Fee Calculator</h1>
+<p class="lead">See the real net profit on a Shopify order after product cost, shipping, plan fee, payment fees, apps, returns and ads, plus the ROAS where profit reaches zero.</p>
+
+<p class="warnbox">This page is a Shopify net-profit calculator, not the platform comparison at <a href="/compare/shopify-vs-gumroad-seller-fee-calculator/">Shopify vs Gumroad seller fees</a>. Plan prices checked 2026-12-26 were shown in TWD. Shopify Payments card rates and the currency conversion fee were not published in the pages checked, so enter the rates from your own bill. Nothing here is a tax calculation.</p>
+<div class="cols">
+<section class="card">
+<h2>Order and costs</h2>
+<label for="price">Product price (USD)</label><input id="price" type="number" min="0" step="0.01" value="32" inputmode="decimal">
+<label for="shipIn">Shipping charged to buyer (USD)</label><input id="shipIn" type="number" min="0" step="0.01" value="5" inputmode="decimal">
+<label for="cogs">Product cost / COGS (USD)</label><input id="cogs" type="number" min="0" step="0.01" value="9" inputmode="decimal">
+<label for="shipOut">Shipping and packaging you pay (USD)</label><input id="shipOut" type="number" min="0" step="0.01" value="5.5" inputmode="decimal">
+<label for="orders">Orders per month</label><input id="orders" type="number" min="0" step="1" value="80" inputmode="numeric">
+<label for="plan">Shopify plan</label>
+<select id="plan"><option value="basic">Basic</option><option value="grow">Grow</option><option value="advanced">Advanced</option></select>
+<label for="bill">Plan billing</label>
+<select id="bill"><option value="yearly">Yearly</option><option value="monthly">Monthly</option></select>
+<label for="fx">TWD per 1 USD</label><input id="fx" type="number" min="0" step="0.01" value="" placeholder="Enter to convert the plan fee" inputmode="decimal">
+<label for="gateway">Payment setup</label>
+<select id="gateway"><option value="payments">Shopify Payments</option><option value="third">Third-party payment provider</option></select>
+<label for="procPct">Card processing (%)</label><input id="procPct" type="number" min="0" max="20" step="0.01" value="" placeholder="Enter your rate" inputmode="decimal">
+<label for="procFixed">Fixed processing fee per order (USD)</label><input id="procFixed" type="number" min="0" step="0.01" value="" placeholder="Enter your fee" inputmode="decimal">
+<label for="fxFee">Currency conversion fee (%)</label><input id="fxFee" type="number" min="0" max="20" step="0.01" value="0" inputmode="decimal">
+<label for="apps">Monthly app fees (USD)</label><input id="apps" type="number" min="0" step="0.01" value="29" inputmode="decimal">
+<label for="returns">Return rate (%)</label><input id="returns" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal">
+<label for="roas">Ad ROAS</label><input id="roas" type="number" min="0" step="0.1" value="3" inputmode="decimal">
+</section>
+<section class="card">
+<h2>True net profit</h2>
+<div class="results" aria-live="polite">
+<div class="result"><h3>Net profit / order</h3><span class="price" id="per">—</span><p id="per-note">After fees, returns, subscription, apps and ads</p></div>
+<div class="result"><h3>Monthly net profit</h3><span class="price" id="month">—</span><p id="month-note"></p></div>
+<div class="result"><h3>Effective fee rate</h3><span class="price" id="eff">—</span><p>Payment, provider, FX, subscription and apps ÷ gross revenue</p></div>
+<div class="result"><h3>Break-even ROAS</h3><span class="price" id="be">—</span><p>Gross revenue ÷ profit before ads</p></div>
+</div>
+<p class="small" id="status"></p>
+<h3>Discount sensitivity</h3>
+<div class="tablewrap">
+<table>
+<caption>Monthly net profit if the product price is discounted</caption>
+<thead><tr><th>Discount</th><th>Discounted price</th><th>Monthly net profit</th><th>Net profit / order</th></tr></thead>
+<tbody id="sens"></tbody>
+</table>
+</div>
+</section>
+</div>
+
+<h2>Shopify charges checked 2026-12-26</h2>
+<div class="tablewrap">
+<table>
+<caption>Plan prices shown in TWD, plus provider fees</caption>
+<thead><tr><th>Plan</th><th>Yearly billing</th><th>Monthly billing</th><th>Third-party payment provider fee</th></tr></thead>
+<tbody>
+<tr><td>Basic</td><td>NT$690/mo</td><td>NT$799/mo</td><td>2%</td></tr>
+<tr><td>Grow</td><td>NT$1,850/mo</td><td>NT$1,999/mo</td><td>1%</td></tr>
+<tr><td>Advanced</td><td>NT$11,500/mo</td><td>NT$12,900/mo</td><td>0.6%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Source: <a href="https://www.shopify.com/pricing" rel="noopener noreferrer">shopify.com/pricing</a>. Shopify Payments card processing and currency conversion rates were not shown on that page or on <a href="https://www.shopify.com/payments" rel="noopener noreferrer">shopify.com/payments</a> on 2026-12-26.</p>
+
+<section class="cta">
+<h2>Want the margin checked for you?</h2>
+<p>Affiliate disclosure: the Systeme.io button is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p>
+<p class="row">
+<a class="btn primary" href="/services/#shopify-margin">$149 Shopify margin snapshot</a>
+<a class="btn" href="https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79" rel="noopener noreferrer">$79 n8n fix on Gumroad</a>
+<a class="btn" href="https://nutty230.gumroad.com/l/secretsweep-ci-kit" rel="noopener noreferrer">$29 SecretSweep CI Kit</a>
+<a class="btn" href="/tools/shopify-profit-margin-calculator/">Shopify profit margin calculator</a>
+<a class="btn" href="https://systeme.io/?sa=sa028955283318883b9a89ff2f73705fdb0f258a6f" rel="sponsored noopener noreferrer" target="_blank">Systeme.io affiliate link</a>
+</p>
+<p class="small">The $149 Shopify package is booked by email from the services page. It does not have a published Gumroad checkout yet. SecretSweep CI Kit is a $29 digital kit.</p>
+</section>
+
+<h2>FAQ</h2>
+<div class="faq">
+<details open><summary>How is Shopify net profit calculated?</summary><p>Monthly kept revenue is orders times price plus shipping charged, after the return rate. The calculator subtracts product cost, seller shipping cost, payment processing, any third-party provider fee, currency conversion fee, the Shopify subscription, app fees and ad spend. Returned orders are assumed not to be restocked, and payment fees on refunded orders are assumed not to be recovered.</p></details>
+<details><summary>Which Shopify fees were verified?</summary><p>On 2026-12-26 the pricing page showed Basic at NT$690 per month billed yearly or NT$799 monthly, Grow at NT$1,850 or NT$1,999, and Advanced at NT$11,500 or NT$12,900. Third-party provider fees were 2%, 1% and 0.6%. Card processing and currency conversion rates were not shown, so enter them from your bill.</p></details>
+<details><summary>What is break-even ROAS?</summary><p>Break-even ROAS is gross revenue divided by profit before ad spend, when that profit is positive. Ad spend is modeled as gross revenue divided by the ROAS you enter.</p></details>
+<details><summary>Does this page use an affiliate link?</summary><p>Yes. The Systeme.io link is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p></details>
+</div>
+
+<script>
+(function(){
+  var plans={
+    basic:{name:"Basic", yearly:690, monthly:799, third:0.02},
+    grow:{name:"Grow", yearly:1850, monthly:1999, third:0.01},
+    advanced:{name:"Advanced", yearly:11500, monthly:12900, third:0.006}
+  };
+  function raw(id){var v=document.getElementById(id).value; if(v==="") return null; var x=parseFloat(v); return isFinite(x)?x:null;}
+  function n(id){var x=raw(id); return x!==null&&x>0?x:0;}
+  function usd(x){return (x<0?"-$":"$")+Math.abs(x).toFixed(2);}
+  function model(discount){
+    var price=n("price")*(1-discount);
+    var shipIn=n("shipIn");
+    var cogs=n("cogs");
+    var shipOut=n("shipOut");
+    var orders=n("orders");
+    var plan=plans[document.getElementById("plan").value];
+    var subTwd=document.getElementById("bill").value==="yearly"?plan.yearly:plan.monthly;
+    var fx=raw("fx");
+    var procPct=raw("procPct");
+    var procFixed=raw("procFixed");
+    var fxFee=(raw("fxFee")||0)/100;
+    var apps=n("apps");
+    var ret=Math.min(100,n("returns"))/100;
+    var roas=n("roas");
+    var third=document.getElementById("gateway").value==="third"?plan.third:0;
+    var grossOrder=price+shipIn;
+    var gross=orders*grossOrder;
+    var kept=gross*(1-ret);
+    var pay=(procPct===null?0:gross*(procPct/100))+(procFixed===null?0:orders*procFixed);
+    var thirdFee=gross*third;
+    var fxCost=gross*fxFee;
+    var subUsd=(fx!==null&&fx>0)?subTwd/fx:null;
+    var product=orders*cogs;
+    var shipCost=orders*shipOut;
+    var ads=roas>0?gross/roas:0;
+    var beforeAds=kept-product-shipCost-pay-thirdFee-fxCost-apps-(subUsd===null?0:subUsd);
+    var month=beforeAds-ads;
+    var fees=pay+thirdFee+fxCost+apps+(subUsd===null?0:subUsd);
+    return {price:price, orders:orders, month:month, per:orders>0?month/orders:0, beforeAds:beforeAds, gross:gross, fees:fees, be:beforeAds>0?gross/beforeAds:null, subTwd:subTwd, subUsd:subUsd, missing:(procPct===null||procFixed===null||fx===null||fx<=0), plan:plan.name};
+  }
+  function calc(){
+    var m=model(0);
+    document.getElementById("per").textContent=usd(m.per);
+    document.getElementById("month").textContent=usd(m.month);
+    document.getElementById("eff").textContent=m.gross>0?(m.fees/m.gross*100).toFixed(1)+"%":"—";
+    document.getElementById("be").textContent=m.be===null?"—":m.be.toFixed(2);
+    var note=m.plan+" subscription NT$"+m.subTwd.toLocaleString("en-US")+"/mo";
+    if(m.subUsd===null) note+=". Enter TWD per 1 USD to include it.";
+    else note+=" = "+usd(m.subUsd)+".";
+    if(m.missing) note+=" Card processing is treated as 0 until you enter both the percent and the fixed fee.";
+    document.getElementById("status").textContent=note;
+    document.getElementById("month-note").textContent=m.missing?"Incomplete until processing fees and the exchange rate are entered.":"Includes subscription, apps, returns and ads.";
+    var html="";
+    [0,0.1,0.2,0.3].forEach(function(d){
+      var x=model(d);
+      html+="<tr><td>"+Math.round(d*100)+"%</td><td>"+usd(x.price)+"</td><td>"+usd(x.month)+"</td><td>"+usd(x.per)+"</td></tr>";
+    });
+    document.getElementById("sens").innerHTML=html;
+  }
+  ["price","shipIn","cogs","shipOut","orders","plan","bill","fx","gateway","procPct","procFixed","fxFee","apps","returns","roas"].forEach(function(id){
+    var el=document.getElementById(id); el.addEventListener("input",calc); el.addEventListener("change",calc);
+  });
+  calc();
+})();
+</script>
+
+</main>
+<footer>Free, 100% client-side tools: nothing you type or paste leaves your browser. · <a href="/tools/">All free tools</a> · <a href="/services/">Services</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a> · <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad store</a></footer>
+</body>
+</html>
