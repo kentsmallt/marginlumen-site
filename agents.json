@@ -531,6 +531,16 @@
     {
       "url": "https://marginlumen.com/refund/",
       "name": "Refund policy (includes fixed-price services)"
+    },
+    {
+      "name": "Zero-OAuth Shopify Margin Audit vs Triple Whale",
+      "url": "https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/",
+      "description": "CSV-only $149 Shopify margin audit compared with Triple Whale. Pricing checked 2026-12-26."
+    },
+    {
+      "name": "Stripe MCP Scoped-Key Deadline Security Checklist",
+      "url": "https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/",
+      "description": "Stripe MCP key change on January 11, 2027, with a passive scan of 50 public MCP configs dated 2026-12-26."
     }
   ]
 }

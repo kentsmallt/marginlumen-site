@@ -171,3 +171,5 @@ Example gate logic for agents: call the pre-check, then continue only if `recomm
 - [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page comparison and Markdown battlecard generator.
 - [Apify n8n Automation Templates](https://kentsmallt.github.io/apify-n8n-templates/): Five free, ready-to-import n8n JSON workflows for 0xnut6 Pay-Per-Event Apify Actors.
 - [Source repository](https://github.com/kentsmallt/ai-creator-tools): Free tools hub source.
+- [Zero-OAuth Shopify Margin Audit vs Triple Whale](https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/): CSV-only $149 margin audit compared with Triple Whale. Pricing page checked 2026-12-26.
+- [Stripe MCP Scoped-Key Deadline Security Checklist](https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/): Stripe MCP key change on January 11, 2027, plus a passive scan of 50 public MCP configs dated 2026-12-26.

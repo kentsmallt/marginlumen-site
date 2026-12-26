@@ -132,3 +132,5 @@ Fixed-price, AI-assisted micro-services for humans and for agents booking on beh
 - [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page comparison and Markdown battlecard generator.
 - [Apify n8n Automation Templates](https://kentsmallt.github.io/apify-n8n-templates/): Five free, ready-to-import n8n JSON workflows for 0xnut6 Pay-Per-Event Apify Actors.
 - [Source repository](https://github.com/kentsmallt/ai-creator-tools): Free tools hub source.
+- [Zero-OAuth Shopify Margin Audit vs Triple Whale](https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/): CSV-only $149 margin audit compared with Triple Whale. Pricing page checked 2026-12-26; no fixed public monthly price and no listed OAuth scopes.
+- [Stripe MCP Scoped-Key Deadline Security Checklist](https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/): Stripe MCP key change on January 11, 2027, plus a passive scan of 50 public MCP configs dated 2026-12-26.

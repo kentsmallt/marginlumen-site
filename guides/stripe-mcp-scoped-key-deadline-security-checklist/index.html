@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe MCP Scoped-Key Deadline Checklist (January 11, 2027) | MarginLumen</title>
+<meta name="description" content="Stripe MCP stops accepting full-access secret keys and non-agent restricted API keys on January 11, 2027. Includes a 50-server public MCP config scan dated 2026-12-26.">
+<link rel="canonical" href="https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="Stripe MCP Scoped-Key Deadline Checklist (January 11, 2027) | MarginLumen">
+<meta property="og:description" content="Stripe MCP stops accepting full-access secret keys and non-agent restricted API keys on January 11, 2027. Includes a 50-server public MCP config scan dated 2026-12-26.">
+<meta property="og:url" content="https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stripe MCP Scoped-Key Deadline Checklist (January 11, 2027) | MarginLumen">
+<meta name="twitter:description" content="Stripe MCP stops accepting full-access secret keys and non-agent restricted API keys on January 11, 2027. Includes a 50-server public MCP config scan dated 2026-12-26.">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--ok:#047857}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+header nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+header nav a{color:var(--muted);font-size:15px}
+main{padding:36px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:0 0 18px}
+h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,36px);line-height:1.2;letter-spacing:-.01em}
+.meta,.lead{color:var(--muted)}
+.lead{font-size:18px;margin:0 0 22px}
+h2{margin:26px 0 8px;font-size:21px}
+h3{margin:0 0 6px;font-size:18px}
+p,li{color:var(--muted)}
+ul,ol{padding-left:20px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+pre{background:#0b1220;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.tool p{flex:1;margin:0 0 12px;font-size:15px}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2ff;color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:6px 0 4px}
+.calc label{display:block;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:4px}
+.calc input,.calc select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.result{border:1px solid var(--line);border-radius:12px;padding:16px;background:#f8fafc}
+.result h3{margin:0 0 4px}
+.result .price{display:block;font-size:28px;font-weight:700;color:var(--ink);line-height:1.2}
+.result p{margin:6px 0 0;font-size:14px}
+.savings{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#ecfdf5;color:#065f46;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.two h3{margin-top:0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Stripe MCP scoped-key deadline security checklist", "url": "https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/", "dateModified": "2026-12-26", "description": "Stripe MCP stops accepting full-access secret keys and non-agent restricted API keys on January 11, 2027. Includes a 50-server public MCP config scan dated 2026-12-26.", "publisher": {"@type": "Organization", "name": "MarginLumen", "url": "https://marginlumen.com/"}}, {"@type": ["WebApplication", "SoftwareApplication"], "name": "MCP Config Security Checker", "url": "https://marginlumen.com/tools/mcp-config-security-checker/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "isAccessibleForFree": true}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What changes for Stripe MCP on January 11, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Stripe's MCP documentation, checked 2026-12-26, says that starting January 11, 2027, Stripe MCP will no longer accept full-access secret keys or non-agent restricted API keys. It says to migrate to an agent API key or reconnect with OAuth before that date. Unsupported keys receive a 401 response with an OAuth discovery challenge."}}, {"@type": "Question", "name": "What did the 50-server scan actually inspect?", "acceptedAnswer": {"@type": "Answer", "text": "The 2026-12-26 scan was a passive static audit of each server's published README or docs MCP JSON config. No server was executed, installed, or contacted."}}, {"@type": "Question", "name": "Did most scanned configs mention Stripe keys?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan summary records stripe_any on 1 of 50 servers."}}]}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/services/">Services</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<nav aria-label="Breadcrumb" class="meta"><a href="/">MarginLumen</a> › Guides › Stripe MCP Scoped-Key Deadline Security Checklist</nav>
+<article class="card">
+<h1>Stripe MCP Scoped-Key Deadline Security Checklist</h1>
+<p class="lead">What Stripe says changes on January 11, 2027, and what a passive scan of 50 public MCP configs recorded on 2026-12-26.</p>
+
+<p class="note">Official Stripe MCP docs checked 2026-12-26: <a href="https://docs.stripe.com/mcp" rel="noopener noreferrer">docs.stripe.com/mcp</a>. Scan file: <code>mcp-stripe-jan11-scan-50.json</code>, scan date 2026-12-26, generated 2026-12-26T15:24:34Z.</p>
+<h2>The January 11, 2027 key change</h2>
+<p>Starting January 11, 2027, Stripe MCP will no longer accept full-access secret keys or non-agent restricted API keys. Migrate to an agent API key or reconnect with OAuth before that date. Requests using an unsupported key receive a 401 response with an OAuth discovery challenge.</p>
+<p>Stripe documents two authentication methods: OAuth, when a client accesses Stripe on behalf of a Stripe user account, and agent API keys, when an AI application needs independent, persistent access. OAuth consent can grant access to one or more live mode accounts or sandboxes and set different permissions for each environment. The docs checked here do not use the phrase “scoped key”, and they do not document a <code>--tools=</code> requirement. The scan's local rule names below are findings from our auditor, not quoted Stripe requirements.</p>
+<h2>50 public MCP configs scanned on 2026-12-26</h2>
+<p>Passive static audit of each server's published README/docs MCP JSON config using the local apify-mcp-security-auditor engine (src.auditor.audit_config). No server was executed, installed, or contacted.</p>
+<div class="tablewrap">
+<table>
+<caption>Summary of the 50-server passive scan</caption>
+<thead><tr><th>Measure</th><th>Recorded value</th></tr></thead>
+<tbody>
+<tr><td>Servers scanned</td><td>50</td></tr>
+<tr><td>Status OK</td><td>50</td></tr>
+<tr><td>Grades</td><td>A 13 (26.0%), B 32 (64.0%), C 4 (8.0%), D 1 (2.0%), F 0 (0.0%)</td></tr>
+<tr><td>CI pass / fail</td><td>13 pass, 37 fail</td></tr>
+<tr><td>Average risk score</td><td>19.1</td></tr>
+<tr><td>Servers with zero findings</td><td>4</td></tr>
+<tr><td>Finding hits by severity</td><td>CRITICAL 1, HIGH 40, MEDIUM 2, LOW 33</td></tr>
+<tr><td>Days to Stripe deadline recorded in the scan</td><td>16</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Rule prevalence</h2>
+<div class="tablewrap">
+<table>
+<caption>Rules recorded across the 50 configs</caption>
+<thead><tr><th>Rule</th><th>Servers</th><th>Percent</th><th>Hits</th></tr></thead>
+<tbody>
+<tr><td>UNPINNED_PACKAGE</td><td>27</td><td>54.0%</td><td>27</td></tr><tr><td>AUTO_CONFIRM_INSTALL</td><td>23</td><td>46.0%</td><td>23</td></tr><tr><td>LATEST_TAG</td><td>10</td><td>20.0%</td><td>10</td></tr><tr><td>REMOTE_NO_AUTH</td><td>9</td><td>18.0%</td><td>9</td></tr><tr><td>HARDCODED_SECRET_ENV</td><td>3</td><td>6.0%</td><td>3</td></tr><tr><td>HARDCODED_SECRET</td><td>1</td><td>2.0%</td><td>1</td></tr><tr><td>STRIPE-JAN11-SECRET-KEY-REF</td><td>1</td><td>2.0%</td><td>1</td></tr><tr><td>STRIPE-JAN11-UNSCOPED-TOOLS</td><td>1</td><td>2.0%</td><td>1</td></tr><tr><td>STRIPE-LOCAL-MCP-DEPRECATED</td><td>1</td><td>2.0%</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p>Category counts in the same summary: unpinned or latest package 37 servers (74%), auto-confirm install 23 (46%), latest tag 10 (20%), remote no auth declared 9 (18%), plaintext or broad secret env 4 (8%), Stripe-related 1 (2%). Broad filesystem or scope, shell wrapper, and plaintext HTTP remote were recorded as 0 servers.</p>
+<h2>Per-server grades</h2>
+<div class="tablewrap">
+<table>
+<caption>Each scanned config, grade, risk score, finding count and top finding</caption>
+<thead><tr><th>ID</th><th>Name</th><th>Grade</th><th>Risk</th><th>Findings</th><th>Top finding</th></tr></thead>
+<tbody>
+<tr><td>stripe-hosted</td><td>Stripe MCP (hosted, current docs)</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>stripe-local-mcp</td><td>Stripe @stripe/mcp local proxy (deprecated)</td><td>C</td><td>42</td><td>5</td><td>UNPINNED_PACKAGE</td></tr><tr><td>github</td><td>GitHub MCP Server</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>supabase</td><td>Supabase MCP</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>cloudflare</td><td>Cloudflare API MCP Server</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>playwright</td><td>Playwright MCP (Microsoft)</td><td>B</td><td>20</td><td>1</td><td>LATEST_TAG</td></tr><tr><td>figma-framelink</td><td>Framelink MCP for Figma</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>notion</td><td>Notion MCP Server (official)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>linear-community</td><td>Linear MCP Server (jerhadf, community)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>sentry</td><td>Sentry MCP (official)</td><td>A</td><td>0</td><td>0</td><td>none</td></tr><tr><td>slack-korotovsky</td><td>Slack MCP Server (korotovsky, community)</td><td>B</td><td>23</td><td>2</td><td>LATEST_TAG</td></tr><tr><td>brave-search</td><td>Brave Search MCP Server (official)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>firecrawl</td><td>Firecrawl MCP Server</td><td>B</td><td>23</td><td>2</td><td>LATEST_TAG</td></tr><tr><td>apify</td><td>Apify MCP Server</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>context7</td><td>Context7 MCP (Upstash)</td><td>A</td><td>0</td><td>0</td><td>none</td></tr><tr><td>exa</td><td>Exa MCP Server</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>tavily</td><td>Tavily MCP</td><td>B</td><td>23</td><td>2</td><td>LATEST_TAG</td></tr><tr><td>mongodb</td><td>MongoDB MCP Server</td><td>B</td><td>23</td><td>2</td><td>LATEST_TAG</td></tr><tr><td>redis</td><td>Redis MCP Server (official)</td><td>B</td><td>20</td><td>1</td><td>LATEST_TAG</td></tr><tr><td>aws-core</td><td>AWS Labs Core MCP Server</td><td>B</td><td>20</td><td>1</td><td>LATEST_TAG</td></tr><tr><td>aws-docs</td><td>AWS Documentation MCP Server</td><td>B</td><td>20</td><td>1</td><td>LATEST_TAG</td></tr><tr><td>azure</td><td>Azure MCP Server (Microsoft)</td><td>B</td><td>23</td><td>2</td><td>LATEST_TAG</td></tr><tr><td>chrome-devtools</td><td>Chrome DevTools MCP</td><td>B</td><td>23</td><td>2</td><td>LATEST_TAG</td></tr><tr><td>filesystem</td><td>Filesystem MCP (reference)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>memory</td><td>Memory MCP (reference)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>fetch</td><td>Fetch MCP (reference)</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>git</td><td>Git MCP (reference)</td><td>C</td><td>40</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>time</td><td>Time MCP (reference)</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>sequential-thinking</td><td>Sequential Thinking MCP (reference)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>postgres-archived</td><td>PostgreSQL MCP (reference, archived)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>puppeteer-archived</td><td>Puppeteer MCP (reference, archived)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>slack-archived</td><td>Slack MCP (reference, archived)</td><td>D</td><td>63</td><td>3</td><td>HARDCODED_SECRET</td></tr><tr><td>gitlab-archived</td><td>GitLab MCP (reference, archived)</td><td>C</td><td>43</td><td>3</td><td>UNPINNED_PACKAGE</td></tr><tr><td>gdrive-archived</td><td>Google Drive MCP (reference, archived)</td><td>C</td><td>43</td><td>3</td><td>UNPINNED_PACKAGE</td></tr><tr><td>gmaps-archived</td><td>Google Maps MCP (reference, archived)</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>atlassian</td><td>Atlassian MCP (sooperset, community)</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>qdrant</td><td>Qdrant MCP Server</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>chroma</td><td>Chroma MCP Server</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>neon</td><td>Neon MCP Server</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>clickhouse</td><td>ClickHouse MCP Server</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>motherduck</td><td>MotherDuck/DuckDB MCP Server</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>elasticsearch</td><td>Elasticsearch MCP Server</td><td>A</td><td>0</td><td>0</td><td>none</td></tr><tr><td>grafana</td><td>Grafana MCP Server</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>heroku</td><td>Heroku MCP Server</td><td>A</td><td>0</td><td>0</td><td>none</td></tr><tr><td>gitmcp</td><td>GitMCP</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>netlify</td><td>Netlify MCP Server</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>perplexity</td><td>Perplexity MCP Server</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr><tr><td>browserbase</td><td>Browserbase MCP Server</td><td>A</td><td>3</td><td>1</td><td>REMOTE_NO_AUTH</td></tr><tr><td>kubernetes</td><td>Kubernetes MCP Server (Flux159, community)</td><td>B</td><td>20</td><td>1</td><td>UNPINNED_PACKAGE</td></tr><tr><td>pinecone</td><td>Pinecone MCP Server</td><td>B</td><td>23</td><td>2</td><td>UNPINNED_PACKAGE</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Stripe-related finding in the scan</h2>
+<p>One server, <code>stripe-local-mcp</code>, grade C, risk 42, had three Stripe-related findings: STRIPE-JAN11-UNSCOPED-TOOLS (MEDIUM, evidence “no --tools= argument”), STRIPE-JAN11-SECRET-KEY-REF (MEDIUM, evidence “STRIPE_SECRET_KEY (value redacted)”), and STRIPE-LOCAL-MCP-DEPRECATED (LOW, evidence “@stripe/mcp”).</p>
+<h2>Checklist before the deadline</h2>
+<ol>
+<li>Find every MCP config that passes a Stripe secret key or a restricted key that is not an agent API key.</li>
+<li>Replace that key with an agent API key, or reconnect the client with OAuth, before January 11, 2027.</li>
+<li>If you replace an existing key, Stripe says to test the new configuration in a sandbox, then expire the old key.</li>
+<li>Use OAuth consent to limit access to the accounts and environments you intend to grant. Stripe says permissions can differ by environment.</li>
+<li>Review the other findings that were common in this scan: unpinned packages, automatic install confirmation, latest tags, remote endpoints with no declared auth, and hardcoded secrets.</li>
+<li>Turn on the MCP client's tool-approval setting. Stripe's docs say to review tool calls before they run.</li>
+</ol>
+<p class="btns">
+<a class="btn primary" href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener noreferrer">Apify MCP Security Auditor</a>
+<a class="btn" href="/tools/mcp-config-security-checker/">Free MCP config security checker</a>
+<a class="btn" href="/services/">Fixed-price services</a>
+</p>
+<h2>FAQ</h2>
+<h3>What changes for Stripe MCP on January 11, 2027?</h3>
+<p>Stripe's MCP documentation, checked 2026-12-26, says that starting January 11, 2027, Stripe MCP will no longer accept full-access secret keys or non-agent restricted API keys. It says to migrate to an agent API key or reconnect with OAuth before that date. Unsupported keys receive a 401 response with an OAuth discovery challenge.</p>
+<h3>What did the 50-server scan actually inspect?</h3>
+<p>The 2026-12-26 scan was a passive static audit of each server's published README or docs MCP JSON config. No server was executed, installed, or contacted.</p>
+<h3>Did most scanned configs mention Stripe keys?</h3>
+<p>No. The scan summary records stripe_any on 1 of 50 servers.</p>
+
+</article>
+</div></main>
+<footer><div class="wrap"><span>© 2026 MarginLumen · marginlumen.com</span><span><a href="/tools/">Free tools</a> ·
+      <a href="/services/">Services</a> · <a href="/developers/">Developers</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></span></div></footer>
+</body>
+</html>
