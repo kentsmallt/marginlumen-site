@@ -221,6 +221,12 @@
         "name": "Cross-Border Tariff & Landed Cost Calculator",
         "url": "https://marginlumen.com/tariff-calculator/",
         "price_usd": 0
+      },
+      {
+        "id": "mcp-stripe-security-checker",
+        "name": "MCP Config & Stripe Jan 11 Security Quick-Checker",
+        "url": "https://marginlumen.com/tools/mcp-stripe-security-checker/",
+        "price_usd": 0
       }
     ]
   },
@@ -335,6 +341,11 @@
       "name": "Shopify Net Profit & Fee Calculator",
       "url": "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/",
       "description": "True net profit per order and per month after Shopify plan, payment, app, return and ad costs, plus break-even ROAS."
+    },
+    {
+      "name": "MCP Config & Stripe Jan 11 Security Quick-Checker",
+      "url": "https://marginlumen.com/tools/mcp-stripe-security-checker/",
+      "description": "100% client-side browser checker for mcp.json, Claude Desktop and Cursor configs: detects Stripe Jan 11 full-permission sk_live_ keys, hardcoded tokens (masked), unpinned packages, non-TLS endpoints and broad filesystem/shell access."
     }
   ],
   "services": {
@@ -481,6 +492,10 @@
   },
   "pages": [
     {
+      "url": "https://marginlumen.com/tools/mcp-stripe-security-checker/",
+      "name": "MCP Config & Stripe Jan 11 Security Quick-Checker (free, client-side)"
+    },
+    {
       "url": "https://marginlumen.com/samples/sample-margin-audit.json",
       "name": "Anonymized Sample Shopify Margin Audit Deliverable (JSON)"
     },
@@ -531,16 +546,6 @@
     {
       "url": "https://marginlumen.com/refund/",
       "name": "Refund policy (includes fixed-price services)"
-    },
-    {
-      "name": "Zero-OAuth Shopify Margin Audit vs Triple Whale",
-      "url": "https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/",
-      "description": "CSV-only $149 Shopify margin audit compared with Triple Whale. Pricing checked 2026-12-26."
-    },
-    {
-      "name": "Stripe MCP Scoped-Key Deadline Security Checklist",
-      "url": "https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/",
-      "description": "Stripe MCP key change on January 11, 2027, with a passive scan of 50 public MCP configs dated 2026-12-26."
     }
   ]
 }

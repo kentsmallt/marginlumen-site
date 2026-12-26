@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Config &amp; Stripe Jan 11 Security Quick-Checker | MarginLumen</title>
+<meta name="description" content="Free client-side MCP config and Stripe Jan 11, 2027 security quick-checker. Paste mcp.json, claude_desktop_config.json or Cursor MCP snippets to detect full-permission sk_live_ keys, hardcoded secrets, unpinned npx packages, non-TLS endpoints and broad filesystem access in your browser.">
+<link rel="canonical" href="https://marginlumen.com/tools/mcp-stripe-security-checker/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="MCP Config &amp; Stripe Jan 11 Security Quick-Checker | MarginLumen">
+<meta property="og:description" content="Audit mcp.json and Claude Desktop / Cursor configs 100% locally in your browser for Stripe Jan 11 full-permission key risks, hardcoded secrets, unpinned packages and non-TLS endpoints. Zero uploads.">
+<meta property="og:url" content="https://marginlumen.com/tools/mcp-stripe-security-checker/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP Config &amp; Stripe Jan 11 Security Quick-Checker | MarginLumen">
+<meta name="twitter:description" content="Free browser-only checker for Stripe Jan 11 sk_live_ exposure, hardcoded tokens, unpinned npx/uvx/docker packages and broad MCP filesystem access.">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1020;--card:#141b2f;--card2:#1b2440;--text:#e8eefc;--muted:#9fb0d0;--accent:#5eead4;--accent2:#818cf8;--danger:#fb7185;--warn:#fbbf24;--ok:#34d399;--border:#26304f;--radius:14px}
+@media (prefers-color-scheme: light){:root{--bg:#f6f8fc;--card:#ffffff;--card2:#eef2fb;--text:#0f172a;--muted:#475569;--accent:#0d9488;--accent2:#4f46e5;--danger:#e11d48;--warn:#b45309;--ok:#047857;--border:#dbe2f0}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent)}
+header.site{border-bottom:1px solid var(--border);background:var(--card)}
+.nav{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;text-decoration:none;color:var(--text);font-size:1.05rem}
+.nav nav{display:flex;flex-wrap:wrap;gap:14px}.nav nav a{text-decoration:none;color:var(--muted);font-size:.92rem}.nav nav a:hover,.nav nav a[aria-current]{color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.2;margin:.2em 0}
+h2{font-size:1.35rem;margin-top:1.8em}
+.lead{color:var(--muted);font-size:1.05rem;max-width:780px}
+.breadcrumb{font-size:.84rem;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.pill-note{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--card2);border:1px solid var(--border);color:var(--accent);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;min-width:0}
+.card h2,.card h3{margin-top:0}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 8px}
+textarea{width:100%;min-height:310px;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;resize:vertical}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.btn{display:inline-block;cursor:pointer;border:1px solid var(--border);background:var(--card2);color:var(--text);padding:9px 14px;border-radius:10px;font:inherit;font-size:.9rem;font-weight:600;text-decoration:none}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c}
+@media (prefers-color-scheme: light){button.primary,.btn.primary{color:#fff}}
+button:hover,.btn:hover{filter:brightness(1.08)}
+.small{font-size:.85rem;color:var(--muted)}
+.status-note{margin-top:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);font-size:.85rem;color:var(--muted)}
+.status-note.warn{border-left:4px solid var(--warn);color:var(--text)}
+.status-note.ok{border-left:4px solid var(--ok);color:var(--text)}
+.score-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.score-wrap{display:flex;align-items:baseline;gap:10px}
+.score{font-size:2.4rem;font-weight:800;line-height:1}
+.grade{font-size:1.05rem;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card2)}
+.meter{height:12px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--border);margin:8px 0 14px}
+.meter>div{height:100%;width:0;transition:width .25s ease}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (max-width:520px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.kpi .k-label{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .k-val{font-size:1.35rem;font-weight:800;margin-top:2px;line-height:1.2}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:700;border:1px solid var(--border);text-transform:uppercase;letter-spacing:.03em}
+.sev-critical{color:#fff;background:#be123c;border-color:#be123c}
+.sev-high{color:var(--danger);border-color:var(--danger)}
+.sev-medium{color:var(--warn);border-color:var(--warn)}
+.sev-pass{color:var(--ok);border-color:var(--ok)}
+.findings-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.finding{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.finding-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.finding-title{font-weight:700;font-size:.96rem}
+.finding-meta{font-size:.8rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.finding-body{font-size:.88rem;color:var(--text);margin:6px 0}
+.finding-evidence{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 10px;margin:8px 0;word-break:break-word;overflow-wrap:anywhere}
+.finding-fix{font-size:.86rem;color:var(--accent);margin:6px 0 0}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.out-head h3{margin:0}
+pre{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.82rem;max-height:360px;margin:10px 0 0}
+.action-box{margin-top:16px;padding:16px 18px;border-radius:12px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(94,234,212,.12),rgba(129,140,248,.12))}
+.action-box-kicker{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.action-box-headline{font-size:1.02rem;font-weight:700;margin:0 0 8px;line-height:1.45;color:var(--text)}
+.action-box-sub{font-size:.88rem;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.action-box-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.action-box-guarantee{font-size:.82rem;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--border);padding-top:8px}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--border);padding:22px 20px;color:var(--muted);font-size:.88rem;text-align:center}
+html,body{overflow-x:clip}
+.cols>*,.card{min-width:0}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","SoftwareApplication"],"name":"MCP Config & Stripe Jan 11 Security Quick-Checker","url":"https://marginlumen.com/tools/mcp-stripe-security-checker/","description":"Client-side security quick-checker for mcp.json, Claude Desktop, and Cursor MCP configurations. Detects Stripe full-permission sk_live_ and sk_test_ keys ahead of the Jan 11, 2027 deadline, hardcoded API tokens, unpinned npx/uvx/pipx/docker packages, non-TLS remote MCP/SSE endpoints, and overly broad filesystem or shell access.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MarginLumen","url":"https://marginlumen.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this checker upload my mcp.json or API keys to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Every check runs 100% locally in your browser using client-side JavaScript. Nothing you paste leaves your device, no network requests are made during scanning, and detected secrets are masked in the rendered report and JSON export."}},{"@type":"Question","name":"Why does it flag sk_live_ keys for the Stripe Jan 11, 2027 deadline?","acceptedAnswer":{"@type":"Answer","text":"Giving an AI agent or MCP server an unrestricted full-permission Stripe secret key exposes refunds, payouts, customer PII, and billing settings to prompt injection or compromised tool packages. Ahead of Stripe's Jan 11, 2027 restrictions on full-permission keys in automated integrations, move MCP servers to least-privilege rk_live_ restricted keys injected via environment variables such as ${STRIPE_RESTRICTED_KEY}."}},{"@type":"Question","name":"Can I paste a partial config snippet or non-JSON text?","acceptedAnswer":{"@type":"Answer","text":"Yes. The checker attempts JSON parsing first for structured mcpServers inspection. If the pasted snippet is partial or has a JSON syntax error, it reports the syntax line clearly and still runs line-by-line pattern checks for secrets, unpinned packages, non-TLS endpoints, and broad path permissions."}},{"@type":"Question","name":"How do I automate MCP security checks across multiple repositories or live servers?","acceptedAnswer":{"@type":"Answer","text":"Use the MarginLumen Apify MCP Security Auditor Actor for pay-per-event CI and scheduled scans, or book a fixed-price done-for-you security and margin audit on MarginLumen Services."}}]}]}</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/" aria-current="page">Free tools</a><a href="/tariff-calculator/">Tariff calculator</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/services/">Services</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+
+<main>
+  <div class="breadcrumb"><a href="/">Home</a> / <a href="/tools/">Free tools</a> / MCP Config &amp; Stripe Jan 11 Security Quick-Checker</div>
+  <div class="pill-note">Free · 100% Client-Side · Zero Uploads · Secrets Masked</div>
+  <h1>MCP Config &amp; Stripe Jan 11 Security Quick-Checker</h1>
+  <p class="lead">Paste your <code>mcp.json</code>, <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code>, or a partial snippet to catch Stripe full-permission <code>sk_live_</code> keys ahead of the Jan 11, 2027 deadline, hardcoded tokens, unpinned <code>npx</code>/<code>uvx</code>/<code>docker</code> packages, non-TLS remote SSE endpoints, and broad filesystem access. Everything runs locally in your browser.</p>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Paste MCP Config or Snippet</h2>
+      <label for="config-input">JSON config or raw snippet (never leaves your browser)</label>
+      <textarea id="config-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder='Paste mcp.json, claude_desktop_config.json, .cursor/mcp.json, or a partial config snippet...'></textarea>
+      <div class="btn-group">
+        <button type="button" id="btn-scan" class="primary">Run Security Check</button>
+        <button type="button" id="btn-vuln">Load Vulnerable Example</button>
+        <button type="button" id="btn-hardened">Load Hardened Example</button>
+        <button type="button" id="btn-clear">Clear</button>
+      </div>
+      <div id="parse-status" class="status-note" role="status" aria-live="polite">Paste a config above or load an example to run the local security check.</div>
+    </section>
+
+    <section class="card" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">2. Posture Score &amp; Risk Summary</h2>
+      <div class="score-row">
+        <div class="score-wrap">
+          <span id="score-value" class="score">--</span>
+          <span class="small">/ 100</span>
+        </div>
+        <span id="grade-badge" class="grade">Pending</span>
+      </div>
+      <div class="meter" aria-hidden="true"><div id="score-meter"></div></div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">Critical</div><div id="kpi-critical" class="k-val">0</div></div>
+        <div class="kpi"><div class="k-label">High</div><div id="kpi-high" class="k-val">0</div></div>
+        <div class="kpi"><div class="k-label">Medium</div><div id="kpi-medium" class="k-val">0</div></div>
+        <div class="kpi"><div class="k-label">Status</div><div id="kpi-status" class="k-val">Idle</div></div>
+      </div>
+
+      <div id="scan-action-box" class="action-box" role="region" aria-label="Recommended next steps">
+        <p class="action-box-kicker" id="cta-kicker">Automated CI &amp; Fleet Scanning</p>
+        <p class="action-box-headline" id="cta-headline">Run a scan to see your risk breakdown and recommended remediation path.</p>
+        <p class="action-box-sub" id="cta-sub">Need continuous checks across every GitHub repo, MCP config, and live endpoint? Run the Pay-Per-Event Apify Actor or book a fixed-price audit.</p>
+        <div class="action-box-btns">
+          <a class="btn primary" href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">Run Full Automated Scan on Apify (Pay-Per-Event)</a>
+          <a class="btn" href="/services/">Book a Done-For-You Security &amp; Margin Audit</a>
+        </div>
+        <p class="action-box-guarantee">Zero data leaves this page. All detected credentials are masked in the UI and exported JSON report.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:20px" aria-labelledby="findings-heading">
+    <div class="out-head" style="margin-top:0">
+      <h2 id="findings-heading" style="margin:0">3. Findings &amp; Remediation Checklist</h2>
+      <div class="btn-group" style="margin-top:0">
+        <button type="button" id="btn-copy-json">Copy JSON Report (Masked)</button>
+      </div>
+    </div>
+    <p id="copy-status" class="small" role="status" aria-live="polite" style="margin:6px 0 0"></p>
+    <div id="findings-list" class="findings-list">
+      <div class="status-note">No scan run yet. Click <strong>Load Vulnerable Example</strong> to see how each rule fires, or paste your own config.</div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:20px" aria-labelledby="hardened-heading">
+    <h2 id="hardened-heading">4. Hardened Remediation Checklist &amp; Reference Diff</h2>
+    <p class="small">Concrete changes to apply before committing or deploying your MCP config (secrets are always redacted):</p>
+    <pre id="remediation-checklist">Run a check above to generate a tailored remediation checklist for your config.</pre>
+  </section>
+
+  <section aria-labelledby="rules-heading">
+    <h2 id="rules-heading">What This Quick-Checker Audits Locally</h2>
+    <div class="rules-grid">
+      <div class="card">
+        <span class="badge sev-critical">Critical</span>
+        <h3 style="margin-top:8px">Stripe Jan 11 Full-Permission Keys</h3>
+        <p class="small">Flags <code>sk_live_</code> (Critical) and <code>sk_test_</code> (High) keys in MCP configs. Guides migration to least-privilege <code>rk_live_</code> restricted keys passed via <code>${STRIPE_RESTRICTED_KEY}</code>.</p>
+      </div>
+      <div class="card">
+        <span class="badge sev-high">High</span>
+        <h3 style="margin-top:8px">Hardcoded Credentials &amp; Tokens</h3>
+        <p class="small">Detects literal GitHub, OpenAI, Anthropic, AWS, Slack, Google, Bearer, and <code>env</code> secret values instead of <code>${ENV_VAR}</code> references. Masks values in all outputs.</p>
+      </div>
+      <div class="card">
+        <span class="badge sev-high">High</span>
+        <h3 style="margin-top:8px">Unpinned Packages &amp; Supply Chain</h3>
+        <p class="small">Flags unpinned <code>npx -y</code>, <code>uvx</code>, <code>pipx</code>, and <code>docker run</code> invocations (missing exact <code>@x.y.z</code> or <code>@sha256:</code> digest, or using <code>@latest</code> / <code>^</code> / <code>~</code>).</p>
+      </div>
+      <div class="card">
+        <span class="badge sev-high">High</span>
+        <h3 style="margin-top:8px">Non-TLS Endpoints &amp; Wildcard Binds</h3>
+        <p class="small">Catches remote <code>http://</code> MCP/SSE endpoints (outside localhost) and <code>0.0.0.0</code> binds that expose local tool servers to the network.</p>
+      </div>
+      <div class="card">
+        <span class="badge sev-medium">Medium</span>
+        <h3 style="margin-top:8px">Broad Filesystem &amp; Shell Access</h3>
+        <p class="small">Detects root/home paths (<code>/</code>, <code>~</code>, <code>/Users</code>, <code>/home</code>) passed to filesystem MCP servers and dangerous bypass flags like <code>--allow-all</code> or <code>--dangerously-skip-permissions</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">FAQ</h2>
+    <details>
+      <summary>Does this checker upload my mcp.json or API keys anywhere?</summary>
+      <p class="small">No. All parsing and rule evaluation happen in browser JavaScript with zero network requests. Detected secrets are automatically masked before being rendered or copied to JSON.</p>
+    </details>
+    <details>
+      <summary>Why are sk_live_ Stripe keys marked Critical ahead of Jan 11, 2027?</summary>
+      <p class="small">Unrestricted Stripe secret keys grant full control over charges, refunds, payouts, and customer records. In an MCP workflow, a single prompt injection or compromised server package can abuse that scope. Replace <code>sk_live_</code> with a scoped <code>rk_live_</code> restricted key referenced via <code>${STRIPE_RESTRICTED_KEY}</code>.</p>
+    </details>
+    <details>
+      <summary>What if I only paste a partial snippet instead of valid JSON?</summary>
+      <p class="small">The checker notes the JSON parse error (so you can spot syntax mistakes) and still runs line-by-line regex rules across your snippet so no secret or unpinned command slips past.</p>
+    </details>
+    <details>
+      <summary>When should I use the Apify MCP Security Auditor instead?</summary>
+      <p class="small">Use this page for instant single-config checks in your browser. Use <a href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">Apify MCP Security Auditor</a> when you need scheduled pay-per-event runs across multiple GitHub repos, CI pipelines, or live MCP endpoints.</p>
+    </details>
+  </section>
+</main>
+
+<footer>Free, 100% client-side tools: nothing you type or paste leaves your browser. · <a href="/tools/">All free tools</a> · <a href="/services/">Services</a> · <a href="/llms.txt">llms.txt</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a> · <a href="/contact/">Contact</a> · <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad store</a></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var VULNERABLE_EXAMPLE = JSON.stringify({
+    mcpServers: {
+      stripe: {
+        command: "npx",
+        args: ["-y", "@stripe/mcp"],
+        env: {
+          STRIPE_SECRET_KEY: "sk_live_EXAMPLE_DO_NOT_USE_9999"
+        }
+      },
+      filesystem: {
+        command: "npx",
+        args: ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+      },
+      github: {
+        command: "npx",
+        args: ["-y", "@modelcontextprotocol/server-github@latest"],
+        env: {
+          GITHUB_TOKEN: "ghp_EXAMPLE0000000000000000000000000000"
+        }
+      },
+      remoteAnalytics: {
+        url: "http://mcp.internal.example.com/sse",
+        args: ["--host", "0.0.0.0", "--allow-all"]
+      }
+    }
+  }, null, 2);
+
+  var HARDENED_EXAMPLE = JSON.stringify({
+    mcpServers: {
+      stripe: {
+        command: "npx",
+        args: ["@stripe/mcp@0.3.1", "--tools=invoices.read,customers.read"],
+        env: {
+          STRIPE_RESTRICTED_KEY: "${STRIPE_RESTRICTED_KEY}"
+        }
+      },
+      filesystem: {
+        command: "npx",
+        args: ["@modelcontextprotocol/server-filesystem@1.4.2", "/srv/app-readonly"]
+      },
+      github: {
+        command: "npx",
+        args: ["@modelcontextprotocol/server-github@0.6.2"],
+        env: {
+          GITHUB_TOKEN: "${GITHUB_TOKEN}"
+        }
+      },
+      remoteAnalytics: {
+        url: "https://mcp.example.com/sse",
+        args: ["--host", "127.0.0.1"]
+      }
+    }
+  }, null, 2);
+
+  function maskSecret(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "****";
+    if (s.length <= 10) {
+      return "****" + (s.length >= 2 ? s.slice(-2) : "");
+    }
+    var prefixMatch = s.match(/^(sk_live_|sk_test_|rk_live_|rk_test_|ghp_|github_pat_|sk-proj-|sk-ant-|AKIA|xox[bpoa]-|AIza|Bearer\s+)/i);
+    var prefix = prefixMatch ? prefixMatch[0] : s.slice(0, 4);
+    if (prefix.length > 10) prefix = prefix.slice(0, 8);
+    return prefix + "****..." + s.slice(-4);
+  }
+
+  function isEnvReference(val) {
+    var s = String(val || "").trim();
+    if (!s) return true;
+    return (
+      /^\$\{[A-Z0-9_]+\}$/i.test(s) ||
+      /^\$[A-Z_][A-Z0-9_]*$/i.test(s) ||
+      /^<[^>]+>$/.test(s) ||
+      /^(YOUR_|REPLACE_|CHANGE_ME|SAMPLE_|DUMMY_|NONE|EMPTY)/i.test(s)
+    );
+  }
+
+  function hasExactPin(pkg) {
+    if (!pkg || typeof pkg !== "string") return true;
+    if (/@(latest|next|canary|beta|alpha)\b/i.test(pkg)) return false;
+    if (/@[\^~]/.test(pkg)) return false;
+    if (pkg.charAt(0) === "@") {
+      var slashIdx = pkg.indexOf("/");
+      if (slashIdx === -1) return false;
+      var rest = pkg.slice(slashIdx + 1);
+      return /@\d+\.\d+\.\d+(-[A-Za-z0-9.-]+)?$/.test(rest);
+    }
+    return /@\d+\.\d+\.\d+(-[A-Za-z0-9.-]+)?$/.test(pkg) || /==\d+\.\d+/.test(pkg);
+  }
+
+  function isBroadPath(arg) {
+    var s = String(arg || "").trim();
+    return (
+      s === "/" ||
+      s === "~" ||
+      s === "~/" ||
+      s === "/Users" ||
+      s === "/Users/" ||
+      s === "/home" ||
+      s === "/home/" ||
+      s === "/root" ||
+      s === "/etc" ||
+      /^[A-Za-z]:[\\/]?$/.test(s) ||
+      /(^|[\\/])\.(ssh|aws|gnupg|env)([\\/]|$)/i.test(s)
+    );
+  }
+
+  function isNonLocalHttp(urlStr) {
+    var m = String(urlStr || "").match(/^http:\/\/([^\/:\s]+)/i);
+    if (!m) return false;
+    var host = m[1].toLowerCase();
+    return host !== "localhost" && host !== "127.0.0.1" && host !== "[::1]" && host !== "::1";
+  }
+
+  function analyzeMcpConfig(rawText) {
+    var input = String(rawText || "");
+    var findings = [];
+    var seen = Object.create(null);
+
+    function addFinding(item) {
+      var key = [item.rule_id, item.location || "", item.dedupe || item.evidence || ""].join("|");
+      if (seen[key]) return;
+      seen[key] = true;
+      findings.push(item);
+    }
+
+    var parsed = null;
+    var jsonError = null;
+    var trimmed = input.trim();
+    if (trimmed) {
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch (err) {
+        jsonError = err && err.message ? err.message : "Invalid JSON syntax";
+      }
+    }
+
+    // 1. Stripe Jan 11, 2027 Full-Permission Secret Key checks (text-wide)
+    var stripeLiveRe = /\bsk_live_[A-Za-z0-9_]{8,}\b/g;
+    var m;
+    while ((m = stripeLiveRe.exec(input)) !== null) {
+      addFinding({
+        rule_id: "STRIPE-JAN11-LIVE-KEY",
+        severity: "CRITICAL",
+        title: "Stripe full-permission live secret key (sk_live_) in MCP config",
+        location: "config text",
+        evidence: maskSecret(m[0]),
+        detail: "Unrestricted sk_live_ keys expose charges, refunds, payouts, and customer data to any compromised MCP server or prompt injection. Ahead of Stripe's Jan 11, 2027 shift away from full-permission keys for automated agent workflows, rotate this key immediately.",
+        remediation: "Create a least-privilege rk_live_ restricted key in Stripe Dashboard (grant only required read/write scopes) and reference it via environment variable: \"STRIPE_RESTRICTED_KEY\": \"${STRIPE_RESTRICTED_KEY}\"."
+      });
+    }
+
+    var stripeTestRe = /\bsk_test_[A-Za-z0-9_]{8,}\b/g;
+    while ((m = stripeTestRe.exec(input)) !== null) {
+      addFinding({
+        rule_id: "STRIPE-JAN11-TEST-KEY",
+        severity: "HIGH",
+        title: "Hardcoded Stripe unrestricted test key (sk_test_) in MCP config",
+        location: "config text",
+        evidence: maskSecret(m[0]),
+        detail: "Hardcoding sk_test_ keys in mcp.json mirrors unsafe production patterns and leaks credentials when configs are shared or committed.",
+        remediation: "Switch to a scoped rk_test_ restricted key injected through ${STRIPE_RESTRICTED_KEY} so dev and prod configs follow the same Jan 11-ready pattern."
+      });
+    }
+
+    // 2. Hardcoded Credential & Secret Pattern Scan (text-wide)
+    var secretPatterns = [
+      { id: "SECRET-GITHUB-TOKEN", label: "Hardcoded GitHub Personal Access Token", re: /\b(?:ghp_[A-Za-z0-9_]{16,}|github_pat_[A-Za-z0-9_]{16,})\b/g },
+      { id: "SECRET-OPENAI-KEY", label: "Hardcoded OpenAI API Key", re: /\bsk-proj-[A-Za-z0-9_-]{12,}\b/g },
+      { id: "SECRET-ANTHROPIC-KEY", label: "Hardcoded Anthropic API Key", re: /\bsk-ant-[A-Za-z0-9_-]{12,}\b/g },
+      { id: "SECRET-AWS-KEY", label: "Hardcoded AWS Access Key ID", re: /\bAKIA[0-9A-Z]{16}\b/g },
+      { id: "SECRET-SLACK-TOKEN", label: "Hardcoded Slack Token", re: /\bxox[bpoa]-[A-Za-z0-9-]{10,}\b/g },
+      { id: "SECRET-GOOGLE-KEY", label: "Hardcoded Google API Key", re: /\bAIza[0-9A-Za-z_-]{20,}\b/g },
+      { id: "SECRET-STRIPE-RK-LITERAL", label: "Hardcoded Stripe Restricted Key (rk_live_/rk_test_)", re: /\brk_(?:live|test)_[A-Za-z0-9_]{8,}\b/g },
+      { id: "SECRET-BEARER-LITERAL", label: "Hardcoded Bearer Token", re: /\bBearer\s+(?!\$\{)[A-Za-z0-9._-]{16,}\b/g }
+    ];
+
+    for (var sp = 0; sp < secretPatterns.length; sp++) {
+      var pat = secretPatterns[sp];
+      pat.re.lastIndex = 0;
+      while ((m = pat.re.exec(input)) !== null) {
+        addFinding({
+          rule_id: pat.id,
+          severity: "HIGH",
+          title: pat.label + " detected",
+          location: "config text",
+          evidence: maskSecret(m[0]),
+          detail: "Literal credentials inside mcp.json or editor settings are frequently copied into dotfiles, git commits, or diagnostic logs.",
+          remediation: "Revoke or rotate this credential and inject it at runtime via an environment variable reference like ${ENV_VAR_NAME}."
+        });
+      }
+    }
+
+    // 3. Structured JSON inspection when valid JSON
+    var servers = null;
+    if (parsed && typeof parsed === "object") {
+      if (parsed.mcpServers && typeof parsed.mcpServers === "object") {
+        servers = parsed.mcpServers;
+      } else if (parsed.servers && typeof parsed.servers === "object") {
+        servers = parsed.servers;
+      }
+    }
+
+    if (servers) {
+      var serverNames = Object.keys(servers);
+      for (var i = 0; i < serverNames.length; i++) {
+        var name = serverNames[i];
+        var srv = servers[name];
+        if (!srv || typeof srv !== "object") continue;
+
+        if (srv.env && typeof srv.env === "object") {
+          var envKeys = Object.keys(srv.env);
+          for (var ek = 0; ek < envKeys.length; ek++) {
+            var k = envKeys[ek];
+            var v = String(srv.env[k] == null ? "" : srv.env[k]);
+            if (/(KEY|TOKEN|SECRET|PASSWORD|PASSWD|AUTH|CREDENTIAL)/i.test(k) && !isEnvReference(v)) {
+              if (!/\b(?:sk_live_|sk_test_|rk_live_|rk_test_|ghp_|github_pat_|sk-proj-|sk-ant-|AKIA|xox[bpoa]-|AIza)/.test(v)) {
+                addFinding({
+                  rule_id: "SECRET-ENV-LITERAL",
+                  severity: "HIGH",
+                  title: "Hardcoded secret value in env." + k,
+                  location: "mcpServers." + name + ".env." + k,
+                  evidence: k + "=" + maskSecret(v),
+                  detail: "Sensitive environment key '" + k + "' holds a literal value instead of an environment variable placeholder.",
+                  remediation: "Replace the literal value with \"${" + k + "}\" and load the secret from your OS keychain or CI secret store."
+                });
+              }
+            }
+            if (/STRIPE_SECRET_KEY|STRIPE_API_KEY/i.test(k) && !/RESTRICTED/i.test(k)) {
+              if (!/\bsk_(?:live|test)_/.test(v)) {
+                addFinding({
+                  rule_id: "STRIPE-JAN11-UNRESTRICTED-ENV",
+                  severity: "MEDIUM",
+                  title: "Unrestricted Stripe key variable name (" + k + ")",
+                  location: "mcpServers." + name + ".env." + k,
+                  evidence: k + "=" + (isEnvReference(v) ? v : maskSecret(v)),
+                  detail: "Using STRIPE_SECRET_KEY for an MCP server often maps to a full-permission key. Verify it holds a scoped rk_live_ key before Jan 11, 2027.",
+                  remediation: "Rename and bind a least-privilege restricted key variable such as ${STRIPE_RESTRICTED_KEY}."
+                });
+              }
+            }
+          }
+        }
+
+        if (srv.headers && typeof srv.headers === "object") {
+          var hKeys = Object.keys(srv.headers);
+          for (var hk = 0; hk < hKeys.length; hk++) {
+            var hName = hKeys[hk];
+            var hVal = String(srv.headers[hName] == null ? "" : srv.headers[hName]);
+            if (/(AUTHORIZATION|API-KEY|TOKEN|SECRET)/i.test(hName) && !isEnvReference(hVal) && !/^Bearer\s+\$\{/i.test(hVal)) {
+              if (!/\bBearer\s+(?!\$\{)[A-Za-z0-9._-]{16,}\b/.test(hVal)) {
+                addFinding({
+                  rule_id: "SECRET-HEADER-LITERAL",
+                  severity: "HIGH",
+                  title: "Hardcoded authentication header (" + hName + ")",
+                  location: "mcpServers." + name + ".headers." + hName,
+                  evidence: hName + ": " + maskSecret(hVal),
+                  detail: "Static auth headers inside mcp.json expose remote MCP endpoints if the config file is shared.",
+                  remediation: "Inject the header token from an environment variable such as \"Bearer ${MCP_API_TOKEN}\"."
+                });
+              }
+            }
+          }
+        }
+
+        var cmd = String(srv.command || "").trim();
+        var args = Array.isArray(srv.args) ? srv.args.map(String) : [];
+        if (/^(npx|uvx|pipx|bunx)$/i.test(cmd)) {
+          var hasAutoYes = args.indexOf("-y") !== -1 || args.indexOf("--yes") !== -1;
+          var pkgArg = null;
+          for (var a = 0; a < args.length; a++) {
+            if (!args[a].startsWith("-")) {
+              pkgArg = args[a];
+              break;
+            }
+          }
+          if (pkgArg && !hasExactPin(pkgArg)) {
+            addFinding({
+              rule_id: "SUPPLY-CHAIN-UNPINNED-PKG",
+              severity: "HIGH",
+              title: "Unpinned " + cmd + " package (" + pkgArg + ")",
+              location: "mcpServers." + name,
+              evidence: cmd + " " + args.join(" "),
+              dedupe: name + "|" + pkgArg,
+              detail: (hasAutoYes ? "Running " + cmd + " -y without an exact version pin " : "Running " + cmd + " without an exact version pin ") + "silently pulls upstream changes on every launch, creating a supply-chain execution risk.",
+              remediation: "Pin an exact audited version (for example: " + pkgArg.replace(/@(latest|next|canary|beta|alpha)$/i, "") + "@1.4.2) and remove -y when pre-installed."
+            });
+          }
+        } else if (/^docker$/i.test(cmd) && args.indexOf("run") !== -1) {
+          var img = null;
+          for (var d = args.indexOf("run") + 1; d < args.length; d++) {
+            if (!args[d].startsWith("-")) {
+              img = args[d];
+              break;
+            }
+          }
+          if (img && (/:latest$/i.test(img) || (img.indexOf("@sha256:") === -1 && img.indexOf(":") === -1))) {
+            addFinding({
+              rule_id: "SUPPLY-CHAIN-UNPINNED-DOCKER",
+              severity: "HIGH",
+              title: "Unpinned Docker image (" + img + ")",
+              location: "mcpServers." + name,
+              evidence: "docker " + args.join(" "),
+              dedupe: name + "|" + img,
+              detail: "Mutable or :latest Docker tags can change silently between runs.",
+              remediation: "Pin the container image by immutable digest (image@sha256:...) or an exact verified release tag."
+            });
+          }
+        }
+
+        var srvUrl = srv.url || srv.endpoint || srv.sseUrl;
+        if (typeof srvUrl === "string" && isNonLocalHttp(srvUrl)) {
+          addFinding({
+            rule_id: "TRANSPORT-NON-TLS",
+            severity: "HIGH",
+            title: "Non-TLS remote MCP/SSE endpoint (http://)",
+            location: "mcpServers." + name + ".url",
+            evidence: srvUrl,
+            dedupe: srvUrl,
+            detail: "Remote MCP traffic over plain HTTP exposes tool arguments, responses, and auth tokens to network interception.",
+            remediation: "Switch the remote endpoint to https:// with valid TLS certificates."
+          });
+        }
+
+        for (var j = 0; j < args.length; j++) {
+          var argVal = args[j];
+          if (/0\.0\.0\.0/.test(argVal)) {
+            addFinding({
+              rule_id: "NETWORK-WILDCARD-BIND",
+              severity: "HIGH",
+              title: "Wildcard bind address (0.0.0.0) exposes MCP server to LAN",
+              location: "mcpServers." + name + ".args",
+              evidence: argVal,
+              dedupe: name + "|0.0.0.0",
+              detail: "Binding an MCP server to 0.0.0.0 lets other devices on the same network reach local tools.",
+              remediation: "Bind strictly to loopback (127.0.0.1 or localhost)."
+            });
+          }
+          if (isBroadPath(argVal)) {
+            addFinding({
+              rule_id: "SCOPE-BROAD-FILESYSTEM",
+              severity: "MEDIUM",
+              title: "Overly broad filesystem path (" + argVal + ")",
+              location: "mcpServers." + name + ".args",
+              evidence: cmd + " " + args.join(" "),
+              dedupe: name + "|path|" + argVal,
+              detail: "Granting an MCP server access to root, home, or credential directories lets a prompt injection read SSH keys, .env files, or browser profiles.",
+              remediation: "Restrict the filesystem MCP server to a dedicated project subfolder such as /srv/app-readonly."
+            });
+          }
+          if (/^--(allow-all|dangerously-skip-permissions|no-sandbox|trust-all|yolo)$/i.test(argVal)) {
+            addFinding({
+              rule_id: "SCOPE-DANGEROUS-FLAG",
+              severity: "MEDIUM",
+              title: "Unrestricted execution flag (" + argVal + ")",
+              location: "mcpServers." + name + ".args",
+              evidence: argVal,
+              dedupe: name + "|flag|" + argVal,
+              detail: "Bypassing tool confirmation or sandbox guards allows autonomous destructive commands without human review.",
+              remediation: "Remove " + argVal + " and allowlist only the specific tools or directories required."
+            });
+          }
+        }
+      }
+    } else if (trimmed) {
+      var lines = input.split(/\r?\n/);
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li];
+        var lineNo = "line " + (li + 1);
+
+        var envLine = line.match(/["']?([A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD|AUTH)[A-Z0-9_]*)["']?\s*[:=]\s*["']([^"'\s]+)["']/i);
+        if (envLine && !isEnvReference(envLine[2]) && !/\b(?:sk_live_|sk_test_|rk_live_|rk_test_|ghp_|github_pat_|sk-proj-|sk-ant-|AKIA|xox[bpoa]-|AIza)/.test(envLine[2])) {
+          addFinding({
+            rule_id: "SECRET-SNIPPET-LITERAL",
+            severity: "HIGH",
+            title: "Hardcoded secret in " + envLine[1],
+            location: lineNo,
+            evidence: envLine[1] + "=" + maskSecret(envLine[2]),
+            detail: "Detected a literal secret value in a non-JSON snippet.",
+            remediation: "Replace with an environment variable reference (${" + envLine[1] + "}) and rotate the exposed value."
+          });
+        }
+
+        var npxMatch = line.match(/\b(npx|uvx|pipx|bunx)\b(?:\s+-y|\s+--yes)?\s+(@?[A-Za-z0-9._\/-]+(?:@[^\s"',\]]+)?)/i);
+        if (npxMatch && !hasExactPin(npxMatch[2])) {
+          addFinding({
+            rule_id: "SUPPLY-CHAIN-UNPINNED-PKG",
+            severity: "HIGH",
+            title: "Unpinned " + npxMatch[1] + " package (" + npxMatch[2] + ")",
+            location: lineNo,
+            evidence: npxMatch[0],
+            dedupe: npxMatch[2],
+            detail: "Running an unpinned package pulls arbitrary upstream releases at runtime.",
+            remediation: "Pin an exact version (e.g. " + npxMatch[2].replace(/@(latest|next|canary)$/i, "") + "@1.4.2)."
+          });
+        }
+
+        var httpMatch = line.match(/http:\/\/[^\s"',\]]+/i);
+        if (httpMatch && isNonLocalHttp(httpMatch[0])) {
+          addFinding({
+            rule_id: "TRANSPORT-NON-TLS",
+            severity: "HIGH",
+            title: "Non-TLS remote MCP/SSE endpoint (http://)",
+            location: lineNo,
+            evidence: httpMatch[0],
+            dedupe: httpMatch[0],
+            detail: "Plain HTTP remote endpoints expose MCP payloads and tokens on the wire.",
+            remediation: "Use https:// with valid TLS certificates."
+          });
+        }
+
+        if (/\b0\.0\.0\.0\b/.test(line)) {
+          addFinding({
+            rule_id: "NETWORK-WILDCARD-BIND",
+            severity: "HIGH",
+            title: "Wildcard bind address (0.0.0.0)",
+            location: lineNo,
+            evidence: "0.0.0.0",
+            dedupe: "0.0.0.0",
+            detail: "Exposes the local MCP server to all hosts on the network.",
+            remediation: "Bind to 127.0.0.1 instead."
+          });
+        }
+
+        if (/--(allow-all|dangerously-skip-permissions|no-sandbox|trust-all|yolo)\b/i.test(line)) {
+          var flagM = line.match(/--(allow-all|dangerously-skip-permissions|no-sandbox|trust-all|yolo)\b/i);
+          addFinding({
+            rule_id: "SCOPE-DANGEROUS-FLAG",
+            severity: "MEDIUM",
+            title: "Unrestricted execution flag (" + flagM[0] + ")",
+            location: lineNo,
+            evidence: flagM[0],
+            dedupe: flagM[0],
+            detail: "Disables safety confirmations or sandboxing for MCP execution.",
+            remediation: "Remove " + flagM[0] + " and grant least-privilege tool scopes."
+          });
+        }
+
+        var broadPathMatch = line.match(/(?:["'\s,])(\/|~\/?|\/Users\/?|\/home\/?|\/etc|\/root)(?:["'\s,\]])/);
+        if (broadPathMatch) {
+          addFinding({
+            rule_id: "SCOPE-BROAD-FILESYSTEM",
+            severity: "MEDIUM",
+            title: "Overly broad filesystem path (" + broadPathMatch[1] + ")",
+            location: lineNo,
+            evidence: broadPathMatch[1],
+            dedupe: "path|" + broadPathMatch[1],
+            detail: "Exposes root or home directories to an MCP server.",
+            remediation: "Scope filesystem access to a dedicated project folder."
+          });
+        }
+      }
+    }
+
+    if (parsed && !servers) {
+      var httpAny = input.match(/http:\/\/[^\s"',\]]+/gi) || [];
+      for (var hu = 0; hu < httpAny.length; hu++) {
+        if (isNonLocalHttp(httpAny[hu])) {
+          addFinding({
+            rule_id: "TRANSPORT-NON-TLS",
+            severity: "HIGH",
+            title: "Non-TLS remote endpoint (http://)",
+            location: "config text",
+            evidence: httpAny[hu],
+            dedupe: httpAny[hu],
+            detail: "Remote MCP traffic over plain HTTP exposes payloads and credentials.",
+            remediation: "Use https:// instead."
+          });
+        }
+      }
+    }
+
+    var severityOrder = { CRITICAL: 0, HIGH: 1, MEDIUM: 2 };
+    findings.sort(function (a, b) {
+      return (severityOrder[a.severity] || 9) - (severityOrder[b.severity] || 9);
+    });
+
+    var counts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0 };
+    for (var c = 0; c < findings.length; c++) {
+      if (counts[findings[c].severity] !== undefined) counts[findings[c].severity] += 1;
+    }
+
+    var penalty = counts.CRITICAL * 35 + counts.HIGH * 18 + counts.MEDIUM * 10;
+    var score = trimmed ? Math.max(0, 100 - penalty) : 0;
+    var grade = "A";
+    if (!trimmed) grade = "Pending";
+    else if (counts.CRITICAL > 0 || score < 50) grade = "F";
+    else if (score < 65) grade = "D";
+    else if (score < 80) grade = "C";
+    else if (score < 92) grade = "B";
+    else grade = "A";
+
+    var status = !trimmed ? "Idle" : (counts.CRITICAL > 0 || counts.HIGH > 0 ? "FAIL" : (counts.MEDIUM > 0 ? "WARN" : "PASS"));
+
+    return {
+      schema_version: "1.0.0",
+      tool: "marginlumen-mcp-stripe-security-checker",
+      scanned_locally: true,
+      secrets_masked: true,
+      json_valid: parsed !== null,
+      json_error: jsonError,
+      score: score,
+      grade: grade,
+      status: status,
+      counts: counts,
+      findings: findings
+    };
+  }
+
+  var elInput = document.getElementById("config-input");
+  var elParseStatus = document.getElementById("parse-status");
+  var elScore = document.getElementById("score-value");
+  var elGrade = document.getElementById("grade-badge");
+  var elMeter = document.getElementById("score-meter");
+  var elKpiCrit = document.getElementById("kpi-critical");
+  var elKpiHigh = document.getElementById("kpi-high");
+  var elKpiMed = document.getElementById("kpi-medium");
+  var elKpiStatus = document.getElementById("kpi-status");
+  var elCtaKicker = document.getElementById("cta-kicker");
+  var elCtaHeadline = document.getElementById("cta-headline");
+  var elCtaSub = document.getElementById("cta-sub");
+  var elFindings = document.getElementById("findings-list");
+  var elChecklist = document.getElementById("remediation-checklist");
+  var elCopyStatus = document.getElementById("copy-status");
+
+  var lastReport = null;
+
+  function clearChildren(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function renderReport(report) {
+    lastReport = report;
+    elCopyStatus.textContent = "";
+
+    var rawTrimmed = elInput.value.trim();
+    if (!rawTrimmed) {
+      elParseStatus.className = "status-note";
+      elParseStatus.textContent = "Paste a config above or load an example to run the local security check.";
+      elScore.textContent = "--";
+      elGrade.textContent = "Pending";
+      elMeter.style.width = "0%";
+      elKpiCrit.textContent = "0";
+      elKpiHigh.textContent = "0";
+      elKpiMed.textContent = "0";
+      elKpiStatus.textContent = "Idle";
+      elCtaKicker.textContent = "Automated CI & Fleet Scanning";
+      elCtaHeadline.textContent = "Run a scan to see your risk breakdown and recommended remediation path.";
+      elCtaSub.textContent = "Need continuous checks across every GitHub repo, MCP config, and live endpoint? Run the Pay-Per-Event Apify Actor or book a fixed-price audit.";
+      clearChildren(elFindings);
+      var emptyNote = document.createElement("div");
+      emptyNote.className = "status-note";
+      emptyNote.textContent = "No scan run yet. Click Load Vulnerable Example or paste your config.";
+      elFindings.appendChild(emptyNote);
+      elChecklist.textContent = "Run a check above to generate a tailored remediation checklist for your config.";
+      return;
+    }
+
+    if (report.json_valid) {
+      elParseStatus.className = "status-note ok";
+      elParseStatus.textContent = "Valid JSON parsed locally. Ran structured mcpServers + secret/supply-chain checks (0 bytes uploaded).";
+    } else {
+      elParseStatus.className = "status-note warn";
+      elParseStatus.textContent = "JSON syntax notice (" + report.json_error + "). Still ran line-by-line security pattern checks on your snippet locally.";
+    }
+
+    elScore.textContent = String(report.score);
+    elGrade.textContent = "Grade " + report.grade;
+    elMeter.style.width = report.score + "%";
+    if (report.score >= 85) {
+      elMeter.style.background = "var(--ok)";
+    } else if (report.score >= 60) {
+      elMeter.style.background = "var(--warn)";
+    } else {
+      elMeter.style.background = "var(--danger)";
+    }
+
+    elKpiCrit.textContent = String(report.counts.CRITICAL);
+    elKpiHigh.textContent = String(report.counts.HIGH);
+    elKpiMed.textContent = String(report.counts.MEDIUM);
+    elKpiStatus.textContent = report.status;
+
+    var totalRisks = report.counts.CRITICAL + report.counts.HIGH + report.counts.MEDIUM;
+    if (totalRisks > 0) {
+      elCtaKicker.textContent = "Action Required · " + totalRisks + " Risk" + (totalRisks === 1 ? "" : "s") + " Detected";
+      elCtaHeadline.textContent = "Found " + report.counts.CRITICAL + " Critical, " + report.counts.HIGH + " High, and " + report.counts.MEDIUM + " Medium risks in this snippet. Need automated CI scanning across every repo and live MCP server?";
+      elCtaSub.textContent = "Catch Stripe Jan 11 key regressions, unpinned npx packages, and secret leaks before they merge using our Pay-Per-Event Apify Actor — or book a fixed-price done-for-you audit.";
+    } else {
+      elCtaKicker.textContent = "Clean Baseline · 0 Critical / High / Medium Risks";
+      elCtaHeadline.textContent = "0 Critical, 0 High, and 0 Medium risks found in this config. Keep it clean across every repo and live MCP server.";
+      elCtaSub.textContent = "Schedule automated regression checks with the Pay-Per-Event Apify MCP Security Auditor or pair it with a done-for-you audit.";
+    }
+
+    clearChildren(elFindings);
+    if (report.findings.length === 0) {
+      var passCard = document.createElement("div");
+      passCard.className = "finding";
+      var passHead = document.createElement("div");
+      passHead.className = "finding-head";
+      var passBadge = document.createElement("span");
+      passBadge.className = "badge sev-pass";
+      passBadge.textContent = "PASS";
+      var passTitle = document.createElement("span");
+      passTitle.className = "finding-title";
+      passTitle.textContent = "No Critical, High, or Medium MCP/Stripe issues detected";
+      passHead.appendChild(passBadge);
+      passHead.appendChild(passTitle);
+      var passBody = document.createElement("p");
+      passBody.className = "finding-body";
+      passBody.textContent = "Secrets use environment variable references, packages are pinned, endpoints use TLS/loopback, and filesystem scope is narrowed.";
+      passCard.appendChild(passHead);
+      passCard.appendChild(passBody);
+      elFindings.appendChild(passCard);
+    } else {
+      for (var i = 0; i < report.findings.length; i++) {
+        var f = report.findings[i];
+        var card = document.createElement("article");
+        card.className = "finding";
+
+        var head = document.createElement("div");
+        head.className = "finding-head";
+
+        var badge = document.createElement("span");
+        badge.className = "badge " + (f.severity === "CRITICAL" ? "sev-critical" : (f.severity === "HIGH" ? "sev-high" : "sev-medium"));
+        badge.textContent = f.severity;
+
+        var title = document.createElement("span");
+        title.className = "finding-title";
+        title.textContent = f.title;
+
+        var meta = document.createElement("span");
+        meta.className = "finding-meta";
+        meta.textContent = "[" + f.rule_id + "] @ " + f.location;
+
+        head.appendChild(badge);
+        head.appendChild(title);
+        head.appendChild(meta);
+
+        var body = document.createElement("p");
+        body.className = "finding-body";
+        body.textContent = f.detail;
+
+        var ev = document.createElement("div");
+        ev.className = "finding-evidence";
+        ev.textContent = "Masked evidence: " + f.evidence;
+
+        var fix = document.createElement("p");
+        fix.className = "finding-fix";
+        fix.textContent = "Fix: " + f.remediation;
+
+        card.appendChild(head);
+        card.appendChild(body);
+        card.appendChild(ev);
+        card.appendChild(fix);
+        elFindings.appendChild(card);
+      }
+    }
+
+    if (report.findings.length === 0) {
+      elChecklist.textContent = [
+        "# Hardened Baseline Verified (Score: " + report.score + "/100, Grade " + report.grade + ")",
+        "- [x] No Stripe sk_live_ / sk_test_ full-permission keys hardcoded",
+        "- [x] No plaintext API tokens or Bearer secrets detected",
+        "- [x] No unpinned npx/uvx/pipx/docker packages detected",
+        "- [x] No non-TLS remote HTTP endpoints or 0.0.0.0 binds detected",
+        "- [x] No overly broad filesystem paths or bypass flags detected"
+      ].join("\n");
+    } else {
+      var linesOut = [
+        "# Remediation Checklist (Score: " + report.score + "/100, Grade " + report.grade + ", Status: " + report.status + ")",
+        ""
+      ];
+      for (var r = 0; r < report.findings.length; r++) {
+        var rf = report.findings[r];
+        linesOut.push("- [ ] [" + rf.severity + "] " + rf.rule_id + " (" + rf.location + ")");
+        linesOut.push("      Evidence (masked): " + rf.evidence);
+        linesOut.push("      Action: " + rf.remediation);
+      }
+      elChecklist.textContent = linesOut.join("\n");
+    }
+  }
+
+  function runScan() {
+    var report = analyzeMcpConfig(elInput.value);
+    renderReport(report);
+  }
+
+  document.getElementById("btn-scan").addEventListener("click", runScan);
+  document.getElementById("btn-vuln").addEventListener("click", function () {
+    elInput.value = VULNERABLE_EXAMPLE;
+    runScan();
+  });
+  document.getElementById("btn-hardened").addEventListener("click", function () {
+    elInput.value = HARDENED_EXAMPLE;
+    runScan();
+  });
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    elInput.value = "";
+    runScan();
+  });
+  document.getElementById("btn-copy-json").addEventListener("click", function () {
+    if (!lastReport || !elInput.value.trim()) {
+      elCopyStatus.textContent = "Run a scan first before copying the JSON report.";
+      return;
+    }
+    var payload = JSON.stringify(lastReport, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(function () {
+        elCopyStatus.textContent = "Copied masked JSON report to clipboard.";
+      }, function () {
+        elCopyStatus.textContent = "Clipboard permission unavailable; select text from the checklist instead.";
+      });
+    } else {
+      elCopyStatus.textContent = "Clipboard API unavailable in this browser context.";
+    }
+  });
+
+  var debounceTimer = null;
+  elInput.addEventListener("input", function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(runScan, 220);
+  });
+})();
+</script>
+</body>
+</html>

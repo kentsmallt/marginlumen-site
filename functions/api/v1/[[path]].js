@@ -188,6 +188,16 @@ const EXTRA_CATALOG_TOOLS = [
     description: "Compare Lemon Squeezy, Paddle, and Dodo Payments merchant-of-record fees per order, net payout, and annual fee gap ahead of the March 31, 2027 Lemon Squeezy shutdown.",
   },
   {
+    id: "tool-mcp-stripe-security-checker",
+    name: "MCP Config & Stripe Jan 11 Security Quick-Checker",
+    channel: "free_web_tool",
+    url: "https://marginlumen.com/tools/mcp-stripe-security-checker/",
+    status: "live",
+    price_usd: 0,
+    pricing: "Free, 100% client-side",
+    description: "Browser-only MCP config security checker for mcp.json, Claude Desktop and Cursor configs: detects Stripe Jan 11, 2027 full-permission sk_live_ keys, hardcoded secrets (masked), unpinned npx/uvx/pipx/docker packages, non-TLS remote SSE endpoints, and broad filesystem/shell access. Links to Apify MCP Security Auditor (https://apify.com/0xnut6/apify-mcp-security-auditor) and /services/.",
+  },
+  {
     id: "calc-shopify-net-profit-fees",
     name: "Shopify Net Profit & Fee Calculator",
     channel: "free_web_calculator",

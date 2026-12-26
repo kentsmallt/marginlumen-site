@@ -103,6 +103,7 @@ Fixed-price, AI-assisted micro-services for humans and for agents booking on beh
 ## Live Free Web Tool on marginlumen.com
 
 - [US/EU Tariff & CPSC Recall Calculator](https://marginlumen.com/tariff-calculator/): Bilingual (EN/ZH-TW) landed-cost, US de minimis, EU €3 customs duty and US CPSC recall lookup calculator running 100% client-side on marginlumen.com.
+- [MCP Config & Stripe Jan 11 Security Quick-Checker](https://marginlumen.com/tools/mcp-stripe-security-checker/): Free 100% client-side browser checker for mcp.json, Claude Desktop and Cursor configs. Flags Stripe Jan 11, 2027 full-permission sk_live_ keys, hardcoded credentials (masked), unpinned npx/uvx/pipx/docker packages, non-TLS remote SSE endpoints, and broad filesystem/shell permissions; links to automated CI scanning on Apify (https://apify.com/0xnut6/apify-mcp-security-auditor) and done-for-you audits (https://marginlumen.com/services/).
 
 ## Pro Kits & Chrome Extension Licenses on Gumroad (live, verified HTTP 200)
 
@@ -171,5 +172,3 @@ Example gate logic for agents: call the pre-check, then continue only if `recomm
 - [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page comparison and Markdown battlecard generator.
 - [Apify n8n Automation Templates](https://kentsmallt.github.io/apify-n8n-templates/): Five free, ready-to-import n8n JSON workflows for 0xnut6 Pay-Per-Event Apify Actors.
 - [Source repository](https://github.com/kentsmallt/ai-creator-tools): Free tools hub source.
-- [Zero-OAuth Shopify Margin Audit vs Triple Whale](https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/): CSV-only $149 margin audit compared with Triple Whale. Pricing page checked 2026-12-26.
-- [Stripe MCP Scoped-Key Deadline Security Checklist](https://marginlumen.com/guides/stripe-mcp-scoped-key-deadline-security-checklist/): Stripe MCP key change on January 11, 2027, plus a passive scan of 50 public MCP configs dated 2026-12-26.

@@ -274,6 +274,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
         </article>
 
         <article class="card">
+          <span class="tag live">Free · Browser · Developers</span>
+          <h3>MCP Config &amp; Stripe Jan 11 Security Quick-Checker</h3>
+          <p>Paste <code>mcp.json</code>, Claude Desktop, or Cursor MCP snippets to detect Stripe full-permission <code>sk_live_</code> keys ahead of Jan 11, 2027, hardcoded tokens (masked), unpinned packages, non-TLS endpoints, and broad filesystem access. 100% local in your browser.</p>
+          <div class="links">
+            <a href="/tools/mcp-stripe-security-checker/">Check MCP config free →</a>
+            <a href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">Apify CI Auditor</a>
+          </div>
+        </article>
+
+        <article class="card">
           <span class="tag live">Free · 20+ Tools</span>
           <h3>Free tools hub &amp; offline kits</h3>
           <p>More than 20 free browser calculators and checkers for sellers and creators, plus one-time offline toolkits for e-commerce profit, secret scanning and MCP hardening.</p>
@@ -398,92 +408,3 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
   <section id="compare">
     <div class="wrap">
       <h2>Compare software costs before you subscribe</h2>
-      <p class="sub">Free in-browser cost calculators built from published list prices. The Systeme.io comparisons contain a disclosed affiliate link.</p>
-      <ul class="actors">
-        <li><a href="/compare/funnel-stack-cost/"><strong>Funnel &amp; Email Stack Cost Comparison</strong></a><span>Systeme.io, Kajabi, ClickFunnels and Kit list prices.</span></li>
-        <li><a href="/compare/clickfunnels-vs-systeme-io-2026/"><strong>ClickFunnels vs Systeme.io (2026)</strong></a><span>Total cost by contacts, funnels, monthly email sends and courses.</span></li>
-        <li><a href="/compare/kajabi-vs-systeme-io-2026/"><strong>Kajabi vs Systeme.io (2026)</strong></a><span>Yearly course-stack cost by products, contacts and revenue, and where Kajabi still wins.</span></li>
-        <li><a href="/compare/zerobounce-vs-apify-email-verifier/"><strong>ZeroBounce vs Apify Email Verifier</strong></a><span>Bulk email verification cost from 1,000 to 500,000 emails per month.</span></li>
-        <li><a href="/compare/zapier-vs-make-vs-n8n-pricing-calculator/"><strong>Zapier vs Make vs n8n Pricing (2026)</strong></a><span>Automation list-price comparison by monthly usage.</span></li>
-        <li><a href="/compare/mailchimp-vs-kit-vs-systeme-io/"><strong>Mailchimp vs Kit vs Systeme.io (2026)</strong></a><span>Newsletter cost calculator by subscriber count.</span></li>
-        <li><a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/"><strong>Lemon Squeezy vs Paddle vs Dodo Fee Calculator</strong></a><span>Merchant-of-record fee per order and yearly cost.</span></li>
-        <li><a href="/tools/shopify-net-profit-fee-calculator/"><strong>Shopify Net Profit &amp; Fee Calculator</strong></a><span>True net profit, effective fee rate and break-even ROAS.</span></li>
-        <li><a href="/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/"><strong>Zero-OAuth Shopify Margin Audit vs Triple Whale</strong></a><span>CSV-only margin audit compared with Triple Whale pricing.</span></li>
-        <li><a href="/guides/stripe-mcp-scoped-key-deadline-security-checklist/"><strong>Stripe MCP scoped-key deadline checklist</strong></a><span>January 11, 2027 key change and a 50-server public MCP config scan.</span></li>
-        <li><a href="/compare/shopify-vs-gumroad-seller-fee-calculator/"><strong>Shopify vs Gumroad Seller Fee Calculator (2026)</strong></a><span>Platform fees and margin per sale.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="apify">
-    <div class="wrap">
-      <h2>Apify Pay-Per-Event Actors for AI agents</h2>
-      <p class="sub">Five public Actors on <a href="https://apify.com/0xnut6">apify.com/0xnut6</a>, callable from the Apify API, MCP and integrations. You pay only per result event.</p>
-      <ul class="actors">
-        <li><a href="https://apify.com/0xnut6/apify-mcp-security-auditor"><strong>MCP Config Security &amp; Prompt-Injection Auditor</strong></a><span>Tool poisoning, prompt injection, leaked secrets and unpinned npx packages. USD 0.001 per audit-result.</span></li>
-        <li><a href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor"><strong>AI Search &amp; GEO Readiness Auditor</strong></a><span>llms.txt, robots.txt AI-crawler rules, structured data and prompt-injection exposure. USD 0.0005 per audit-result.</span></li>
-        <li><a href="https://apify.com/0xnut6/apify-shopify-store-intel"><strong>Shopify Store Pricing, Catalog &amp; App Stack Intel</strong></a><span>Storefront prices, catalog samples and app/tech stack signals. USD 0.001 per extract-store.</span></li>
-        <li><a href="https://apify.com/0xnut6/apify-website-tech-contact-extractor"><strong>Website Tech Stack, Pricing &amp; Contact Extractor</strong></a><span>Tech stack, public pricing signals and published contact emails. USD 0.001 per extract-result.</span></li>
-        <li><a href="https://apify.com/0xnut6/apify-email-mx-verifier"><strong>Bulk Email MX, SPF &amp; DMARC Verifier</strong></a><span>MX, SPF, DMARC, disposable-domain and typo checks, no SMTP probing. USD 0.0005 per verify-result.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="agents">
-    <div class="wrap">
-      <div class="agents">
-        <h2>For AI Agents</h2>
-        <p class="sub">MarginLumen publishes machine-readable discovery files at fixed root paths and deterministic JSON API endpoints under <code>/api/v1/*</code>. Start with <code>llms.txt</code>, then load the agent manifest and the OpenAPI contract.</p>
-        <div class="files">
-          <a href="/llms.txt"><code>/llms.txt</code><small>Directory of tools, Actors and kits for LLMs</small></a>
-          <a href="/llms-full.txt"><code>/llms-full.txt</code><small>Expanded directory with schema fields</small></a>
-          <a href="/.well-known/agents.json"><code>/.well-known/agents.json</code><small>Agent discovery manifest</small></a>
-          <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code><small>Alias agent discovery manifest</small></a>
-          <a href="/openapi.json"><code>/openapi.json</code><small>OpenAPI 3.1.0 contract</small></a>
-          <a href="/developers/"><code>/developers/</code><small>Developer API &amp; OpenAPI schema (live, free JSON)</small></a>
-        </div>
-<pre>curl -s https://marginlumen.com/llms.txt
-curl -s https://marginlumen.com/.well-known/agents.json
-curl -s https://marginlumen.com/openapi.json</pre>
-        <p class="note">Security checks are passive and read-only and require authorization for the target. Reports are technical diagnostics, not legal, tax or customs advice.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<nav class="related-wave6" aria-label="Related calculators" style="max-width:960px;margin:18px auto;padding:0 20px">
-<p><strong>Related calculators:</strong>
-<a href="/">Home</a> ·
-<a href="/tools/">Free tools</a> ·
-<a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/">Lemon Squeezy vs Paddle vs Dodo fees</a> ·
-<a href="/tools/shopify-net-profit-fee-calculator/">Shopify net profit and fees</a> ·
-<a href="/compare/funnel-stack-cost/">Funnel stack cost</a> ·
-<a href="/compare/kajabi-vs-systeme-io-2026/">Kajabi vs Systeme.io</a> ·
-<a href="/compare/clickfunnels-vs-systeme-io-2026/">ClickFunnels vs Systeme.io</a> ·
-<a href="/compare/mailchimp-vs-kit-vs-systeme-io/">Mailchimp vs Kit vs Systeme.io</a> ·
-<a href="/compare/zapier-vs-make-vs-n8n-pricing-calculator/">Zapier vs Make vs n8n</a> ·
-<a href="/compare/shopify-vs-gumroad-seller-fee-calculator/">Shopify vs Gumroad fees</a> ·
-<a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs Apify</a> ·
-<a href="https://kentsmallt.github.io/ai-creator-tools/systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Systeme.io vs Kajabi, ClickFunnels and Kit</a>
-</p>
-</nav>
-<footer>
-  <div class="wrap">
-    <span>© 2026 MarginLumen · marginlumen.com</span>
-    <span>
-      <a href="/tools/">Free tools</a> ·
-      <a href="/services/">Services</a> ·
-      <a href="/compare/funnel-stack-cost/">Compare</a> ·
-      <a href="/developers/">Developers</a> ·
-      <a href="/contact/">Contact</a> ·
-      <a href="/privacy/">Privacy</a> ·
-      <a href="/terms/">Terms</a> ·
-      <a href="/refund/">Refunds</a> ·
-      <a href="https://apify.com/0xnut6">Apify</a> ·
-      <a href="https://nutty230.gumroad.com/">Gumroad</a> ·
-      <a href="https://github.com/kentsmallt/ai-creator-tools">GitHub</a>
-    </span>
-  </div>
-</footer>
-</body>
-</html>

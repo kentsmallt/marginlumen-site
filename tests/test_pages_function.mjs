@@ -317,4 +317,7 @@ test("GET /api/v1/catalog/tools -> no stale X-API-Key/MTF copy and includes all 
   const lead = body.done_for_you_services.find((s) => s.id === "svc-lead-dns-clean-99");
   assert.equal(n8n?.checkout_url, "https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79");
   assert.equal(lead?.checkout_url, "https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99");
+  const mcpChecker = body.tools.find((t) => t.id === "tool-mcp-stripe-security-checker");
+  assert.equal(mcpChecker?.url, "https://marginlumen.com/tools/mcp-stripe-security-checker/");
+  assert.equal(mcpChecker?.price_usd, 0);
 });
