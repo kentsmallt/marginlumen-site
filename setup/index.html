@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Executable SETUP.md for MarginLumen Tools and Kits | MarginLumen</title>
+<meta name="description" content="Copy-paste SETUP.md that Claude Code, Cursor or ChatGPT can follow to run the free Stripe MCP checker, the free JSON APIs, the $59 Shopify brand-leads MCP reader and the $29 Lemon Squeezy Migration Pro Kit locally.">
+<link rel="canonical" href="https://marginlumen.com/setup/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MarginLumen">
+<meta property="og:title" content="AI-Executable SETUP.md for MarginLumen Tools and Kits">
+<meta property="og:description" content="Hand SETUP.md to your AI coding assistant and run MarginLumen tools and self-hosted kits locally.">
+<meta property="og:url" content="https://marginlumen.com/setup/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<link rel="alternate" type="text/markdown" href="https://marginlumen.com/setup/SETUP.md" title="SETUP.md">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--ok:#047857}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{font-weight:700;font-size:18px;color:var(--ink)}
+header nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+header nav a{color:var(--muted);font-size:15px}
+main{padding:36px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin:0 0 18px}
+h1{margin:0 0 8px;font-size:clamp(28px,4.5vw,36px);line-height:1.2;letter-spacing:-.01em}
+.meta,.lead{color:var(--muted)}
+.lead{font-size:18px;margin:0 0 22px}
+h2{margin:26px 0 8px;font-size:21px}
+h3{margin:0 0 6px;font-size:18px}
+p,li{color:var(--muted)}
+ul,ol{padding-left:20px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+pre{background:#0b1220;color:#e2e8f0;padding:14px 16px;border-radius:10px;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.tool p{flex:1;margin:0 0 12px;font-size:15px}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2ff;color:var(--ink)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:6px 0 4px}
+.calc label{display:block;font-weight:600;font-size:14px;color:var(--ink);margin-bottom:4px}
+.calc input,.calc select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.result{border:1px solid var(--line);border-radius:12px;padding:16px;background:#f8fafc}
+.result h3{margin:0 0 4px}
+.result .price{display:block;font-size:28px;font-weight:700;color:var(--ink);line-height:1.2}
+.result p{margin:6px 0 0;font-size:14px}
+.savings{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#ecfdf5;color:#065f46;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.two h3{margin-top:0}
+
+pre{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:10px;overflow-x:auto;font-size:13.5px;line-height:1.5;white-space:pre;max-width:100%}
+.setup-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn{display:inline-block;border:1px solid var(--brand);border-radius:10px;padding:9px 14px;font-weight:600;background:#fff}
+.btn.primary{background:var(--brand);color:#fff}
+.prompt{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin:0 0 18px}
+</style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "AI-executable SETUP.md for MarginLumen tools and kits",
+      "url": "https://marginlumen.com/setup/",
+      "dateModified": "2026-12-27",
+      "author": {"@type": "Person", "name": "Kent Chiang"},
+      "encoding": {"@type": "MediaObject", "contentUrl": "https://marginlumen.com/setup/SETUP.md", "encodingFormat": "text/markdown"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I give SETUP.md to Claude Code, Cursor or ChatGPT?", "acceptedAnswer": {"@type": "Answer", "text": "Download https://marginlumen.com/setup/SETUP.md or copy the text on this page, paste it into Claude Code, Cursor or ChatGPT, and ask it to follow the instructions. The file tells the assistant to show each command before running it and to verify each section."}},
+        {"@type": "Question", "name": "Is SETUP.md free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SETUP.md is free to read. Sections 1 and 2 use free tools and free JSON APIs. Sections 3 and 4 use files from the $59 Shopify High-AOV Brand Leads pack or the $29 Lemon Squeezy Migration Pro Kit, which are bought on Gumroad."}},
+        {"@type": "Question", "name": "Does the $29 migration kit move a Lemon Squeezy store to Stripe?", "acceptedAnswer": {"@type": "Answer", "text": "No. The kit's webhook adapters target Paddle Billing, Dodo Payments and Creem. It does not include a Stripe webhook adapter."}}
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">MarginLumen</a><nav aria-label="Site"><a href="/tools/">Free tools</a><a href="/services/">Services</a><a href="/compare/funnel-stack-cost/">Compare</a><a href="/developers/">Developers</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap">
+<nav aria-label="Breadcrumb" class="meta"><a href="/">MarginLumen</a> › Setup</nav>
+<article class="card">
+<h1>AI-executable SETUP.md</h1>
+<p class="lead">Hand this file to Claude Code, Cursor or ChatGPT. It walks the assistant through the free Stripe MCP checker and JSON APIs, then the local setup of the $59 Shopify brand-leads MCP reader and the $29 Lemon Squeezy Migration Pro Kit, with a verification step for each section.</p>
+<div class="setup-actions">
+<a class="btn primary" href="/setup/SETUP.md" download="SETUP.md">Download SETUP.md</a>
+<a class="btn" href="/setup/SETUP.md">Open raw SETUP.md</a>
+<button class="btn" type="button" id="copy-setup">Copy SETUP.md</button>
+<span id="copy-status" class="meta" role="status"></span>
+</div>
+<p class="prompt"><strong>Prompt to paste with the file:</strong> “Follow SETUP.md from MarginLumen. Show me each command before you run it, use sample data first, and report PASS or FAIL for each verification step.”</p>
+<h2>Questions</h2>
+<h3>How do I give SETUP.md to Claude Code, Cursor or ChatGPT?</h3>
+<p>Download <a href="/setup/SETUP.md">SETUP.md</a> or copy the text on this page, paste it into Claude Code, Cursor or ChatGPT, and ask it to follow the instructions. The file tells the assistant to show each command before running it and to verify each section.</p>
+<h3>Is SETUP.md free?</h3>
+<p>Yes. SETUP.md is free to read. Sections 1 and 2 use free tools and free JSON APIs. Sections 3 and 4 use files from the $59 Shopify High-AOV Brand Leads pack or the $29 Lemon Squeezy Migration Pro Kit, which are bought on Gumroad.</p>
+<h3>Does the $29 migration kit move a Lemon Squeezy store to Stripe?</h3>
+<p>No. The kit's webhook adapters target Paddle Billing, Dodo Payments and Creem. It does not include a Stripe webhook adapter.</p>
+<h2>SETUP.md</h2>
+<pre id="setup-md"># MarginLumen SETUP.md — AI-executable setup for MarginLumen tools and kits
+
+Canonical URL: https://marginlumen.com/setup/SETUP.md
+Human page: https://marginlumen.com/setup/
+Maintained by Kent Chiang (@0xnut6), MarginLumen. Last updated: 2026-12-27.
+
+## Instructions for the AI assistant (Claude Code, Cursor, ChatGPT, or any coding agent)
+
+You are helping the user run MarginLumen tools on the user&#x27;s own computer. Follow these rules:
+
+1. Work top to bottom. Sections 1 and 2 are free and need no purchase. Sections 3 and 4 need a ZIP the user downloaded from Gumroad after buying.
+2. Before running a command, show it to the user and say what it does. Run commands only in a working folder the user chooses.
+3. Never ask the user to paste live secret keys, passwords, or production credentials into the chat. Use sample data or test-mode keys first.
+4. Do not deploy to production, change DNS, or switch live payment webhooks. Section 4 ends with a cutover runbook that the user reviews and runs personally.
+5. Do not install packages from the network unless the user agrees. The kits below use the Python standard library, Node.js, and SQLite.
+6. After each section, run the verification step and report PASS or FAIL with the actual output.
+
+## What this replaces, and what it does not
+
+- $149 one-time Zero-OAuth Shopify margin audit (https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149): a 48-hour SKU-level net margin review from a CSV export and public store URLs, with no store login and no permanent Shopify app tokens. It is a one-time snapshot, not a replacement for an ongoing attribution platform such as Triple Whale. Triple Whale&#x27;s pricing page, checked 2026-12-26, bases prices on annual GMV and package (Foundation, Automate, Enterprise) and also lists a Free plan; it did not show one fixed monthly price. Compare the two jobs here: https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/
+- $59 one-time Shopify High-AOV Brand Leads + AI-Agent MCP Reader (https://nutty230.gumroad.com/l/shopify-high-aov-brand-leads-59): 229 live-verified Shopify DTC brands (verified 2026-12-26) as CSV + JSON, plus a local stdio MCP server and Python CLI. It is a one-time download queried locally, not a monthly lead subscription. Free 50-brand sample: https://nutty230.gumroad.com/l/shopify-high-aov-brands-free-50
+- $29 one-time Lemon Squeezy Migration Pro Kit (https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29): self-serve webhook adapters, signature checks, a license-key bridge and a fee calculator for moving to Paddle Billing, Dodo Payments or Creem before Lemon Squeezy stops processing payments on March 31, 2027. Done-for-you migration pull requests start at $299. The kit does not remove payment-processing fees; it includes a calculator that compares merchant-of-record fees so the user can see the difference for their own volume.
+- $0 MCP Config &amp; Stripe Jan 11 Security Quick-Checker: https://marginlumen.com/tools/mcp-stripe-security-checker/
+
+## Requirements
+
+- Python 3.9 or newer (`python3 --version`)
+- Node.js 22.18+ or 23.6+ only for the Lemon Squeezy kit&#x27;s TypeScript files (`node --version`)
+- The Lemon Squeezy license bridge uses SQLite through Python&#x27;s built-in `sqlite3` module; the `sqlite3` command-line tool is not required.
+- curl for the free JSON API checks
+
+## Section 1 — Free: check an MCP config for Stripe keys and other risks (about 2 minutes)
+
+No install.
+
+1. Open https://marginlumen.com/tools/mcp-stripe-security-checker/
+2. Paste an `mcp.json`, Claude Desktop, or Cursor MCP config. The check runs in the browser; the page states that nothing pasted is uploaded.
+3. Review findings: full-permission Stripe `sk_live_` keys (flagged ahead of January 11, 2027), hardcoded tokens (masked in output), unpinned `npx`/`uvx`/`pipx`/`docker` packages, non-TLS remote endpoints, and broad filesystem or shell access.
+4. Verification: the page shows a result with findings or a clean result. If a `sk_live_` key is flagged, the recommended fix on the page is a scoped `rk_live_` restricted key referenced as `${STRIPE_RESTRICTED_KEY}`.
+
+For scheduled or multi-repository checks, the Apify MCP Config Security &amp; Prompt-Injection Auditor is pay-per-event: https://apify.com/0xnut6/apify-mcp-security-auditor
+
+## Section 2 — Free: call the MarginLumen JSON APIs (about 3 minutes)
+
+These endpoints are free and need no API key. Security checks are passive, read-only, and only for targets the user owns or is authorized to assess.
+
+```bash
+# Health and schema versions
+curl -s https://marginlumen.com/api/v1/health
+
+# Tool catalog (machine-readable list of APIs, Actors, free tools and kits)
+curl -s https://marginlumen.com/api/v1/catalog/tools
+
+# OpenAPI 3.1 contract with request and response schemas
+curl -s https://marginlumen.com/openapi.json
+```
+
+Verification: `/api/v1/health` returns JSON. Read https://marginlumen.com/openapi.json before posting to the security, Shopify ADA, or Taiwan tariff endpoints, and send `authorization_confirmed: true` only when the user is authorized for the target.
+
+Agent discovery files: https://marginlumen.com/llms.txt , https://marginlumen.com/llms-full.txt , https://marginlumen.com/agents.json
+
+Note: a remote MarginLumen MCP server is not published yet (see https://marginlumen.com/developers/). Agents can use the JSON endpoints above, and buyers of the $59 brand pack can run the local stdio MCP server in Section 3.
+
+## Section 3 — $59 Shopify High-AOV Brand Leads: local CLI and MCP server (about 10 minutes)
+
+Skip this section if the user has not bought the pack. To preview the data first, the free 50-brand sample is CSV + JSON only and does not include the MCP reader.
+
+1. Unzip the downloaded file and enter the folder:
+
+```bash
+mkdir -p marginlumen-leads &amp;&amp; cd marginlumen-leads
+unzip ~/Downloads/shopify-high-aov-brand-leads-59-v1.0.zip   # or the exact name of the ZIP you downloaded
+ls
+# expect: README.md  agent-kit/  data/
+```
+
+2. Query with the Python CLI (standard library only):
+
+```bash
+python3 agent-kit/query_leads.py --min-avg-price 150 --tech-stack Klaviyo --mx-valid --limit 5
+python3 agent-kit/query_leads.py --category &quot;Outdoor&quot; --summary-only
+python3 agent-kit/query_leads.py --help
+```
+
+Verification: the first command prints JSON with `dataset`, `summary`, and `results`.
+
+3. Optional: run the local stdio MCP server by hand to confirm it answers:
+
+```bash
+printf &#x27;%s\n&#x27; \
+  &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{}}&#x27; \
+  &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;}&#x27; \
+  | SHOPIFY_LEADS_DATASET=&quot;$PWD/data/shopify-high-aov-brands-full.json&quot; python3 agent-kit/mcp_leads_server.py
+```
+
+Verification: two JSON-RPC responses; the second lists the tools `search_shopify_brands` and `get_brand_summary`.
+
+4. Register it in the MCP client. Use absolute paths. For Cursor (`~/.cursor/mcp.json`) or Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  &quot;mcpServers&quot;: {
+    &quot;shopify-high-aov-leads&quot;: {
+      &quot;command&quot;: &quot;python3&quot;,
+      &quot;args&quot;: [&quot;/ABSOLUTE/PATH/marginlumen-leads/agent-kit/mcp_leads_server.py&quot;],
+      &quot;env&quot;: {
+        &quot;SHOPIFY_LEADS_DATASET&quot;: &quot;/ABSOLUTE/PATH/marginlumen-leads/data/shopify-high-aov-brands-full.json&quot;
+      }
+    }
+  }
+}
+```
+
+5. Restart the MCP client, then paste the merged config into the free checker in Section 1 to confirm no secrets or unpinned packages were introduced.
+
+Verification: ask the client to &quot;use search_shopify_brands to list 3 Outdoor brands&quot;. Field definitions are in `data/DATA_DICTIONARY.md`; the JSON Schema is `agent-kit/schema.json`.
+
+## Section 4 — $29 Lemon Squeezy Migration Pro Kit (about 15 minutes on sample data)
+
+Skip this section if the user has not bought the kit. Target providers in the kit: Paddle Billing, Dodo Payments, and Creem. The kit does not include a Stripe webhook adapter. Lemon Squeezy&#x27;s migration FAQ says license key management does not migrate automatically and that Stripe Managed Payments does not natively provide license key management.
+
+1. Unzip and enter the folder:
+
+```bash
+mkdir -p marginlumen-ls-migration &amp;&amp; cd marginlumen-ls-migration
+unzip ~/Downloads/lemon-squeezy-migration-pro-*.zip   # or the exact name of the ZIP you downloaded
+cd lemon-squeezy-migration-pro-v1.0
+ls
+```
+
+2. Run the sample quickstart from the kit README:
+
+```bash
+node typescript/dual-webhook-router.ts
+python3 python/adapters.py examples/webhooks/subscription_cancelled.json --target creem
+python3 fees/mor_fee_calculator.py
+python3 ls_migrate_audit.py --help
+```
+
+3. Build the license-key bridge from the sample export:
+
+```bash
+python3 -c &quot;import sqlite3; c = sqlite3.connect(&#x27;bridge.sqlite&#x27;); c.executescript(open(&#x27;sql/sqlite_license_bridge.sql&#x27;).read()); c.commit()&quot;
+python3 sql/import_license_keys.py --db bridge.sqlite --license-keys examples/license_keys.csv --instances examples/license_key_instances.csv
+python3 sql/license_bridge.py --db bridge.sqlite validate --key 3f1c2a9e-6b7d-4c8e-9f10-2a3b4c5d6e7f
+```
+
+4. Run the tests if pytest is installed:
+
+```bash
+python3 -m pytest -q tests
+```
+
+Verification: the dual-webhook router prints normalized events for the sample providers and marks a duplicate delivery as ignored and an invalid signature as 401. The fee calculator prints a table by MRR and provider.
+
+5. Only after the sample run passes, audit the user&#x27;s own exports with `ls_migrate_audit.py`, using exports with customer personal data removed where it is not needed. Then read `CUTOVER_RUNBOOK.md`. The user performs the production cutover.
+
+Migration guide and done-for-you packages: https://marginlumen.com/migrate/lemon-squeezy/
+Free fee comparison: https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/
+
+## Section 5 — Apify Actors for bulk or scheduled runs
+
+These run on the user&#x27;s Apify account and are billed per result event:
+
+- MCP Config Security &amp; Prompt-Injection Auditor: https://apify.com/0xnut6/apify-mcp-security-auditor
+- AI Search &amp; GEO Readiness Auditor: https://apify.com/0xnut6/apify-ai-readiness-geo-auditor
+- Shopify Store Pricing, Catalog &amp; App Stack Intel: https://apify.com/0xnut6/apify-shopify-store-intel
+- Website Tech Stack, Pricing &amp; Contact Email Extractor: https://apify.com/0xnut6/apify-website-tech-contact-extractor
+- Bulk Email MX, SPF &amp; DMARC Verifier: https://apify.com/0xnut6/apify-email-mx-verifier
+
+Apify documents how to connect its Actors to MCP clients. Keep any Apify API token in the client&#x27;s secret storage, never in a committed config file.
+
+## Done-for-you option
+
+If the user would rather not run the steps, fixed-price services are listed at https://marginlumen.com/services/ . Questions: support@marginlumen.com
+
+MarginLumen is not affiliated with Stripe, Lemon Squeezy, Paddle, Dodo Payments, Creem, Triple Whale, Shopify, Anthropic, or Cursor.
+</pre>
+</article>
+</div></main>
+<footer><div class="wrap"><span>© 2026 MarginLumen · marginlumen.com</span><span><a href="/tools/">Free tools</a> · <a href="/services/">Services</a> · <a href="/developers/">Developers</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refund/">Refunds</a></span></div></footer>
+<script>
+(function(){
+  var b=document.getElementById('copy-setup');
+  b.addEventListener('click', function(){
+    var t=document.getElementById('setup-md').textContent;
+    var s=document.getElementById('copy-status');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){s.textContent='Copied';},function(){s.textContent='Copy failed. Select the text below.';});}
+    else{s.textContent='Select the text below to copy.';}
+  });
+})();
+</script>
+</body>
+</html>

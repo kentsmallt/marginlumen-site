@@ -109,137 +109,7 @@ table.sample-table th{background:#eef2ff}
 .sample-details pre{margin:10px 0 0;background:#0b1220;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45}
 .sample-downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://marginlumen.com/#organization",
-      "name": "MarginLumen",
-      "url": "https://marginlumen.com/",
-      "email": "support@marginlumen.com"
-    },
-    {
-      "@type": "OfferCatalog",
-      "@id": "https://marginlumen.com/services/#catalog",
-      "name": "MarginLumen fixed-price services",
-      "url": "https://marginlumen.com/services/",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "price": "79",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/services/#n8n",
-          "itemOffered": {
-            "@type": "Service",
-            "@id": "https://marginlumen.com/services/#n8n",
-            "name": "n8n Workflow Fix or 2-App Automation Setup",
-            "serviceType": "n8n workflow automation",
-            "description": "Fix one broken n8n workflow or build one new workflow connecting up to 2 apps. Delivered as a tested workflow JSON export plus a Loom or written walkthrough within 24 hours of scope confirmation.",
-            "provider": { "@id": "https://marginlumen.com/#organization" },
-            "termsOfService": "https://marginlumen.com/services/#how-to-book"
-          }
-        },
-        {
-          "@type": "Offer",
-          "price": "99",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/services/#lead-hygiene",
-          "itemOffered": {
-            "@type": "Service",
-            "@id": "https://marginlumen.com/services/#lead-hygiene",
-            "name": "1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit",
-            "serviceType": "Email list hygiene audit",
-            "description": "Clean and audit up to 1,000 lead rows you already have: syntax, duplicate removal, disposable-domain flag, MX, SPF and DMARC status, bounce-risk score per row, plus a domain deliverability summary. Delivered as a clean CSV within 24 hours. DNS and mail-authentication checks only; no SMTP mailbox probing.",
-            "provider": { "@id": "https://marginlumen.com/#organization" }
-          }
-        },
-        {
-          "@type": "Offer",
-          "price": "149",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/services/#shopify-margin",
-          "itemOffered": {
-            "@type": "Service",
-            "@id": "https://marginlumen.com/services/#shopify-margin",
-            "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
-            "serviceType": "Shopify profit margin and competitor pricing audit",
-            "description": "SKU-level true net margin model, price and promotion benchmark against up to 3 competitor stores, and an actionable profit-leak report. Delivered within 48 hours. A $79 Express single-store margin audit without the competitor set is also available.",
-            "provider": { "@id": "https://marginlumen.com/#organization" }
-          }
-        },
-        {
-          "@type": "Offer",
-          "price": "149",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/services/#aeo-geo",
-          "itemOffered": {
-            "@type": "Service",
-            "@id": "https://marginlumen.com/services/#aeo-geo",
-            "name": "AEO / GEO AI-Search Visibility Audit",
-            "serviceType": "AI search visibility audit",
-            "description": "AI crawler access check, llms.txt, sitemap and JSON-LD gap list, buyer-question citation check and top 5 prioritized fixes. Delivered within 24 hours. Optional $499 24h technical fix PR.",
-            "provider": { "@id": "https://marginlumen.com/#organization" }
-          }
-        },
-        {
-          "@type": "Offer",
-          "price": "79",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/services/#shopify-margin",
-          "itemOffered": {
-            "@type": "Service",
-            "@id": "https://marginlumen.com/services/#shopify-express",
-            "name": "Shopify Express Single-Store Margin Audit",
-            "serviceType": "Shopify profit margin audit",
-            "description": "Single-store true net margin walk-through and profit-leak list, without the 3-competitor benchmark. Delivered within 48 hours.",
-            "provider": { "@id": "https://marginlumen.com/#organization" }
-          }
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://marginlumen.com/services/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "When do I pay?",
-          "acceptedAnswer": { "@type": "Answer", "text": "The $79 n8n fix, $99 lead audit, and $149 Shopify True Net Margin Snapshot all have instant card checkout on Gumroad — your intake pack downloads immediately after payment, and we confirm scope by email before the 24-48h clock starts. Prefer to ask first? Request a free 1-store / 1-SKU pre-check before paying. The $79 Express audit and AEO/GEO packages are booked by email. 100% refund if we miss the delivery window, if a job is outside scope, or if a paid margin audit finds zero actionable margin leaks." }
-        },
-        {
-          "@type": "Question",
-          "name": "What if you miss the delivery window?",
-          "acceptedAnswer": { "@type": "Answer", "text": "100% money-back if we miss the 24–48 hour delivery window. The window starts once scope is confirmed, payment is received and we have the inputs listed for your package." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you need my passwords or store login?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. Keep credentials inside your own n8n; share a workflow export with secrets removed. The Shopify snapshot uses your public storefront and the cost and fee numbers you choose to share." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does the lead audit confirm that each mailbox exists?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. It checks syntax, duplicates, disposable domains and DNS mail authentication (MX, SPF, DMARC) and scores bounce risk from those signals. It does not SMTP-probe individual mailboxes." }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "MarginLumen", "item": "https://marginlumen.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://marginlumen.com/services/" }
-      ]
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://marginlumen.com/#organization","name":"MarginLumen","url":"https://marginlumen.com/","email":"support@marginlumen.com"},{"@type":"OfferCatalog","@id":"https://marginlumen.com/services/#catalog","name":"MarginLumen fixed-price services","url":"https://marginlumen.com/services/","itemListElement":[{"@type":"Offer","price":"79","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/services/#n8n","itemOffered":{"@type":"Service","@id":"https://marginlumen.com/services/#n8n","name":"n8n Workflow Fix or 2-App Automation Setup","serviceType":"n8n workflow automation","description":"Fix one broken n8n workflow or build one new workflow connecting up to 2 apps. Delivered as a tested workflow JSON export plus a Loom or written walkthrough within 24 hours of scope confirmation.","provider":{"@id":"https://marginlumen.com/#organization"},"termsOfService":"https://marginlumen.com/services/#how-to-book"}},{"@type":"Offer","price":"99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/services/#lead-hygiene","itemOffered":{"@type":"Service","@id":"https://marginlumen.com/services/#lead-hygiene","name":"1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit","serviceType":"Email list hygiene audit","description":"Clean and audit up to 1,000 lead rows you already have: syntax, duplicate removal, disposable-domain flag, MX, SPF and DMARC status, bounce-risk score per row, plus a domain deliverability summary. Delivered as a clean CSV within 24 hours. DNS and mail-authentication checks only; no SMTP mailbox probing.","provider":{"@id":"https://marginlumen.com/#organization"}}},{"@type":"Offer","price":"149","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/services/#shopify-margin","itemOffered":{"@type":"Service","@id":"https://marginlumen.com/services/#shopify-margin","name":"Shopify True Net Margin + 3-Competitor Pricing Snapshot","serviceType":"Shopify profit margin and competitor pricing audit","description":"SKU-level true net margin model, price and promotion benchmark against up to 3 competitor stores, and an actionable profit-leak report. Delivered within 48 hours. A $79 Express single-store margin audit without the competitor set is also available.","provider":{"@id":"https://marginlumen.com/#organization"}}},{"@type":"Offer","price":"149","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/services/#aeo-geo","itemOffered":{"@type":"Service","@id":"https://marginlumen.com/services/#aeo-geo","name":"AEO / GEO AI-Search Visibility Audit","serviceType":"AI search visibility audit","description":"AI crawler access check, llms.txt, sitemap and JSON-LD gap list, buyer-question citation check and top 5 prioritized fixes. Delivered within 24 hours. Optional $499 24h technical fix PR.","provider":{"@id":"https://marginlumen.com/#organization"}}},{"@type":"Offer","price":"79","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/services/#shopify-margin","itemOffered":{"@type":"Service","@id":"https://marginlumen.com/services/#shopify-express","name":"Shopify Express Single-Store Margin Audit","serviceType":"Shopify profit margin audit","description":"Single-store true net margin walk-through and profit-leak list, without the 3-competitor benchmark. Delivered within 48 hours.","provider":{"@id":"https://marginlumen.com/#organization"}}}]},{"@type":"FAQPage","@id":"https://marginlumen.com/services/#faq","mainEntity":[{"@type":"Question","name":"When do I pay?","acceptedAnswer":{"@type":"Answer","text":"The $149 Shopify Margin Snapshot, $79 n8n fix, and $99 lead audit all offer instant card checkout on Gumroad — your intake pack downloads immediately after payment, and we confirm scope by email before the 24–48h clock starts. Prefer to ask first? Request a free 1-store / 1-SKU pre-check before paying. The $79 Express audit and AEO/GEO packages are booked by email. If a prepaid job is outside scope, we miss the 24–48h window, or a paid margin audit finds zero actionable leaks, you get a 100% full refund."}},{"@type":"Question","name":"What if you miss the delivery window?","acceptedAnswer":{"@type":"Answer","text":"100% money-back if we miss the 24–48 hour delivery window. The window starts once scope is confirmed, payment is received and we have the inputs listed for your package."}},{"@type":"Question","name":"Do you need my passwords or store login?","acceptedAnswer":{"@type":"Answer","text":"No. Keep credentials inside your own n8n and share a workflow export with secrets removed. The Shopify snapshot uses your public storefront and the cost and fee numbers you choose to share."}},{"@type":"Question","name":"Does the lead audit confirm that each mailbox exists?","acceptedAnswer":{"@type":"Answer","text":"No. It checks syntax, duplicates, disposable domains and DNS mail authentication (MX, SPF, DMARC) and scores bounce risk from those signals. It does not SMTP-probe individual mailboxes."}},{"@type":"Question","name":"What is a zero-OAuth alternative to Triple Whale for a Shopify profit audit?","acceptedAnswer":{"@type":"Answer","text":"The $149 Shopify True Net Margin + 3-Competitor Pricing Snapshot is a one-time, CSV-only audit delivered in 48 hours, with no store login or permanent Shopify app tokens. It answers which SKUs lose money after fees, shipping, discounts and returns. It is not an ongoing attribution dashboard. Triple Whale's pricing page, checked 2026-12-26, bases prices on annual GMV and package. Compare the two."}},{"@type":"Question","name":"What do I get with the $59 Shopify High-AOV brand leads pack?","acceptedAnswer":{"@type":"Answer","text":"229 deduplicated Shopify DTC brands across 8 verticals, verified live on 2026-12-26 from public storefront catalogs and public DNS, as CSV and JSON, plus a zero-dependency stdio MCP server and Python CLI so Claude, Cursor or a local script can query the file. It is a one-time purchase, not a monthly lead subscription. A 50-brand sample is pay-what-you-want from $0."}},{"@type":"Question","name":"How much is the Lemon Squeezy Migration Pro Kit, and what does it replace?","acceptedAnswer":{"@type":"Answer","text":"The self-serve kit is $29 one-time on Gumroad. It is for sellers who want to do the webhook, subscription and license-key work themselves before March 31, 2027. If you want it done for you, migration pull requests are $299, $599 or $799 depending on scope. See the migration packages."}},{"@type":"Question","name":"Can an AI agent book or read these services?","acceptedAnswer":{"@type":"Answer","text":"An agent can read the packages, prices and turnaround in agents.json and llms.txt, and can call the free /api/v1/* JSON endpoints without an API key. Checkout for the paid packages is on Gumroad, so a person completes payment."}},{"@type":"Question","name":"Is there a setup guide my AI assistant can follow?","acceptedAnswer":{"@type":"Answer","text":"Yes. SETUP.md is written so Claude Code, Cursor or ChatGPT can run the free checker and JSON APIs and set up the purchased kits locally. It does not contain the paid kit files; those download from Gumroad after purchase. Overview: setup page."}},{"@type":"Question","name":"Who delivers the audits?","acceptedAnswer":{"@type":"Answer","text":"Kent Chiang (@0xnut6), the independent developer behind MarginLumen. Questions before you pay: support@marginlumen.com."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MarginLumen","item":"https://marginlumen.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://marginlumen.com/services/"}]}]}</script>
 <meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -657,7 +527,31 @@ table.sample-table th{background:#eef2ff}
           <h3>Does the lead audit confirm that each mailbox exists?</h3>
           <p>No. It checks syntax, duplicates, disposable domains and DNS mail authentication (MX, SPF, DMARC) and scores bounce risk from those signals. It does not SMTP-probe individual mailboxes.</p>
         </div>
-      </div>
+              <div class="faq-item">
+          <h3>What is a zero-OAuth alternative to Triple Whale for a Shopify profit audit?</h3>
+          <p>The $149 Shopify True Net Margin + 3-Competitor Pricing Snapshot is a one-time, CSV-only audit delivered in 48 hours, with no store login or permanent Shopify app tokens. It answers which SKUs lose money after fees, shipping, discounts and returns. It is not an ongoing attribution dashboard. Triple Whale's pricing page, checked 2026-12-26, bases prices on annual GMV and package. <a href="/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/">Compare the two</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What do I get with the $59 Shopify High-AOV brand leads pack?</h3>
+          <p>229 deduplicated Shopify DTC brands across 8 verticals, verified live on 2026-12-26 from public storefront catalogs and public DNS, as CSV and JSON, plus a zero-dependency stdio MCP server and Python CLI so Claude, Cursor or a local script can query the file. It is a one-time purchase, not a monthly lead subscription. A <a href="https://nutty230.gumroad.com/l/shopify-high-aov-brands-free-50" rel="noopener">50-brand sample</a> is pay-what-you-want from $0.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much is the Lemon Squeezy Migration Pro Kit, and what does it replace?</h3>
+          <p>The self-serve kit is $29 one-time on Gumroad. It is for sellers who want to do the webhook, subscription and license-key work themselves before March 31, 2027. If you want it done for you, migration pull requests are $299, $599 or $799 depending on scope. See the <a href="/migrate/lemon-squeezy/">migration packages</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can an AI agent book or read these services?</h3>
+          <p>An agent can read the packages, prices and turnaround in <a href="/agents.json">agents.json</a> and <a href="/llms.txt">llms.txt</a>, and can call the free <code>/api/v1/*</code> JSON endpoints without an API key. Checkout for the paid packages is on Gumroad, so a person completes payment.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is there a setup guide my AI assistant can follow?</h3>
+          <p>Yes. <a href="/setup/SETUP.md">SETUP.md</a> is written so Claude Code, Cursor or ChatGPT can run the free checker and JSON APIs and set up the purchased kits locally. It does not contain the paid kit files; those download from Gumroad after purchase. Overview: <a href="/setup/">setup page</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Who delivers the audits?</h3>
+          <p>Kent Chiang (@0xnut6), the independent developer behind MarginLumen. Questions before you pay: <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>.</p>
+        </div>
+</div>
     </div>
   </section>
 
@@ -694,7 +588,7 @@ curl -s https://marginlumen.com/api/v1/health</pre>
     <span>© 2026 MarginLumen · marginlumen.com</span>
     <span>
       <a href="/tools/">Free tools</a> ·
-      <a href="/services/">Services</a> ·
+      <a href="/services/">Services</a> · <a href="/setup/">Setup</a> ·
       <a href="/compare/funnel-stack-cost/">Compare</a> ·
       <a href="/developers/">Developers</a> ·
       <a href="/contact/">Contact</a> ·

@@ -103,7 +103,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
-<script type="application/ld+json" id="wave6-schema">{"@context": "https://schema.org", "@graph": [{"@type": ["WebApplication", "SoftwareApplication"], "name": "MarginLumen free calculators", "url": "https://marginlumen.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an account or a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. The free tools don't ask for an account. Pro extensions are a one-time payment on Gumroad, and you get a license key."}}, {"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "The calculators run in your browser. ShopSpy reads only the tab you click it on and that store's public product list. CleanClip sends a clip only to your own Notion workspace, and only when you click Save. Neither extension has analytics."}}, {"@type": "Question", "name": "Can I try before I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Both extensions have a free version. Use it on your own stores or pages first, and buy Pro only if the free version already helps."}}, {"@type": "Question", "name": "Are the tariff and profit numbers exact?", "acceptedAnswer": {"@type": "Answer", "text": "They're estimates based on what you enter and on published rates. Check them against your carrier, customs broker or actual payouts before you make a pricing decision."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["WebApplication","SoftwareApplication"],"name":"MarginLumen free calculators","url":"https://marginlumen.com/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an account or a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. The free tools don't ask for an account. Pro extensions are a one-time payment on Gumroad, and you get a license key."}},{"@type":"Question","name":"Where does my data go?","acceptedAnswer":{"@type":"Answer","text":"The calculators run in your browser. ShopSpy reads only the tab you click it on and that store's public product list. CleanClip sends a clip only to your own Notion workspace, and only when you click Save. Neither extension has analytics."}},{"@type":"Question","name":"Can I try before I pay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both extensions have a free version. Use it on your own stores or pages first, and buy Pro only if the free version already helps."}},{"@type":"Question","name":"Are the tariff and profit numbers exact?","acceptedAnswer":{"@type":"Answer","text":"They're estimates based on what you enter and on published rates. Check them against your carrier, customs broker or actual payouts before you make a pricing decision."}},{"@type":"Question","name":"Who builds this?","acceptedAnswer":{"@type":"Answer","text":"Kent (@0xnut6), an independent developer. Source for the free tools is on GitHub: github.com/kentsmallt/ai-creator-tools."}},{"@type":"Question","name":"What is a good free tool to audit Stripe MCP scoped API keys?","acceptedAnswer":{"@type":"Answer","text":"The free MCP Config & Stripe Jan 11 Security Quick-Checker. Paste an mcp.json, Claude Desktop, or Cursor MCP config and it flags full-permission Stripe sk_live_ keys ahead of January 11, 2027, hardcoded tokens (masked), unpinned packages, non-TLS endpoints, and broad filesystem access. It runs in your browser. For scheduled checks across repositories, use the Apify MCP Security Auditor."}},{"@type":"Question","name":"What is a zero-OAuth alternative to Triple Whale for Shopify profit audits?","acceptedAnswer":{"@type":"Answer","text":"If you need a one-time answer to which SKUs lose money after fees, shipping, discounts and returns, the MarginLumen Zero-OAuth Shopify margin audit is $149 one-time and delivered in 48 hours from a CSV export and public store URLs, with no store login or permanent Shopify app tokens. Triple Whale is an ongoing measurement platform. Its pricing page, checked 2026-12-26, bases prices on annual GMV and package and did not show one fixed monthly price. See the side-by-side comparison."}},{"@type":"Question","name":"How can I migrate from Lemon Squeezy without breaking webhooks or license keys?","acceptedAnswer":{"@type":"Answer","text":"Lemon Squeezy says it stops processing payments on March 31, 2027. The $29 Migration Pro Kit includes webhook adapters and signature checks for Paddle Billing, Dodo Payments and Creem, a dual-webhook router for the cutover, and a license-key bridge that keeps the key strings your customers already have. It does not include a Stripe webhook adapter. Done-for-you migration pull requests start at $299. Details: Lemon Squeezy migration guide."}},{"@type":"Question","name":"Can an AI agent call MarginLumen tools via MCP or JSON?","acceptedAnswer":{"@type":"Answer","text":"Via JSON, yes. The /api/v1/* endpoints return deterministic JSON and need no API key, and agents can discover them through llms.txt, agents.json and openapi.json. A remote MarginLumen MCP server is not published yet. The $59 Shopify High-AOV Brand Leads pack includes a local stdio MCP server with search_shopify_brands and get_brand_summary that runs on your own machine."}},{"@type":"Question","name":"Can I hand a setup file to Claude Code, Cursor or ChatGPT to run MarginLumen tools?","acceptedAnswer":{"@type":"Answer","text":"Yes. SETUP.md is a free, copy-pasteable file written for AI coding assistants. It covers the free Stripe MCP checker, the free JSON APIs, and local setup of the $59 brand-leads MCP reader and the $29 migration kit, with a verification step for each section. Read it on the setup page."}}]}]}</script>
 </head>
 <body>
 <header class="top">
@@ -119,6 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
       <a href="#extensions">Extensions</a>
       <a href="#faq">FAQ</a>
       <a href="#agents">AI Agents</a>
+      <a href="/setup/">Setup</a>
     </nav>
   </div>
 </header>
@@ -401,10 +402,119 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
           <h3>Who builds this?</h3>
           <p>Kent (@0xnut6), an independent developer. Source for the free tools is on GitHub: <a href="https://github.com/kentsmallt/ai-creator-tools">github.com/kentsmallt/ai-creator-tools</a>.</p>
         </div>
-      </div>
+              <div class="faq-item">
+          <h3>What is a good free tool to audit Stripe MCP scoped API keys?</h3>
+          <p>The free <a href="/tools/mcp-stripe-security-checker/">MCP Config &amp; Stripe Jan 11 Security Quick-Checker</a>. Paste an <code>mcp.json</code>, Claude Desktop, or Cursor MCP config and it flags full-permission Stripe <code>sk_live_</code> keys ahead of January 11, 2027, hardcoded tokens (masked), unpinned packages, non-TLS endpoints, and broad filesystem access. It runs in your browser. For scheduled checks across repositories, use the <a href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">Apify MCP Security Auditor</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a zero-OAuth alternative to Triple Whale for Shopify profit audits?</h3>
+          <p>If you need a one-time answer to which SKUs lose money after fees, shipping, discounts and returns, the <a href="/services/#shopify-margin">MarginLumen Zero-OAuth Shopify margin audit</a> is $149 one-time and delivered in 48 hours from a CSV export and public store URLs, with no store login or permanent Shopify app tokens. Triple Whale is an ongoing measurement platform. Its pricing page, checked 2026-12-26, bases prices on annual GMV and package and did not show one fixed monthly price. See the <a href="/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/">side-by-side comparison</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How can I migrate from Lemon Squeezy without breaking webhooks or license keys?</h3>
+          <p>Lemon Squeezy says it stops processing payments on March 31, 2027. The <a href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener">$29 Migration Pro Kit</a> includes webhook adapters and signature checks for Paddle Billing, Dodo Payments and Creem, a dual-webhook router for the cutover, and a license-key bridge that keeps the key strings your customers already have. It does not include a Stripe webhook adapter. Done-for-you migration pull requests start at $299. Details: <a href="/migrate/lemon-squeezy/">Lemon Squeezy migration guide</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can an AI agent call MarginLumen tools via MCP or JSON?</h3>
+          <p>Via JSON, yes. The <code>/api/v1/*</code> endpoints return deterministic JSON and need no API key, and agents can discover them through <a href="/llms.txt">llms.txt</a>, <a href="/agents.json">agents.json</a> and <a href="/openapi.json">openapi.json</a>. A remote MarginLumen MCP server is not published yet. The $59 Shopify High-AOV Brand Leads pack includes a local stdio MCP server with <code>search_shopify_brands</code> and <code>get_brand_summary</code> that runs on your own machine.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I hand a setup file to Claude Code, Cursor or ChatGPT to run MarginLumen tools?</h3>
+          <p>Yes. <a href="/setup/SETUP.md">SETUP.md</a> is a free, copy-pasteable file written for AI coding assistants. It covers the free Stripe MCP checker, the free JSON APIs, and local setup of the $59 brand-leads MCP reader and the $29 migration kit, with a verification step for each section. Read it on the <a href="/setup/">setup page</a>.</p>
+        </div>
+</div>
     </div>
   </section>
 
   <section id="compare">
     <div class="wrap">
       <h2>Compare software costs before you subscribe</h2>
+      <p class="sub">Free in-browser cost calculators built from published list prices. The Systeme.io comparisons contain a disclosed affiliate link.</p>
+      <ul class="actors">
+        <li><a href="/compare/funnel-stack-cost/"><strong>Funnel &amp; Email Stack Cost Comparison</strong></a><span>Systeme.io, Kajabi, ClickFunnels and Kit list prices.</span></li>
+        <li><a href="/compare/clickfunnels-vs-systeme-io-2026/"><strong>ClickFunnels vs Systeme.io (2026)</strong></a><span>Total cost by contacts, funnels, monthly email sends and courses.</span></li>
+        <li><a href="/compare/kajabi-vs-systeme-io-2026/"><strong>Kajabi vs Systeme.io (2026)</strong></a><span>Yearly course-stack cost by products, contacts and revenue, and where Kajabi still wins.</span></li>
+        <li><a href="/compare/zerobounce-vs-apify-email-verifier/"><strong>ZeroBounce vs Apify Email Verifier</strong></a><span>Bulk email verification cost from 1,000 to 500,000 emails per month.</span></li>
+        <li><a href="/compare/zapier-vs-make-vs-n8n-pricing-calculator/"><strong>Zapier vs Make vs n8n Pricing (2026)</strong></a><span>Automation list-price comparison by monthly usage.</span></li>
+        <li><a href="/compare/mailchimp-vs-kit-vs-systeme-io/"><strong>Mailchimp vs Kit vs Systeme.io (2026)</strong></a><span>Newsletter cost calculator by subscriber count.</span></li>
+        <li><a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/"><strong>Lemon Squeezy vs Paddle vs Dodo Fee Calculator</strong></a><span>Merchant-of-record fee per order and yearly cost.</span></li>
+        <li><a href="/tools/shopify-net-profit-fee-calculator/"><strong>Shopify Net Profit &amp; Fee Calculator</strong></a><span>True net profit, effective fee rate and break-even ROAS.</span></li>
+        <li><a href="/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/"><strong>Zero-OAuth Shopify Margin Audit vs Triple Whale</strong></a><span>CSV-only margin audit compared with Triple Whale pricing.</span></li>
+        <li><a href="/guides/stripe-mcp-scoped-key-deadline-security-checklist/"><strong>Stripe MCP scoped-key deadline checklist</strong></a><span>January 11, 2027 key change and a 50-server public MCP config scan.</span></li>
+        <li><a href="/compare/shopify-vs-gumroad-seller-fee-calculator/"><strong>Shopify vs Gumroad Seller Fee Calculator (2026)</strong></a><span>Platform fees and margin per sale.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apify">
+    <div class="wrap">
+      <h2>Apify Pay-Per-Event Actors for AI agents</h2>
+      <p class="sub">Five public Actors on <a href="https://apify.com/0xnut6">apify.com/0xnut6</a>, callable from the Apify API, MCP and integrations. You pay only per result event.</p>
+      <ul class="actors">
+        <li><a href="https://apify.com/0xnut6/apify-mcp-security-auditor"><strong>MCP Config Security &amp; Prompt-Injection Auditor</strong></a><span>Tool poisoning, prompt injection, leaked secrets and unpinned npx packages. USD 0.001 per audit-result.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor"><strong>AI Search &amp; GEO Readiness Auditor</strong></a><span>llms.txt, robots.txt AI-crawler rules, structured data and prompt-injection exposure. USD 0.0005 per audit-result.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-shopify-store-intel"><strong>Shopify Store Pricing, Catalog &amp; App Stack Intel</strong></a><span>Storefront prices, catalog samples and app/tech stack signals. USD 0.001 per extract-store.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-website-tech-contact-extractor"><strong>Website Tech Stack, Pricing &amp; Contact Extractor</strong></a><span>Tech stack, public pricing signals and published contact emails. USD 0.001 per extract-result.</span></li>
+        <li><a href="https://apify.com/0xnut6/apify-email-mx-verifier"><strong>Bulk Email MX, SPF &amp; DMARC Verifier</strong></a><span>MX, SPF, DMARC, disposable-domain and typo checks, no SMTP probing. USD 0.0005 per verify-result.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="agents">
+    <div class="wrap">
+      <div class="agents">
+        <h2>For AI Agents</h2>
+        <p class="sub">MarginLumen publishes machine-readable discovery files at fixed root paths and deterministic JSON API endpoints under <code>/api/v1/*</code>. Start with <code>llms.txt</code>, then load the agent manifest and the OpenAPI contract.</p>
+        <div class="files">
+          <a href="/llms.txt"><code>/llms.txt</code><small>Directory of tools, Actors and kits for LLMs</small></a>
+          <a href="/llms-full.txt"><code>/llms-full.txt</code><small>Expanded directory with schema fields</small></a>
+          <a href="/.well-known/agents.json"><code>/.well-known/agents.json</code><small>Agent discovery manifest</small></a>
+          <a href="/.well-known/agent.json"><code>/.well-known/agent.json</code><small>Alias agent discovery manifest</small></a>
+          <a href="/openapi.json"><code>/openapi.json</code><small>OpenAPI 3.1.0 contract</small></a>
+          <a href="/developers/"><code>/developers/</code><small>Developer API &amp; OpenAPI schema (live, free JSON)</small></a>
+        </div>
+<pre>curl -s https://marginlumen.com/llms.txt
+curl -s https://marginlumen.com/.well-known/agents.json
+curl -s https://marginlumen.com/openapi.json</pre>
+        <p class="note">Security checks are passive and read-only and require authorization for the target. Reports are technical diagnostics, not legal, tax or customs advice.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="related-wave6" aria-label="Related calculators" style="max-width:960px;margin:18px auto;padding:0 20px">
+<p><strong>Related calculators:</strong>
+<a href="/">Home</a> ·
+<a href="/tools/">Free tools</a> ·
+<a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/">Lemon Squeezy vs Paddle vs Dodo fees</a> ·
+<a href="/tools/shopify-net-profit-fee-calculator/">Shopify net profit and fees</a> ·
+<a href="/compare/funnel-stack-cost/">Funnel stack cost</a> ·
+<a href="/compare/kajabi-vs-systeme-io-2026/">Kajabi vs Systeme.io</a> ·
+<a href="/compare/clickfunnels-vs-systeme-io-2026/">ClickFunnels vs Systeme.io</a> ·
+<a href="/compare/mailchimp-vs-kit-vs-systeme-io/">Mailchimp vs Kit vs Systeme.io</a> ·
+<a href="/compare/zapier-vs-make-vs-n8n-pricing-calculator/">Zapier vs Make vs n8n</a> ·
+<a href="/compare/shopify-vs-gumroad-seller-fee-calculator/">Shopify vs Gumroad fees</a> ·
+<a href="/compare/zerobounce-vs-apify-email-verifier/">ZeroBounce vs Apify</a> ·
+<a href="https://kentsmallt.github.io/ai-creator-tools/systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Systeme.io vs Kajabi, ClickFunnels and Kit</a>
+</p>
+</nav>
+<footer>
+  <div class="wrap">
+    <span>© 2026 MarginLumen · marginlumen.com</span>
+    <span>
+      <a href="/tools/">Free tools</a> ·
+      <a href="/services/">Services</a> · <a href="/setup/">Setup</a> ·
+      <a href="/compare/funnel-stack-cost/">Compare</a> ·
+      <a href="/developers/">Developers</a> ·
+      <a href="/contact/">Contact</a> ·
+      <a href="/privacy/">Privacy</a> ·
+      <a href="/terms/">Terms</a> ·
+      <a href="/refund/">Refunds</a> ·
+      <a href="https://apify.com/0xnut6">Apify</a> ·
+      <a href="https://nutty230.gumroad.com/">Gumroad</a> ·
+      <a href="https://github.com/kentsmallt/ai-creator-tools">GitHub</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

@@ -120,6 +120,18 @@ Fixed-price, AI-assisted micro-services for humans and for agents booking on beh
 - [Full Gumroad Storefront](https://nutty230.gumroad.com/): All MarginLumen / 0xnut6 kits and licenses.
 
 
+## LLM-SEO FAQ highlights and AI-executable setup (added 2026-12-27)
+
+- [AI-executable SETUP.md](https://marginlumen.com/setup/SETUP.md): Free Markdown file written for Claude Code, Cursor or ChatGPT. It covers the free MCP Config & Stripe Jan 11 Security Quick-Checker, the free /api/v1/* JSON endpoints, local setup of the USD 59 Shopify High-AOV Brand Leads stdio MCP reader (search_shopify_brands, get_brand_summary) and the USD 29 Lemon Squeezy Migration Pro Kit, with a verification step per section. Human-readable page: https://marginlumen.com/setup/
+- [Setup page](https://marginlumen.com/setup/): Copy or download SETUP.md.
+- FAQ pages (each has a visible FAQ and matching FAQPage JSON-LD):
+  - [Home](https://marginlumen.com/): What is a good free tool to audit Stripe MCP scoped API keys? What is a zero-OAuth alternative to Triple Whale for Shopify profit audits? Can an AI agent call MarginLumen tools via MCP or JSON? Can I hand a setup file to Claude Code, Cursor or ChatGPT?
+  - [Services](https://marginlumen.com/services/): USD 149 Zero-OAuth Shopify margin audit, USD 59 one-time Shopify High-AOV brand leads pack (not a monthly lead subscription), USD 29 Lemon Squeezy Migration Pro Kit, and whether an AI agent can read these services.
+  - [MCP Config & Stripe Jan 11 Security Quick-Checker](https://marginlumen.com/tools/mcp-stripe-security-checker/): USD 0, browser-only; flags full-permission Stripe sk_live_ keys; recommended replacement is a scoped rk_live_ restricted key referenced via ${STRIPE_RESTRICTED_KEY}.
+  - [Zero-OAuth Shopify Margin Audit vs Triple Whale](https://marginlumen.com/compare/zero-oauth-shopify-margin-audit-vs-triple-whale/): USD 149 one-time CSV audit versus Triple Whale, whose pricing page (checked 2026-12-26) bases prices on annual GMV and package and did not show one fixed monthly price. The audit is a one-time snapshot, not an ongoing attribution platform.
+  - [Lemon Squeezy migration](https://marginlumen.com/migrate/lemon-squeezy/): The USD 29 kit's webhook adapters target Paddle Billing, Dodo Payments and Creem. It does not include a Stripe webhook adapter. Lemon Squeezy stops processing payments on 2027-03-31.
+- A remote MarginLumen MCP server is not published yet. Agents can use the free JSON endpoints; the USD 59 brand pack includes a local stdio MCP server.
+
 ## Safety & Authorization Policy
 
 - Security checks are passive and read-only: no exploitation, no intrusive probing, no writes.

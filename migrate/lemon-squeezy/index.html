@@ -109,135 +109,7 @@ html,body{overflow-x:clip}
 .grid>*,.card,.sample-details{min-width:0;max-width:100%}
 pre{max-width:100%;overflow-x:auto}
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://marginlumen.com/#organization",
-      "name": "MarginLumen",
-      "url": "https://marginlumen.com/",
-      "email": "support@marginlumen.com",
-      "founder": {
-        "@type": "Person",
-        "name": "Kent Chiang",
-        "url": "https://github.com/kentsmallt",
-        "sameAs": [
-          "https://x.com/0xnut6",
-          "https://github.com/kentsmallt"
-        ]
-      }
-    },
-    {
-      "@type": "Service",
-      "@id": "https://marginlumen.com/migrate/lemon-squeezy/#service",
-      "name": "Lemon Squeezy Migration Service",
-      "serviceType": "Payment integration migration",
-      "description": "Fixed-price migration of Lemon Squeezy checkout, webhooks, subscriptions and license-key verification to Paddle, Dodo Payments or Creem, delivered as a tested pull request.",
-      "provider": {
-        "@id": "https://marginlumen.com/#organization"
-      },
-      "url": "https://marginlumen.com/migrate/lemon-squeezy/",
-      "termsOfService": "https://marginlumen.com/refund/",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Checkout + Webhook Migration PR",
-          "price": "299",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/migrate/lemon-squeezy/#lite"
-        },
-        {
-          "@type": "Offer",
-          "name": "Full Subscriptions + Signing Secret Cutover",
-          "price": "599",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/migrate/lemon-squeezy/#pro"
-        },
-        {
-          "@type": "Offer",
-          "name": "Dual-Track Legacy License Key Verification API",
-          "price": "799",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "url": "https://marginlumen.com/migrate/lemon-squeezy/#license"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why move before March 31, 2027?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Lemon Squeezy says it will stop processing payments on March 31, 2027, and that the deadline will not be extended. Moving earlier leaves time to test renewals and webhooks before the cutoff."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which provider should I move to?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "That depends on where your business is based and what you sell. Stripe Managed Payments is not available in every country Lemon Squeezy supports. Paddle, Dodo Payments and Creem each publish their own Lemon Squeezy migration guides. Tell us which one you picked, or ask us to compare them for your stack during scope confirmation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What happens to license keys my customers already have?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "If your app validates license keys, plan the key check as part of the move so existing customers are not locked out. The $799 package builds a dual-track verification endpoint that checks the new provider and falls back to your exported Lemon Squeezy license records, keeping the key strings customers already use."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you touch my production account or live keys?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. We work on a branch or a copy of your project in sandbox or test mode. You deploy to production and switch live environment variables yourself. We never ask for production secrets, and we cannot apply for or guarantee approval of a merchant account on your behalf."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When do I pay?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Only after we confirm the scope by email. Send the intake details first; we reply with the confirmed scope, delivery time and payment link. If we miss the delivery window, you get a 100% refund."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "MarginLumen",
-          "item": "https://marginlumen.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Services",
-          "item": "https://marginlumen.com/services/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Lemon Squeezy Migration",
-          "item": "https://marginlumen.com/migrate/lemon-squeezy/"
-        }
-      ]
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://marginlumen.com/#organization","name":"MarginLumen","url":"https://marginlumen.com/","email":"support@marginlumen.com","founder":{"@type":"Person","name":"Kent Chiang","url":"https://github.com/kentsmallt","sameAs":["https://x.com/0xnut6","https://github.com/kentsmallt"]}},{"@type":"Service","@id":"https://marginlumen.com/migrate/lemon-squeezy/#service","name":"Lemon Squeezy Migration Service","serviceType":"Payment integration migration","description":"Fixed-price migration of Lemon Squeezy checkout, webhooks, subscriptions and license-key verification to Paddle, Dodo Payments or Creem, delivered as a tested pull request.","provider":{"@id":"https://marginlumen.com/#organization"},"url":"https://marginlumen.com/migrate/lemon-squeezy/","termsOfService":"https://marginlumen.com/refund/","offers":[{"@type":"Offer","name":"Checkout + Webhook Migration PR","price":"299","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/migrate/lemon-squeezy/#lite"},{"@type":"Offer","name":"Full Subscriptions + Signing Secret Cutover","price":"599","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/migrate/lemon-squeezy/#pro"},{"@type":"Offer","name":"Dual-Track Legacy License Key Verification API","price":"799","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://marginlumen.com/migrate/lemon-squeezy/#license"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why move before March 31, 2027?","acceptedAnswer":{"@type":"Answer","text":"Lemon Squeezy says it will stop processing payments on March 31, 2027, and that the deadline will not be extended. Moving earlier leaves time to test renewals and webhooks before the cutoff."}},{"@type":"Question","name":"Which provider should I move to?","acceptedAnswer":{"@type":"Answer","text":"That depends on where your business is based and what you sell. Stripe Managed Payments is not available in every country Lemon Squeezy supports. Paddle, Dodo Payments and Creem each publish their own Lemon Squeezy migration guides. Tell us which one you picked, or ask us to compare them for your stack during scope confirmation."}},{"@type":"Question","name":"What happens to license keys my customers already have?","acceptedAnswer":{"@type":"Answer","text":"If your app validates license keys, plan the key check as part of the move so existing customers are not locked out. The $799 package builds a dual-track verification endpoint that checks the new provider and falls back to your exported Lemon Squeezy license records, keeping the key strings customers already use."}},{"@type":"Question","name":"Do you touch my production account or live keys?","acceptedAnswer":{"@type":"Answer","text":"No. We work on a branch or a copy of your project in sandbox or test mode. You deploy to production and switch live environment variables yourself. We never ask for production secrets, and we cannot apply for or guarantee approval of a merchant account on your behalf."}},{"@type":"Question","name":"When do I pay?","acceptedAnswer":{"@type":"Answer","text":"Only after we confirm the scope by email. Send the intake details first; we reply with the confirmed scope, delivery time and payment link. If we miss the delivery window, you get a 100% refund."}},{"@type":"Question","name":"How can I migrate from Lemon Squeezy to Stripe without breaking webhooks?","acceptedAnswer":{"@type":"Answer","text":"Start by checking whether Stripe Managed Payments is available for your business: it is not available in every country Lemon Squeezy supports. The $29 Migration Pro Kit does not include a Stripe webhook adapter; its adapters and signature checks target Paddle Billing, Dodo Payments and Creem, with a dual-webhook router so the old and new provider can run side by side during cutover. Lemon Squeezy's migration FAQ also says license key management does not migrate automatically and that Stripe Managed Payments does not natively provide license key management."}},{"@type":"Question","name":"What does the $29 Lemon Squeezy Migration Pro Kit include?","acceptedAnswer":{"@type":"Answer","text":"TypeScript and Python webhook normalization and signature verification for Lemon Squeezy, Paddle, Dodo Payments and Creem, a dual-webhook router, a license-key bridge for SQLite or PostgreSQL, a merchant-of-record fee calculator, an export audit script, a cutover runbook, sample data and tests."}},{"@type":"Question","name":"Can my AI coding assistant set up the migration kit?","acceptedAnswer":{"@type":"Answer","text":"Yes. SETUP.md gives Claude Code, Cursor or ChatGPT the sample-data commands and verification steps for the kit. You review and perform the production cutover yourself."}},{"@type":"Question","name":"Does the $29 kit remove payment processing fees?","acceptedAnswer":{"@type":"Answer","text":"No. Every payment provider charges fees. The kit includes a fee calculator that compares Lemon Squeezy, Stripe Managed Payments, Paddle, Dodo Payments and Creem at several monthly revenue levels, so you can compare them for your own volume. You can also use the free fee calculator."}},{"@type":"Question","name":"Is there a free open-source starting point?","acceptedAnswer":{"@type":"Answer","text":"Yes. The public repository kentsmallt/lemonsqueezy-to-paddle-dodo-kit is linked from this page."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MarginLumen","item":"https://marginlumen.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://marginlumen.com/services/"},{"@type":"ListItem","position":3,"name":"Lemon Squeezy Migration","item":"https://marginlumen.com/migrate/lemon-squeezy/"}]}]}</script>
 <meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -527,7 +399,27 @@ pre{max-width:100%;overflow-x:auto}
           <h3>When do I pay?</h3>
           <p>Only after we confirm the scope by email. Send the intake details first; we reply with the confirmed scope, delivery time and payment link. If we miss the delivery window, you get a 100% refund.</p>
         </div>
-      </div>
+              <div class="faq-item">
+          <h3>How can I migrate from Lemon Squeezy to Stripe without breaking webhooks?</h3>
+          <p>Start by checking whether Stripe Managed Payments is available for your business: it is not available in every country Lemon Squeezy supports. The $29 Migration Pro Kit does not include a Stripe webhook adapter; its adapters and signature checks target Paddle Billing, Dodo Payments and Creem, with a dual-webhook router so the old and new provider can run side by side during cutover. Lemon Squeezy's migration FAQ also says license key management does not migrate automatically and that Stripe Managed Payments does not natively provide license key management.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What does the $29 Lemon Squeezy Migration Pro Kit include?</h3>
+          <p>TypeScript and Python webhook normalization and signature verification for Lemon Squeezy, Paddle, Dodo Payments and Creem, a dual-webhook router, a license-key bridge for SQLite or PostgreSQL, a merchant-of-record fee calculator, an export audit script, a cutover runbook, sample data and tests.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can my AI coding assistant set up the migration kit?</h3>
+          <p>Yes. <a href="/setup/SETUP.md">SETUP.md</a> gives Claude Code, Cursor or ChatGPT the sample-data commands and verification steps for the kit. You review and perform the production cutover yourself.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the $29 kit remove payment processing fees?</h3>
+          <p>No. Every payment provider charges fees. The kit includes a fee calculator that compares Lemon Squeezy, Stripe Managed Payments, Paddle, Dodo Payments and Creem at several monthly revenue levels, so you can compare them for your own volume. You can also use the free <a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/">fee calculator</a>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is there a free open-source starting point?</h3>
+          <p>Yes. The public repository <a href="https://github.com/kentsmallt/lemonsqueezy-to-paddle-dodo-kit" rel="noopener">kentsmallt/lemonsqueezy-to-paddle-dodo-kit</a> is linked from this page.</p>
+        </div>
+</div>
     </div>
   </section>
 
@@ -549,7 +441,7 @@ pre{max-width:100%;overflow-x:auto}
     <span>© 2026 MarginLumen · marginlumen.com</span>
     <span>
       <a href="/tools/">Free tools</a> ·
-      <a href="/services/">Services</a> ·
+      <a href="/services/">Services</a> · <a href="/setup/">Setup</a> ·
       <a href="/compare/funnel-stack-cost/">Compare</a> ·
       <a href="/developers/">Developers</a> ·
       <a href="/contact/">Contact</a> ·
