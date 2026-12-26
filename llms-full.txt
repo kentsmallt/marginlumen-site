@@ -117,6 +117,8 @@ Fixed-price, AI-assisted micro-services for humans and for agents booking on beh
 - [Shorts Studio MCP Pro](https://nutty230.gumroad.com/l/shorts-studio-mcp-pro): USD 29 - Local FFmpeg auto-edit MCP server, CLI, 12 presets & n8n pipeline.
 - [PolyEdge Pro](https://nutty230.gumroad.com/l/polyedge-pro): USD 15 - Live Polymarket spread, vig & NegRisk arbitrage Chrome extension.
 - [All-Access AI DevSecOps Pro Bundle](https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle): USD 79 - All 7 Pro suites in one bundle (save USD 124).
+- [Shopify High-AOV Brand Leads + AI-Agent MCP Reader ($59)](https://nutty230.gumroad.com/l/shopify-high-aov-brand-leads-59): USD 59 one-time. 229 live-verified Shopify DTC brands across 8 verticals (average catalog price $165.47, 99.6% MX-verified), delivered as CSV + JSON plus a zero-dependency stdio MCP server and Python CLI for local agent queries.
+- [Shopify High-AOV Brands Free Sample Pack (50 Brands, $0+)](https://nutty230.gumroad.com/l/shopify-high-aov-brands-free-50): Pay-what-you-want from USD 0. 50 live-verified high-AOV Shopify DTC brands (sample skewed to the top price tier, average catalog price $454.93), CSV + JSON.
 - [Full Gumroad Storefront](https://nutty230.gumroad.com/): All MarginLumen / 0xnut6 kits and licenses.
 
 

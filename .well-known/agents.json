@@ -201,6 +201,23 @@
         "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot (Zero-OAuth CSV Audit)",
         "price_usd": 149,
         "url": "https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149"
+      },
+      {
+        "id": "shopify-high-aov-brand-leads-59",
+        "name": "Shopify High-AOV Brand Leads + AI-Agent MCP Reader",
+        "price_usd": 59,
+        "url": "https://nutty230.gumroad.com/l/shopify-high-aov-brand-leads-59",
+        "checkout_url": "https://nutty230.gumroad.com/l/shopify-high-aov-brand-leads-59",
+        "description": "229 live-verified Shopify DTC brands, average catalog price $165.47, 99.6% MX-verified, CSV + JSON plus a zero-dependency stdio MCP server."
+      },
+      {
+        "id": "shopify-high-aov-brands-free-50",
+        "name": "Shopify High-AOV Brands Free Sample Pack (50 Brands)",
+        "price_usd": 0,
+        "pricing": "$0+ pay-what-you-want",
+        "url": "https://nutty230.gumroad.com/l/shopify-high-aov-brands-free-50",
+        "checkout_url": "https://nutty230.gumroad.com/l/shopify-high-aov-brands-free-50",
+        "description": "50 live-verified high-AOV Shopify DTC brands, sample skewed to the top price tier (average catalog price $454.93), CSV + JSON."
       }
     ],
     "free_calculators": [

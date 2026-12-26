@@ -320,4 +320,10 @@ test("GET /api/v1/catalog/tools -> no stale X-API-Key/MTF copy and includes all 
   const mcpChecker = body.tools.find((t) => t.id === "tool-mcp-stripe-security-checker");
   assert.equal(mcpChecker?.url, "https://marginlumen.com/tools/mcp-stripe-security-checker/");
   assert.equal(mcpChecker?.price_usd, 0);
+  const leads59 = body.tools.find((t) => t.id === "kit-shopify-high-aov-brand-leads-59");
+  assert.equal(leads59?.checkout_url, "https://nutty230.gumroad.com/l/shopify-high-aov-brand-leads-59");
+  assert.equal(leads59?.price_usd, 59);
+  const leadsFree = body.tools.find((t) => t.id === "kit-shopify-high-aov-brands-free-50");
+  assert.equal(leadsFree?.checkout_url, "https://nutty230.gumroad.com/l/shopify-high-aov-brands-free-50");
+  assert.equal(leadsFree?.price_usd, 0);
 });
