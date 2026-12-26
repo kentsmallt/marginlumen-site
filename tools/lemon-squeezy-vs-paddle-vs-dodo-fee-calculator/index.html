@@ -106,6 +106,14 @@ table{display:table}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
 .result{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card2)}
 .result .price{display:block;font-size:1.6rem;font-weight:800}
+
+/* Wave-6 CRO Dynamic Action Box */
+.action-box{margin-top:16px;padding:16px 18px;border-radius:12px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(94,234,212,.12),rgba(129,140,248,.12))}
+.action-box-kicker{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.action-box-headline{font-size:1.02rem;font-weight:700;margin:0 0 8px;line-height:1.45;color:var(--text)}
+.action-box-sub{font-size:.88rem;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.action-box-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.action-box-guarantee{font-size:.82rem;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--border);padding-top:8px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["WebApplication", "SoftwareApplication"], "name": "Lemon Squeezy vs Paddle vs Dodo Payments Fee Calculator", "url": "https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/", "description": "Compare Lemon Squeezy, Paddle and Dodo Payments fees per order, net payout and yearly cost. Official merchant-of-record fees checked 2026-12-26.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "MarginLumen", "url": "https://marginlumen.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What fees does this Lemon Squeezy vs Paddle vs Dodo calculator use?", "acceptedAnswer": {"@type": "Answer", "text": "Checked 2026-12-26. Lemon Squeezy: 5% + $0.50, plus 1.5% for international transactions outside the US, plus 1.5% for PayPal, plus 0.5% for subscription payments. Paddle: 5% + 50 cents per Checkout transaction. Dodo Payments: 4% + 40 cents for domestic US cards and wallets, plus 1.5% for international payments, plus 3% for PayPal, plus 0.5% for subscriptions."}}, {"@type": "Question", "name": "Are payout fees included in the per-order result?", "acceptedAnswer": {"@type": "Answer", "text": "No. Payout fees are charged per payout, not per order. Lemon Squeezy payouts via Stripe are free for US bank accounts and 1% for bank accounts outside the US. PayPal payouts are $0.50 in the US and 3% capped at $30 outside the US. Dodo says regular payouts are free, with a $5 fee if the payout is under $1000."}}, {"@type": "Question", "name": "Is Lemon Squeezy still accepting new stores?", "acceptedAnswer": {"@type": "Answer", "text": "The Lemon Squeezy pricing page on 2026-12-26 said Lemon Squeezy is no longer accepting new sign-ups and will shut down on March 31, 2027."}}, {"@type": "Question", "name": "Does this page use an affiliate link?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Systeme.io link is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you."}}]}]}</script>
 </head>
@@ -148,6 +156,17 @@ table{display:table}
 </table>
 </div>
 <p class="small" id="diff"></p>
+<div class="action-box" id="calc-action-box" aria-live="polite">
+  <p class="action-box-kicker">Your live fee leak &amp; migration payback</p>
+  <p class="action-box-headline" id="ls-action-headline">Calculating your annual Lemon Squeezy fee gap…</p>
+  <p class="action-box-sub" id="ls-action-sub"></p>
+  <div class="action-box-btns">
+    <a class="btn primary" href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener noreferrer">Get the $29 Migration Pro Kit →</a>
+    <a class="btn" href="/migrate/lemon-squeezy/#packages">Done-for-you PR ($299+)</a>
+    <a class="btn" href="/services/#sample-report">Preview sample report</a>
+  </div>
+  <p class="action-box-guarantee">Zero-risk: inspect our MIT open-source scanner on GitHub first, or email support@marginlumen.com for a free 1-repo scope check before paying a dollar.</p>
+</div>
 </section>
 </div>
 
@@ -165,17 +184,13 @@ table{display:table}
 </div>
 
 <section class="cta">
-<h2>Need the checkout moved or the margin checked?</h2>
-<p>Affiliate disclosure: the Systeme.io button is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you. Gumroad and service links are our own products.</p>
+<h2>Stop paying extra fees before Lemon Squeezy shuts down on March 31, 2027</h2>
+<p>Get the self-serve <strong>$29 Lemon Squeezy Migration Pro Kit</strong> (repo scanner, Paddle / Dodo / Creem webhook adapters, SQLite dual-track license-key bridge, and cutover runbook) with instant ZIP download on Gumroad.</p>
 <p class="row">
-<a class="btn primary" href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener noreferrer">$29 Lemon Squeezy Migration Pro Kit</a>
-<a class="btn" href="/services/">Fixed-price services</a>
-<a class="btn" href="https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79" rel="noopener noreferrer">$79 n8n fix on Gumroad</a>
-<a class="btn" href="https://nutty230.gumroad.com/l/secretsweep-ci-kit" rel="noopener noreferrer">$29 SecretSweep CI Kit</a>
-<a class="btn" href="/migrate/lemon-squeezy/">Lemon Squeezy migration</a>
-<a class="btn" href="https://systeme.io/?sa=sa028955283318883b9a89ff2f73705fdb0f258a6f" rel="sponsored noopener noreferrer" target="_blank">Systeme.io affiliate link</a>
+<a class="btn primary" href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener noreferrer">Get the $29 Migration Pro Kit →</a>
+<a class="btn" href="/migrate/lemon-squeezy/">See migration guide &amp; $299+ done-for-you PRs</a>
 </p>
-<p class="small">The <a href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener noreferrer">$149 Shopify margin snapshot</a> is live on Gumroad; the $149 AEO/GEO audit is booked from <a href="/services/">/services/</a>. SecretSweep CI Kit is a $29 digital kit, not one of the fixed-price services.</p>
+<p class="small">Instant card checkout on Gumroad ($29 one-time). Want us to ship the tested pull request for you in 48h? Request a free 1-repo scope check at <a href="/migrate/lemon-squeezy/">/migrate/lemon-squeezy/</a>.</p>
 </section>
 
 <h2>FAQ</h2>
@@ -183,7 +198,6 @@ table{display:table}
 <details open><summary>What fees does this calculator use?</summary><p>Checked 2026-12-26. Lemon Squeezy: 5% + $0.50, plus 1.5% for international transactions outside the US, plus 1.5% for PayPal, plus 0.5% for subscription payments. Paddle: 5% + 50¢ per Checkout transaction. Dodo Payments: 4% + 40¢ for domestic US cards and wallets, plus 1.5% for international payments, plus 3% for PayPal, plus 0.5% for subscriptions.</p></details>
 <details><summary>Are payout fees included?</summary><p>No. Payout fees are charged per payout, not per order, and they are listed in the table above.</p></details>
 <details><summary>Is Lemon Squeezy still accepting new stores?</summary><p>The pricing page on 2026-12-26 said Lemon Squeezy is no longer accepting new sign-ups and will shut down on March 31, 2027.</p></details>
-<details><summary>Does this page use an affiliate link?</summary><p>Yes. The Systeme.io link is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p></details>
 </div>
 
 <script>
@@ -191,6 +205,7 @@ table{display:table}
   function n(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0;}
   function pct(id){var v=n(id);return Math.min(100,v)/100;}
   function usd(x){return "$"+x.toFixed(2);}
+  function usdWhole(x){return "$"+Math.round(x).toLocaleString("en-US");}
   function calc(){
     var price=n("price"), orders=n("orders");
     var intl=pct("intl"), paypal=pct("paypal"), sub=pct("sub");
@@ -208,13 +223,44 @@ table{display:table}
     document.getElementById("ls-net").textContent="Net per order "+usd(rows[0].net);
     document.getElementById("pd-net").textContent="Net per order "+usd(rows[1].net);
     document.getElementById("dd-net").textContent="Net per order "+usd(rows[2].net);
-    document.getElementById("rows").innerHTML=rows.map(function(r){
-      return "<tr><td>"+r.name+"</td><td>"+usd(r.fee)+"</td><td>"+usd(r.net)+"</td><td>"+usd(r.month)+"</td><td>"+usd(r.year)+"</td></tr>";
-    }).join("");
-    var best=rows.slice().sort(function(a,b){return a.year-b.year;})[0];
-    var worst=rows.slice().sort(function(a,b){return b.year-a.year;})[0];
-    document.getElementById("best").innerHTML="<strong>Lowest annual processing cost:</strong> "+best.name+" at "+usd(best.year)+" per year.";
+
+    var tbody=document.getElementById("rows");
+    while(tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      [r.name, usd(r.fee), usd(r.net), usd(r.month), usd(r.year)].forEach(function(val){
+        var td=document.createElement("td");
+        td.textContent=val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+
+    var sorted=rows.slice().sort(function(a,b){return a.year-b.year;});
+    var best=sorted[0];
+    var worst=sorted[sorted.length-1];
+    var bestEl=document.getElementById("best");
+    while(bestEl.firstChild) bestEl.removeChild(bestEl.firstChild);
+    var strong=document.createElement("strong");
+    strong.textContent="Lowest annual processing cost: ";
+    bestEl.appendChild(strong);
+    bestEl.appendChild(document.createTextNode(best.name+" at "+usd(best.year)+" per year."));
     document.getElementById("diff").textContent="Yearly gap between "+worst.name+" and "+best.name+": "+usd(worst.year-best.year)+". Payout fees are not included.";
+
+    var lsRow=rows[0];
+    var alts=rows.slice(1).sort(function(a,b){return a.year-b.year;});
+    var bestAlt=alts[0];
+    var lsExtraYear=Math.max(0, lsRow.year-bestAlt.year);
+    var headEl=document.getElementById("ls-action-headline");
+    var subEl=document.getElementById("ls-action-sub");
+    if(lsExtraYear>=1){
+      var paybackDays=Math.max(1, Math.round(29/(lsExtraYear/365)));
+      headEl.textContent="At your current volume, staying on Lemon Squeezy costs you ~"+usdWhole(lsExtraYear)+"/year more than "+bestAlt.name+" — and Lemon Squeezy shuts down March 31, 2027.";
+      subEl.textContent="Stop the fee leak with the $29 Migration Pro Kit (pays for itself in ~"+paybackDays+" days of saved fees) or book a 48h done-for-you migration PR.";
+    } else {
+      headEl.textContent="Your annual Lemon Squeezy processing cost is ~"+usdWhole(lsRow.year)+"/year — and Lemon Squeezy shuts down March 31, 2027 with no extensions.";
+      subEl.textContent="Lowest-cost alternative for your mix is "+bestAlt.name+" ("+usdWhole(bestAlt.year)+"/year). Migrate checkout, webhooks, and legacy license keys cleanly with the $29 Migration Pro Kit.";
+    }
   }
   ["price","orders","intl","paypal","sub"].forEach(function(id){
     var el=document.getElementById(id); el.addEventListener("input",calc); el.addEventListener("change",calc);

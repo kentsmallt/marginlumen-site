@@ -98,6 +98,16 @@ table.sample-table th{background:#eef2ff}
 .flag-warn{color:#92400e;font-weight:600}
 .migrate-note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:18px 22px;margin-top:22px}
 .migrate-note p{margin:6px 0 0;color:#7c2d12}
+
+/* Wave-6 CRO Sample Deliverable & Zero-Risk Callout */
+.zero-risk{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;line-height:1.5}
+.zero-risk strong{color:#064e3b}
+.sample-featured{grid-column:1 / -1;border:1.5px solid var(--brand);background:#fff}
+.sample-badge{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af;margin-bottom:8px}
+.sample-details{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#f8fafc}
+.sample-details summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.sample-details pre{margin:10px 0 0;background:#0b1220;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45}
+.sample-downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 </style>
 <script type="application/ld+json">
 {
@@ -201,7 +211,7 @@ table.sample-table th{background:#eef2ff}
         {
           "@type": "Question",
           "name": "When do I pay?",
-          "acceptedAnswer": { "@type": "Answer", "text": "For the $79 n8n package and the $99 lead audit, you can pay by card on Gumroad right away and download the intake ZIP immediately, or email us first for a free scope check. The $149 Shopify, $79 Express and AEO/GEO packages are booked by email: send the intake details, and we reply with the confirmed scope, delivery time and payment link before anything is charged. If a prepaid job turns out to be outside the package scope, you get a full refund." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The $79 n8n fix, $99 lead audit, and $149 Shopify True Net Margin Snapshot all have instant card checkout on Gumroad — your intake pack downloads immediately after payment, and we confirm scope by email before the 24-48h clock starts. Prefer to ask first? Request a free 1-store / 1-SKU pre-check before paying. The $79 Express audit and AEO/GEO packages are booked by email. 100% refund if we miss the delivery window, if a job is outside scope, or if a paid margin audit finds zero actionable margin leaks." }
         },
         {
           "@type": "Question",
@@ -256,16 +266,17 @@ table.sample-table th{background:#eef2ff}
   <div class="hero">
     <div class="wrap">
       <h1>Fixed-price fixes and audits, delivered in 24–48 hours.</h1>
-      <p class="lead">Four clearly scoped services for automation builders, outbound teams, Shopify sellers and businesses that want to show up in AI search. AI-assisted and checked by a person before delivery. One flat price per package. The $79 n8n and $99 lead-audit packages have direct card checkout; every package can start with a free scope check by email.</p>
+      <p class="lead">Fixed-price, Zero-OAuth audits and workflow fixes delivered in 24–48 hours by Kent Chiang (@0xnut6). Instant card checkout on Gumroad for the <strong>$149 Shopify Zero-OAuth CSV Margin Audit</strong>, <strong>$79 n8n fix</strong>, and <strong>$99 lead DNS audit</strong> — with an optional free 1-store / 1-SKU pre-check before you pay.</p>
       <div class="btns">
-        <a class="btn primary" href="#packages">See the packages</a>
-        <a class="btn" href="#how-to-book">How booking works</a>
+        <a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Pay &amp; Start $149 Zero-OAuth Audit →</a>
+        <a class="btn" href="#sample-report">Preview sample report</a>
+        <a class="btn" href="#packages">See all packages</a>
       </div>
       <div class="trust">
         <span>Fixed price, no hourly billing</span>
-        <span>Card checkout for $79 n8n &amp; $99 lead audit</span>
+        <span>Instant Gumroad card checkout ($149 Shopify · $99 Lead · $79 n8n)</span>
         <span>100% money-back if we miss the 24–48h window</span>
-        <span>No passwords or store logins needed</span>
+        <span>Zero-OAuth / CSV-Only — no store login or permanent app tokens</span>
         <span>Built by Kent Chiang · <a href="https://x.com/0xnut6" rel="noopener">@0xnut6</a></span>
       </div>
     </div>
@@ -274,12 +285,12 @@ table.sample-table th{background:#eef2ff}
   <section id="who">
     <div class="wrap">
       <div class="who">
-        <h2>Who does the work</h2>
+        <h2>Built &amp; delivered personally by Kent Chiang (@0xnut6)</h2>
         <p>Every order is handled by <strong>Kent Chiang · <a href="https://x.com/0xnut6" rel="noopener">@0xnut6</a> · <a href="https://github.com/kentsmallt" rel="noopener">github.com/kentsmallt</a></strong>, the independent developer behind MarginLumen. The free calculators are open source at <a href="https://github.com/kentsmallt/ai-creator-tools" rel="noopener">github.com/kentsmallt/ai-creator-tools</a>, and the same checks behind the lead and Shopify audits run as public <a href="https://apify.com/0xnut6" rel="noopener">Apify Actors</a>.</p>
       </div>
       <div class="migrate-note" id="lemon-squeezy">
         <strong>Still selling on Lemon Squeezy?</strong>
-        <p>Lemon Squeezy stops processing payments on March 31, 2027. Fixed-price migration packages from $299 move checkout, webhooks, subscriptions and license-key checks to Paddle, Dodo Payments or Creem. <a href="/migrate/lemon-squeezy/">See the Lemon Squeezy migration packages →</a></p>
+        <p>Lemon Squeezy stops processing payments on March 31, 2027. Grab the $29 self-serve Migration Pro Kit or fixed-price migration PRs from $299 to move checkout, webhooks, subscriptions and license-key checks to Paddle, Dodo Payments or Creem. <a href="/migrate/lemon-squeezy/">See the Lemon Squeezy migration packages →</a></p>
       </div>
     </div>
   </section>
@@ -320,7 +331,7 @@ table.sample-table th{background:#eef2ff}
             <div class="fallback">
               <span>Card checkout on Gumroad. Your intake ZIP (checklist, secret-redaction guide, delivery terms) downloads right after payment.</span>
               <!--email_off-->
-              <span>Prefer a free scope check first? <a href="mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup&amp;body=Service%3A%20%2479%20%E2%80%94%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup%20%2824h%29%0A%0A1.%20Fix%20an%20existing%20workflow%2C%20or%20build%20a%20new%20one%3F%0A2.%20Apps%20involved%20%28up%20to%202%29%3A%0A3.%20What%20should%20happen%20%28expected%20result%29%3A%0A4.%20Error%20message%2C%20if%20it%20is%20a%20fix%20%28hide%20tokens%29%3A%0A5.%20Workflow%20export%20attached%3F%20%28yes%2Fno%20%E2%80%94%20please%20remove%20secrets%29%0A6.%20Sample%20input%3A%0A7.%20Walkthrough%20preference%3A%20written%20%2F%20Loom%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Email us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <span>Prefer a free scope check first? <a href="mailto:support@marginlumen.com?subject=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup&amp;body=Service%3A%20%2479%20%E2%80%94%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup%20%2824h%29%0A%0A1.%20Fix%20an%20existing%20workflow%2C%20or%20build%20a%20new%20one%3F%0A2.%20Apps%20involved%20%28up%20to%202%29%3A%0A3.%20What%20should%20happen%20%28expected%20result%29%3A%0A4.%20Error%20message%2C%20if%20it%20is%20a%20fix%20%28hide%20tokens%29%3A%0A5.%20Workflow%20export%20attached%3F%20%28yes%2Fno%20%E2%80%94%20please%20remove%20secrets%29%0A6.%20Sample%20input%3A%0A7.%20Walkthrough%20preference%3A%20written%20%2F%20Loom%0A%0AI%20am%20requesting%20a%20free%20pre-check%20before%20checking%20out.">Email us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%2479%20n8n%20Workflow%20Fix%20or%202-App%20Automation%20Setup" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
               <!--/email_off-->
             </div>
           </div>
@@ -354,7 +365,7 @@ table.sample-table th{background:#eef2ff}
             <div class="fallback">
               <span>Card checkout on Gumroad. Your intake ZIP (START_HERE, CSV template, scoring legend, delivery terms) downloads right after payment.</span>
               <!--email_off-->
-              <span>Prefer a free scope check first? <a href="mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit&amp;body=Service%3A%20%2499%20%E2%80%94%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit%20%2824h%29%0A%0A1.%20Approximate%20number%20of%20rows%20%28up%20to%201%2C000%29%3A%0A2.%20File%20format%20%28CSV%20%2F%20XLSX%20%2F%20Google%20Sheet%29%3A%0A3.%20Columns%20to%20keep%20in%20the%20output%3A%0A4.%20Anything%20specific%20you%20want%20flagged%3A%0A%0APlease%20attach%20the%20list%20after%20we%20confirm%20scope.%20I%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Email us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <span>Prefer a free scope check first? <a href="mailto:support@marginlumen.com?subject=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit&amp;body=Service%3A%20%2499%20%E2%80%94%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit%20%2824h%29%0A%0A1.%20Approximate%20number%20of%20rows%20%28up%20to%201%2C000%29%3A%0A2.%20File%20format%20%28CSV%20%2F%20XLSX%20%2F%20Google%20Sheet%29%3A%0A3.%20Columns%20to%20keep%20in%20the%20output%3A%0A4.%20Anything%20specific%20you%20want%20flagged%3A%0A%0APlease%20attach%20the%20list%20after%20we%20confirm%20scope.%20I%20am%20requesting%20a%20free%20pre-check%20before%20checking%20out.">Email us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%2499%201%2C000-Lead%20Email%20DNS%2FMX%2FSPF%2FDMARC%20Hygiene%20%26%20Risk%20Audit" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
               <!--/email_off-->
             </div>
           </div>
@@ -365,11 +376,12 @@ table.sample-table th{background:#eef2ff}
           <span class="tag time">48h turnaround</span>
           <h3>Shopify True Net Margin + 3-Competitor Pricing Snapshot</h3>
           <p class="price">$149 <small>USD, fixed</small></p>
-          <p class="meta">One store plus up to 3 competitor stores.</p>
+          <p class="meta"><strong>Zero-OAuth</strong> — no permanent Shopify app permissions required; just export a CSV to uncover Q4 margin leaks. One store plus up to 3 competitor stores.</p>
           <div class="grow">
             <h4>What you get</h4>
             <ul>
-              <li>SKU-level true net margin model (price, COGS, fees, shipping, discounts, returns, ads)</li>
+              <li>Zero-OAuth CSV workflow (zero store login or permanent Shopify app tokens)</li>
+              <li>SKU-level true net margin &amp; break-even ROAS model (price, COGS, fees, shipping, discounts, returns, ads)</li>
               <li>3-competitor price and promotion benchmark (CSV)</li>
               <li>Actionable profit-leak report with prioritized fixes</li>
             </ul>
@@ -384,14 +396,15 @@ table.sample-table th{background:#eef2ff}
             </ul>
           </div>
           <div class="cta">
-            <a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Pay &amp; Start Now ($149)</a>
+            <a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Pay &amp; Start $149 Zero-OAuth Audit →</a>
+            <div class="zero-risk"><strong>Zero-risk guarantee:</strong> Free 1-store / 1-SKU pre-check before you pay — and if we miss the 48h delivery window or find zero actionable margin leaks in your paid audit, you get a <strong>100% full refund</strong>. <a href="#sample-report">Preview sample report ↓</a></div>
             <div class="fallback">
               <span>Card checkout on Gumroad. Your intake ZIP (START_HERE, store &amp; competitor intake, optional SKU margin sheet, delivery terms) downloads right after payment.</span>
               <!--email_off-->
-              <span>Prefer a free scope check first? <a href="mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot&amp;body=Service%3A%20%24149%20%E2%80%94%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot%20%2848h%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Competitor%20store%20URLs%20%28up%20to%203%29%3A%0A3.%20Number%20of%20SKUs%20to%20model%3A%0A4.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A5.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Email us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
+              <span>Prefer a free scope check first? <a href="mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot&amp;body=Service%3A%20%24149%20%E2%80%94%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot%20%2848h%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Competitor%20store%20URLs%20%28up%20to%203%29%3A%0A3.%20Number%20of%20SKUs%20to%20model%3A%0A4.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A5.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20am%20requesting%20a%20free%20pre-check%20before%20checking%20out.">Email us</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
               <!--/email_off-->
             </div>
-            <a class="btn" href="mailto:support@marginlumen.com?subject=%2479%20Shopify%20Express%20Single-Store%20Margin%20Audit&amp;body=Service%3A%20%2479%20%E2%80%94%20Shopify%20Express%20Single-Store%20Margin%20Audit%20%2848h%2C%20no%20competitor%20set%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Number%20of%20SKUs%20to%20model%3A%0A3.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A4.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">$79 Express: single-store margin audit</a>
+            <a class="btn" href="mailto:support@marginlumen.com?subject=%2479%20Shopify%20Express%20Single-Store%20Margin%20Audit&amp;body=Service%3A%20%2479%20%E2%80%94%20Shopify%20Express%20Single-Store%20Margin%20Audit%20%2848h%2C%20no%20competitor%20set%29%0A%0A1.%20Your%20store%20URL%3A%0A2.%20Number%20of%20SKUs%20to%20model%3A%0A3.%20Can%20you%20share%20COGS%2C%20shipping%20and%20ad%20cost%20per%20order%3F%20%28yes%2Fno%29%0A4.%20Main%20question%20you%20want%20answered%3A%0A%0AI%20am%20requesting%20a%20free%20pre-check%20before%20checking%20out.">$79 Express: single-store margin audit</a>
           </div>
           <p class="alt">DIY first? Try the free <a href="/tools/shopify-profit-margin-calculator/">Shopify profit margin calculator</a> or the <a href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=marginlumen&amp;utm_medium=services&amp;utm_campaign=shopify-margin" rel="noopener">E-Commerce Profit &amp; CRO Command Kit ($19)</a>.</p>
         </article>
@@ -421,8 +434,8 @@ table.sample-table th{background:#eef2ff}
             </ul>
           </div>
           <div class="cta">
-            <a class="btn primary" href="mailto:support@marginlumen.com?subject=%24149%20AEO%2FGEO%20AI-Search%20Visibility%20Audit&amp;body=Service%3A%20%24149%20%E2%80%94%20AEO%2FGEO%20AI-Search%20Visibility%20Audit%20%2824h%29%0A%0A1.%20Your%20website%20URL%3A%0A2.%20Competitor%20URLs%20%28up%20to%203%2C%20optional%29%3A%0A3.%20Questions%20you%20want%20to%20be%20recommended%20for%20%28optional%29%3A%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">Book the $149 AI-search audit</a>
-            <a class="btn" href="mailto:support@marginlumen.com?subject=%24499%2024h%20AEO%2FGEO%20Technical%20Fix%20PR&amp;body=Service%3A%20%24499%20%E2%80%94%2024h%20AEO%2FGEO%20Technical%20Fix%20PR%0A%0A1.%20Your%20website%20URL%3A%0A2.%20Where%20the%20code%20lives%20%28GitHub%20repo%2C%20CMS%2C%20site%20builder%29%3A%0A3.%20Already%20have%20the%20%24149%20audit%3F%20%28yes%2Fno%29%0A%0AI%20understand%20I%20pay%20only%20after%20scope%20confirmation.">$499 option: 24h technical fix PR</a>
+            <a class="btn primary" href="mailto:support@marginlumen.com?subject=%24149%20AEO%2FGEO%20AI-Search%20Visibility%20Audit&amp;body=Service%3A%20%24149%20%E2%80%94%20AEO%2FGEO%20AI-Search%20Visibility%20Audit%20%2824h%29%0A%0A1.%20Your%20website%20URL%3A%0A2.%20Competitor%20URLs%20%28up%20to%203%2C%20optional%29%3A%0A3.%20Questions%20you%20want%20to%20be%20recommended%20for%20%28optional%29%3A%0A%0AI%20am%20requesting%20a%20free%20pre-check%20before%20checking%20out.">Book the $149 AI-search audit</a>
+            <a class="btn" href="mailto:support@marginlumen.com?subject=%24499%2024h%20AEO%2FGEO%20Technical%20Fix%20PR&amp;body=Service%3A%20%24499%20%E2%80%94%2024h%20AEO%2FGEO%20Technical%20Fix%20PR%0A%0A1.%20Your%20website%20URL%3A%0A2.%20Where%20the%20code%20lives%20%28GitHub%20repo%2C%20CMS%2C%20site%20builder%29%3A%0A3.%20Already%20have%20the%20%24149%20audit%3F%20%28yes%2Fno%29%0A%0AI%20am%20requesting%20a%20free%20pre-check%20before%20checking%20out.">$499 option: 24h technical fix PR</a>
             <div class="fallback">
               <!--email_off-->
               <span>No email app? <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=%24149%20AEO%2FGEO%20AI-Search%20Visibility%20Audit" target="_blank" rel="noopener">Open in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">Copy support@marginlumen.com</button></span>
@@ -442,23 +455,79 @@ table.sample-table th{background:#eef2ff}
       <h2>See exactly what you get</h2>
       <p class="sub">Sample deliverables with made-up data, showing the format of each delivery. Your files use your own store, list or website.</p>
       <div class="samples">
-        <article class="sample">
-          <h3>$149 Shopify snapshot — profit-leak report (excerpt)</h3>
+        <article class="sample sample-featured" id="sample-report">
+          <span class="sample-badge">Anonymized Illustrative Sample Structure · $149 Shopify True Net Margin Audit</span>
+          <h3>$149 Shopify Zero-OAuth Margin Snapshot — Executive Summary &amp; Deliverable Preview</h3>
+          <p class="alt">This anonymized illustrative sample shows the exact columns, formulas, and ranked fixes you receive within 48 hours for your own store (no fake client names; your delivery uses your own exported CSV &amp; 3 chosen competitors).</p>
           <div class="tablewrap"><table class="sample-table">
-            <thead><tr><th>SKU</th><th>Price</th><th>Net / order</th><th>Margin</th><th>Flag</th></tr></thead>
+            <thead>
+              <tr>
+                <th>SKU / Tier</th>
+                <th>Gross Margin</th>
+                <th>True Net Margin</th>
+                <th>Break-Even ROAS</th>
+                <th>Concrete Leak Found</th>
+                <th>Exact Fix</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>TEE-BLK-M</td><td>$29.00</td><td>$4.10</td><td>14.1%</td><td>OK</td></tr>
-              <tr><td>HOOD-GRY-L</td><td>$59.00</td><td>$3.20</td><td>5.4%</td><td class="flag-warn">Priced below competitors</td></tr>
-              <tr><td>CAP-NVY</td><td>$22.00</td><td>-$1.80</td><td>-8.2%</td><td class="flag-bad">Loses money after shipping</td></tr>
+              <tr>
+                <td><strong>CAP-NVY-OS</strong><br><small>Entry ($22)</small></td>
+                <td>69.1%</td>
+                <td class="flag-bad">-8.2% (-$1.80/order)</td>
+                <td class="flag-bad">N/A (negative)</td>
+                <td>Loses money on solo orders after $5.50 seller shipping, 5% returns &amp; ad spend</td>
+                <td>Reprice to $26 (competitor median) or restrict to cart add-on above $55</td>
+              </tr>
+              <tr>
+                <td><strong>HOOD-GRY-L</strong><br><small>Core ($59)</small></td>
+                <td>66.9%</td>
+                <td class="flag-warn">5.4% ($3.20/order)</td>
+                <td>2.38x</td>
+                <td>Priced $7 below 3-competitor median; 20% promo code turns order negative (-$8.60)</td>
+                <td>Test $64 base price (+$5/order) and cap sitewide promo codes at 10%</td>
+              </tr>
+              <tr>
+                <td><strong>TEE-BLK-M</strong><br><small>Staple ($32)</small></td>
+                <td>72.2%</td>
+                <td>14.2% ($4.55/order)</td>
+                <td>2.11x</td>
+                <td>38% of solo orders trigger subsidized free shipping at $35 threshold</td>
+                <td>Raise free-shipping threshold to $60 + introduce 2-pack bundle at $58</td>
+              </tr>
             </tbody>
           </table></div>
-          <p class="alt">Competitor median price (3 stores): tees $27.00 · hoodies $64.00</p>
-          <ol class="alt">
-            <li>CAP-NVY loses money after shipping.</li>
-            <li>Free-shipping threshold is too low.</li>
-            <li>HOOD-GRY-L is priced below competitors.</li>
-          </ol>
-          <p class="alt">Delivered as: margin sheet (CSV) · competitor benchmark (CSV) · profit-leak report (PDF)</p>
+          <p class="alt"><strong>Illustrative headline impact:</strong> 64.2% reported gross margin → 11.4% true net margin · ~$14,820/year recoverable margin leak identified across 3 actions.</p>
+          <div class="sample-downloads">
+            <a class="btn" href="/samples/sample-margin-audit.md" download>Download Sample Markdown (.md)</a>
+            <a class="btn" href="/samples/sample-margin-audit.json" download>Download Sample JSON (.json)</a>
+            <a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Order Your $149 Audit →</a>
+          </div>
+          <details class="sample-details">
+            <summary>Inspect raw JSON deliverable excerpt (04-audit-data.json)</summary>
+            <pre><code>{
+  "_notice": "Anonymized illustrative sample deliverable — $149 Shopify True Net Margin Audit",
+  "summary": {
+    "reported_gross_margin_pct": 64.2,
+    "true_net_margin_pct": 11.4,
+    "estimated_annual_recoverable_leak_usd": 14820.0,
+    "top_priority_fix": "Raise free-shipping threshold from $35 to $60 and reprice CAP-NVY (+$4)."
+  },
+  "skus": [
+    { "sku": "CAP-NVY-OS", "true_net_margin_pct": -8.2, "breakeven_roas": null, "exact_fix": "Raise to $26 or bundle-only" },
+    { "sku": "HOOD-GRY-L", "true_net_margin_pct": 5.4, "breakeven_roas": 2.38, "exact_fix": "Reprice to $64; cap promos at 10%" }
+  ]
+}</code></pre>
+          </details>
+          <details class="sample-details">
+            <summary>Inspect raw Markdown report excerpt (03-profit-leak-report.md)</summary>
+            <pre><code># Shopify True Net Margin + 3-Competitor Snapshot (Illustrative Sample)
+- Headline: 64.2% gross margin -> 11.4% true net margin after shipping, fees, returns &amp; ads.
+- Top 3 Ranked Profit Leaks:
+  1. Stop negative-margin solo accessory (CAP-NVY-OS) -> saves ~$2,160/yr
+  2. Close $7 pricing gap on HOOD-GRY-L + cap promos at 10% -> recovers ~$7,800/yr
+  3. Move free-shipping threshold from $35 to $60 -> recovers ~$4,860/yr</code></pre>
+          </details>
         </article>
         <article class="sample">
           <h3>$99 lead audit — cleaned list (excerpt)</h3>
@@ -507,18 +576,17 @@ table.sample-table th{background:#eef2ff}
   <section id="how-to-book">
     <div class="wrap">
       <h2>How booking and payment work</h2>
-      <p class="sub">The $79 n8n package and the $99 lead audit have direct card checkout on Gumroad, and the intake ZIP downloads right after payment. Prefer a free scope check first? Email <a href="mailto:support@marginlumen.com">support@marginlumen.com</a>. The $149 Shopify snapshot, the $79 Express audit and the AEO/GEO packages are booked by email or invoice: their booking buttons open an email with a short scope template already filled in.</p>
+      <p class="sub">The <strong>$149 Shopify Margin Snapshot</strong>, the <strong>$79 n8n fix</strong>, and the <strong>$99 lead audit</strong> all have instant card checkout on Gumroad — your intake pack downloads right after payment, and we confirm scope by email before the 24–48h clock starts. Prefer to ask first? Email <a href="mailto:support@marginlumen.com">support@marginlumen.com</a> for a free 1-store / 1-SKU pre-check before paying. The $79 Express audit and AEO/GEO packages are booked by email.</p>
       <!--email_off-->
       <p>If your browser has no email app, <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@marginlumen.com&amp;su=MarginLumen%20service%20enquiry" target="_blank" rel="noopener">compose the email in Gmail</a> or <button type="button" class="copybtn" data-copy="support@marginlumen.com">copy support@marginlumen.com</button> and send it from any mail service.</p>
       <!--/email_off-->
       <ol class="steps">
-        <li><strong>Pay &amp; start, or email first</strong><span>For the $79 n8n and $99 lead packages, pay by card and download the intake ZIP. For any package, you can email the scope template first for a free scope check. Please do not send passwords, API tokens or card details.</span></li>
-        <li><strong>We confirm scope</strong><span>Reply to your Gumroad receipt or send the intake email. We reply with the confirmed scope, what we need from you and the delivery time, plus a payment link if you have not paid yet.</span></li>
-        <li><strong>Payment</strong><span>$79 n8n and $99 lead audit: card checkout on Gumroad, before or after the scope check. Other packages: pay by the payment link or invoice in our reply. If a prepaid job is outside the package scope, you get a full refund.</span></li>
-        <li><strong>Delivery in 24–48h</strong><span>You receive the files and walkthrough by email, plus 1 revision on the n8n package.</span></li>
+        <li><strong>1. Instant Gumroad card checkout (or optional free pre-check)</strong><span>For the $149 Shopify Margin Snapshot, $79 n8n fix, and $99 lead audit, pay by card on Gumroad and download your intake pack immediately. Prefer to verify fit first? Email us for a free 1-store / 1-SKU pre-check before purchasing.</span></li>
+        <li><strong>2. Send your public URL + CSV (Zero-OAuth / CSV-Only)</strong><span>Reply to your Gumroad receipt with your store URL, up to 3 competitor URLs, and optional exported product/order CSV. Zero-OAuth: never share passwords, store logins, permanent Shopify app permissions, or API secrets.</span></li>
+        <li><strong>3. Scope confirmation &amp; 24–48h delivery</strong><span>We confirm scope by email before the 24–48h turnaround clock starts and deliver your finished CSV, PDF/Markdown report, and JSON files. If a prepaid job is outside scope, we miss the 24–48h window, or a paid margin audit finds zero actionable leaks, you get a 100% full refund via Gumroad.</span></li>
       </ol>
       <div class="guarantee">
-        <strong>100% money-back if we miss the 24–48h delivery window, and a full refund if a prepaid job is outside the package scope.</strong>
+        <strong>Zero-Risk Guarantee: 100% money-back if we miss the 24–48h delivery window, if a prepaid job is outside scope, or if a paid margin audit finds zero actionable margin leaks.</strong>
         <p>The delivery window starts once the scope is confirmed, payment is received and we have the inputs listed for your package. If the job turns out to be outside the package scope, we tell you before starting and you owe nothing.</p>
       </div>
       <p class="note">Already bought a MarginLumen kit? Service payments are separate from kit purchases. Refund questions: <a href="/refund/">Refund Policy</a> or <a href="/contact/">Contact</a>.</p>
@@ -531,7 +599,7 @@ table.sample-table th{background:#eef2ff}
       <div class="faq-list">
         <div class="faq-item">
           <h3>When do I pay?</h3>
-          <p>For the $79 n8n package and the $99 lead audit, you can pay by card on Gumroad right away and download the intake ZIP immediately, or email us first for a free scope check. The $149 Shopify, $79 Express and AEO/GEO packages are booked by email: send the intake details, and we reply with the confirmed scope, delivery time and payment link before anything is charged. If a prepaid job turns out to be outside the package scope, you get a full refund.</p>
+          <p>The <strong>$149 Shopify Margin Snapshot</strong>, <strong>$79 n8n fix</strong>, and <strong>$99 lead audit</strong> all offer instant card checkout on Gumroad — your intake pack downloads immediately after payment, and we confirm scope by email before the 24–48h clock starts. Prefer to ask first? Request a free 1-store / 1-SKU pre-check before paying. The $79 Express audit and AEO/GEO packages are booked by email. If a prepaid job is outside scope, we miss the 24–48h window, or a paid margin audit finds zero actionable leaks, you get a 100% full refund.</p>
         </div>
         <div class="faq-item">
           <h3>What if you miss the delivery window?</h3>

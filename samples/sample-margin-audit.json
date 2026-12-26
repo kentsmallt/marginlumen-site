@@ -1,0 +1,61 @@
+{
+  "_notice": "Anonymized illustrative sample deliverable showing the exact schema delivered for a $149 Shopify True Net Margin + 3-Competitor Snapshot. Replace with your own store data on order.",
+  "report_type": "shopify_true_net_margin_audit",
+  "version": "2026-12",
+  "delivered_by": "Kent Chiang (@0xnut6) — MarginLumen",
+  "store_profile": {
+    "store_label": "Anonymized DTC Apparel Store (Illustrative)",
+    "currency": "USD",
+    "monthly_orders_analyzed": 420,
+    "competitors_benchmarked": 3,
+    "effective_fee_rate_pct": 6.8
+  },
+  "summary": {
+    "gross_monthly_revenue_usd": 19740,
+    "reported_gross_margin_pct": 64.2,
+    "true_net_margin_pct": 11.4,
+    "estimated_annual_recoverable_leak_usd": 14820,
+    "top_priority_fix": "Raise free-shipping threshold from $35 to $60 and reprice CAP-NVY (+$4) to eliminate -$1.80/order bleed."
+  },
+  "skus": [
+    {
+      "sku": "CAP-NVY-OS",
+      "tier": "Entry accessory",
+      "price_usd": 22,
+      "cogs_usd": 6.8,
+      "gross_margin_pct": 69.1,
+      "true_net_per_order_usd": -1.8,
+      "true_net_margin_pct": -8.2,
+      "breakeven_roas": null,
+      "competitor_median_usd": 26,
+      "leak_found": "Negative net margin after $5.50 seller shipping + 5% returns + 3.0x ROAS ad spend",
+      "exact_fix": "Raise price to $26 (matches competitor median) or bundle-only above $55 cart"
+    },
+    {
+      "sku": "HOOD-GRY-L",
+      "tier": "Core hero",
+      "price_usd": 59,
+      "cogs_usd": 19.5,
+      "gross_margin_pct": 66.9,
+      "true_net_per_order_usd": 3.2,
+      "true_net_margin_pct": 5.4,
+      "breakeven_roas": 2.38,
+      "competitor_median_usd": 66,
+      "leak_found": "Underpriced $7 below 3-competitor median; 20% promo code wipes out profit (-$8.60/order)",
+      "exact_fix": "Test $64 base price (+$5/order) and cap sitewide discount codes at 10%"
+    },
+    {
+      "sku": "TEE-BLK-M",
+      "tier": "High-volume staple",
+      "price_usd": 32,
+      "cogs_usd": 8.9,
+      "gross_margin_pct": 72.2,
+      "true_net_per_order_usd": 4.55,
+      "true_net_margin_pct": 14.2,
+      "breakeven_roas": 2.11,
+      "competitor_median_usd": 30,
+      "leak_found": "Healthy unit margin, but 38% of single-item orders trigger subsidized shipping",
+      "exact_fix": "Add 2-pack bundle at $58 to lift AOV and cut shipping cost share by 45%"
+    }
+  ]
+}

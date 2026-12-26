@@ -189,6 +189,38 @@
         "name": "All-Access AI DevSecOps Pro Bundle",
         "price_usd": 79,
         "url": "https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle"
+      },
+      {
+        "id": "lemon-squeezy-migration-pro-29",
+        "name": "Lemon Squeezy Migration Pro Kit",
+        "price_usd": 29,
+        "url": "https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29"
+      },
+      {
+        "id": "marginlumen-shopify-profit-audit-149",
+        "name": "Shopify True Net Margin + 3-Competitor Pricing Snapshot (Zero-OAuth CSV Audit)",
+        "price_usd": 149,
+        "url": "https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149"
+      }
+    ],
+    "free_calculators": [
+      {
+        "id": "lemon-squeezy-vs-paddle-vs-dodo-fee-calculator",
+        "name": "Lemon Squeezy vs Paddle vs Dodo Payments Fee Calculator (2026)",
+        "url": "https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/",
+        "price_usd": 0
+      },
+      {
+        "id": "shopify-net-profit-fee-calculator",
+        "name": "Shopify Net Profit & Fee Calculator",
+        "url": "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/",
+        "price_usd": 0
+      },
+      {
+        "id": "tariff-calculator",
+        "name": "Cross-Border Tariff & Landed Cost Calculator",
+        "url": "https://marginlumen.com/tariff-calculator/",
+        "price_usd": 0
       }
     ]
   },
@@ -309,8 +341,8 @@
     "url": "https://marginlumen.com/services/",
     "currency": "USD",
     "pricing_model": "fixed_price_per_package",
-    "payment_terms": "The USD 79 n8n package and USD 99 lead audit offer direct card checkout on Gumroad (intake ZIP downloads immediately after payment); a free scope check by email to support@marginlumen.com is available for every package. Other packages: booked by email, payment link or invoice after scope confirmation. 100% money-back if the 24-48h delivery window is missed; full refund if a prepaid job is outside the package scope.",
-    "intake": "USD 79 n8n: https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79 . USD 99 lead audit: https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99 . Or email support@marginlumen.com with the package scope for a free scope check.",
+    "payment_terms": "The USD 79 n8n package, USD 99 lead audit, and USD 149 Shopify True Net Margin Snapshot offer direct card checkout on Gumroad (intake ZIP downloads immediately after payment); an optional free 1-store / 1-SKU pre-check by email to support@marginlumen.com is available for every package before paying. The USD 79 Express audit, AEO/GEO packages, and USD 299-799 migration PRs are booked by email after scope confirmation. 100% money-back if the 24-48h delivery window is missed, if a prepaid job is outside scope, or if a paid margin audit finds zero actionable margin leaks.",
+    "intake": "USD 149 Shopify Margin Audit: https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149 . USD 29 Lemon Squeezy Migration Pro Kit: https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29 . USD 79 n8n: https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79 . USD 99 lead audit: https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99 . Or email support@marginlumen.com for a free pre-check before paying.",
     "packages": [
       {
         "id": "svc-n8n-fix",
@@ -351,7 +383,11 @@
           "3-competitor price/promotion benchmark CSV",
           "actionable profit-leak report"
         ],
-        "intake_mailto": "mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot"
+        "intake_mailto": "mailto:support@marginlumen.com?subject=%24149%20Shopify%20True%20Net%20Margin%20%2B%203-Competitor%20Pricing%20Snapshot",
+        "checkout_url": "https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149",
+        "booking_mode": "instant_card_checkout",
+        "positioning": "Zero-OAuth — no permanent Shopify app permissions required; export a CSV to uncover Q4 margin leaks.",
+        "sample_deliverable_json": "https://marginlumen.com/samples/sample-margin-audit.json"
       },
       {
         "id": "svc-shopify-express-margin",
@@ -426,10 +462,36 @@
           "tests for valid, expired, disabled and unknown keys"
         ],
         "intake_mailto": "mailto:support@marginlumen.com?subject=Lemon%20Squeezy%20migration"
+      },
+      {
+        "id": "kit-lemon-squeezy-migration-pro-29",
+        "name": "Lemon Squeezy Migration Pro Kit (Self-Serve ZIP)",
+        "url": "https://marginlumen.com/migrate/lemon-squeezy/",
+        "price_usd": 29,
+        "booking_mode": "instant_card_checkout",
+        "checkout_url": "https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29",
+        "deliverables": [
+          "repo scanner for Lemon Squeezy API/webhook references",
+          "Paddle, Dodo Payments and Creem webhook normalizers",
+          "SQLite dual-track legacy license-key bridge",
+          "cutover runbook ahead of the 2027-03-31 Lemon Squeezy shutdown"
+        ]
       }
     ]
   },
   "pages": [
+    {
+      "url": "https://marginlumen.com/samples/sample-margin-audit.json",
+      "name": "Anonymized Sample Shopify Margin Audit Deliverable (JSON)"
+    },
+    {
+      "url": "https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/",
+      "name": "Lemon Squeezy vs Paddle vs Dodo Payments Fee Calculator (2026)"
+    },
+    {
+      "url": "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/",
+      "name": "Shopify Net Profit & Fee Calculator"
+    },
     {
       "url": "https://marginlumen.com/services/",
       "name": "Fixed-price done-for-you services"

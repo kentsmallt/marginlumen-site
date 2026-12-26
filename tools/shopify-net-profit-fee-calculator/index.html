@@ -106,6 +106,14 @@ table{display:table}
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
 .result{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--card2)}
 .result .price{display:block;font-size:1.6rem;font-weight:800}
+
+/* Wave-6 CRO Dynamic Action Box */
+.action-box{margin-top:16px;padding:16px 18px;border-radius:12px;border:1.5px solid var(--accent);background:linear-gradient(135deg,rgba(94,234,212,.12),rgba(129,140,248,.12))}
+.action-box-kicker{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.action-box-headline{font-size:1.02rem;font-weight:700;margin:0 0 8px;line-height:1.45;color:var(--text)}
+.action-box-sub{font-size:.88rem;color:var(--muted);margin:0 0 12px;line-height:1.5}
+.action-box-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.action-box-guarantee{font-size:.82rem;color:var(--muted);margin:10px 0 0;border-top:1px solid var(--border);padding-top:8px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["WebApplication", "SoftwareApplication"], "name": "Shopify Net Profit and Fee Calculator", "url": "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/", "description": "Calculate Shopify true net profit per order and per month after plan fees, payment fees, currency conversion, apps, returns and ad ROAS, plus break-even ROAS and discount sensitivity.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "MarginLumen", "url": "https://marginlumen.com/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is Shopify net profit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly kept revenue is orders times price plus shipping charged, after the return rate. The calculator subtracts product cost, seller shipping cost, payment processing, any third-party provider fee, currency conversion fee, the Shopify subscription, app fees and ad spend. Returned orders are assumed not to be restocked, and payment fees on refunded orders are assumed not to be recovered."}}, {"@type": "Question", "name": "Which Shopify fees were verified on 2026-12-26?", "acceptedAnswer": {"@type": "Answer", "text": "The pricing page showed Basic at NT$690 per month billed yearly or NT$799 monthly, Grow at NT$1,850 or NT$1,999, and Advanced at NT$11,500 or NT$12,900. Third-party payment provider fees were 2% on Basic, 1% on Grow and 0.6% on Advanced. A Shopify Payments card rate and a currency conversion fee were not shown, so those fields should be copied from your bill."}}, {"@type": "Question", "name": "What is break-even ROAS?", "acceptedAnswer": {"@type": "Answer", "text": "Break-even ROAS is gross revenue divided by profit before ad spend, when that profit is positive. Ad spend is modeled as gross revenue divided by the ROAS you enter."}}, {"@type": "Question", "name": "Does this page use an affiliate link?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Systeme.io link is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you."}}]}]}</script>
 </head>
@@ -156,6 +164,16 @@ table{display:table}
 <tbody id="sens"></tbody>
 </table>
 </div>
+<div class="action-box" id="calc-action-box" aria-live="polite">
+  <p class="action-box-kicker">Your live margin leak &amp; audit payback</p>
+  <p class="action-box-headline" id="shop-action-headline">Calculating your annual fee &amp; discount exposure…</p>
+  <p class="action-box-sub" id="shop-action-sub"></p>
+  <div class="action-box-btns">
+    <a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener noreferrer">Pay &amp; Start $149 Zero-OAuth Audit →</a>
+    <a class="btn" href="/services/#sample-report">Preview sample report</a>
+  </div>
+  <p class="action-box-guarantee">Zero-OAuth — no permanent Shopify app permissions required; just export a CSV. Free 1-store / 1-SKU pre-check before you pay, and 100% refund if we miss 48h or find zero actionable margin leaks.</p>
+</div>
 </section>
 </div>
 
@@ -174,17 +192,14 @@ table{display:table}
 <p class="small">Source: <a href="https://www.shopify.com/pricing" rel="noopener noreferrer">shopify.com/pricing</a>. Shopify Payments card processing and currency conversion rates were not shown on that page or on <a href="https://www.shopify.com/payments" rel="noopener noreferrer">shopify.com/payments</a> on 2026-12-26.</p>
 
 <section class="cta">
-<h2>Want the margin checked for you?</h2>
-<p>Affiliate disclosure: the Systeme.io button is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p>
+<h2>Uncover your Q4 SKU margin leaks in 48 hours — Zero-OAuth</h2>
+<p>No permanent Shopify app permissions or store login required. Export a product/order CSV and get a SKU-by-SKU true net margin model, a 3-competitor pricing benchmark, and a ranked profit-leak action plan delivered in 48 hours for <strong>$149 fixed</strong>.</p>
 <p class="row">
-<a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener noreferrer">Pay &amp; Start $149 Shopify Margin Snapshot</a>
-<a class="btn" href="/services/#shopify-margin">Free scope check first</a>
-<a class="btn" href="https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79" rel="noopener noreferrer">$79 n8n fix on Gumroad</a>
-<a class="btn" href="https://nutty230.gumroad.com/l/secretsweep-ci-kit" rel="noopener noreferrer">$29 SecretSweep CI Kit</a>
-<a class="btn" href="/tools/shopify-profit-margin-calculator/">Shopify profit margin calculator</a>
-<a class="btn" href="https://systeme.io/?sa=sa028955283318883b9a89ff2f73705fdb0f258a6f" rel="sponsored noopener noreferrer" target="_blank">Systeme.io affiliate link</a>
+<a class="btn primary" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener noreferrer">Pay &amp; Start $149 Zero-OAuth Audit →</a>
+<a class="btn" href="/services/#sample-report">Preview sample report</a>
+<a class="btn" href="/services/#shopify-margin">Request a free 1-SKU pre-check first</a>
 </p>
-<p class="small">The $149 Shopify package is booked by email from the services page. It does not have a published Gumroad checkout yet. SecretSweep CI Kit is a $29 digital kit.</p>
+<p class="small">Pay $149 by card on Gumroad. You download a short intake pack right after payment, and we confirm scope by email before the 48h clock starts. Prefer to ask first? Request a free 1-store / 1-SKU pre-check. 100% refund if we miss 48h or find zero actionable margin leaks.</p>
 </section>
 
 <h2>FAQ</h2>
@@ -192,7 +207,6 @@ table{display:table}
 <details open><summary>How is Shopify net profit calculated?</summary><p>Monthly kept revenue is orders times price plus shipping charged, after the return rate. The calculator subtracts product cost, seller shipping cost, payment processing, any third-party provider fee, currency conversion fee, the Shopify subscription, app fees and ad spend. Returned orders are assumed not to be restocked, and payment fees on refunded orders are assumed not to be recovered.</p></details>
 <details><summary>Which Shopify fees were verified?</summary><p>On 2026-12-26 the pricing page showed Basic at NT$690 per month billed yearly or NT$799 monthly, Grow at NT$1,850 or NT$1,999, and Advanced at NT$11,500 or NT$12,900. Third-party provider fees were 2%, 1% and 0.6%. Card processing and currency conversion rates were not shown, so enter them from your bill.</p></details>
 <details><summary>What is break-even ROAS?</summary><p>Break-even ROAS is gross revenue divided by profit before ad spend, when that profit is positive. Ad spend is modeled as gross revenue divided by the ROAS you enter.</p></details>
-<details><summary>Does this page use an affiliate link?</summary><p>Yes. The Systeme.io link is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p></details>
 </div>
 
 <script>
@@ -205,6 +219,7 @@ table{display:table}
   function raw(id){var v=document.getElementById(id).value; if(v==="") return null; var x=parseFloat(v); return isFinite(x)?x:null;}
   function n(id){var x=raw(id); return x!==null&&x>0?x:0;}
   function usd(x){return (x<0?"-$":"$")+Math.abs(x).toFixed(2);}
+  function usdWhole(x){return (x<0?"-$":"$")+Math.round(Math.abs(x)).toLocaleString("en-US");}
   function model(discount){
     var price=n("price")*(1-discount);
     var shipIn=n("shipIn");
@@ -238,6 +253,7 @@ table{display:table}
   }
   function calc(){
     var m=model(0);
+    var m10=model(0.1);
     document.getElementById("per").textContent=usd(m.per);
     document.getElementById("month").textContent=usd(m.month);
     document.getElementById("eff").textContent=m.gross>0?(m.fees/m.gross*100).toFixed(1)+"%":"—";
@@ -248,12 +264,35 @@ table{display:table}
     if(m.missing) note+=" Card processing is treated as 0 until you enter both the percent and the fixed fee.";
     document.getElementById("status").textContent=note;
     document.getElementById("month-note").textContent=m.missing?"Incomplete until processing fees and the exchange rate are entered.":"Includes subscription, apps, returns and ads.";
-    var html="";
+
+    var sens=document.getElementById("sens");
+    while(sens.firstChild) sens.removeChild(sens.firstChild);
     [0,0.1,0.2,0.3].forEach(function(d){
       var x=model(d);
-      html+="<tr><td>"+Math.round(d*100)+"%</td><td>"+usd(x.price)+"</td><td>"+usd(x.month)+"</td><td>"+usd(x.per)+"</td></tr>";
+      var tr=document.createElement("tr");
+      [Math.round(d*100)+"%", usd(x.price), usd(x.month), usd(x.per)].forEach(function(val){
+        var td=document.createElement("td");
+        td.textContent=val;
+        tr.appendChild(td);
+      });
+      sens.appendChild(tr);
     });
-    document.getElementById("sens").innerHTML=html;
+
+    var annualDiscountSwing=Math.max(0, (m.month-m10.month)*12);
+    var annualFees=Math.max(0, m.fees*12);
+    var headEl=document.getElementById("shop-action-headline");
+    var subEl=document.getElementById("shop-action-sub");
+    if(m.month<0){
+      headEl.textContent="Warning: at these unit economics you lose ~"+usdWhole(Math.abs(m.month))+"/month ("+usdWhole(Math.abs(m.month*12))+"/year) before scaling.";
+      subEl.textContent="Pinpoint which SKUs, shipping thresholds, and promo codes are bleeding cash with a $149 Zero-OAuth Store Margin Audit (48h turnaround, CSV only).";
+    } else if(annualDiscountSwing>=1){
+      var paybackDays=Math.max(1, Math.round(149/(annualDiscountSwing/365)));
+      headEl.textContent="At your current volume, a 10% discount swing cuts profit by ~"+usdWhole(annualDiscountSwing)+"/year (on top of ~"+usdWhole(annualFees)+"/year in tracked fees & apps).";
+      subEl.textContent="Audit every SKU + benchmark 3 competitors in 48h with the $149 Zero-OAuth Margin Audit — pays for itself in ~"+paybackDays+" days of recovered margin.";
+    } else {
+      headEl.textContent="Audit every SKU in your catalog + benchmark 3 competitors in 48h for $149 fixed (Zero-OAuth CSV workflow).";
+      subEl.textContent="Enter your product price and monthly order volume above to calculate your exact annual discount and fee exposure.";
+    }
   }
   ["price","shipIn","cogs","shipOut","orders","plan","bill","fx","gateway","procPct","procFixed","fxFee","apps","returns","roas"].forEach(function(id){
     var el=document.getElementById(id); el.addEventListener("input",calc); el.addEventListener("change",calc);

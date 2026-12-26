@@ -149,8 +149,11 @@ async function finalizeJson(response, { path, method, opened }) {
       }
     }
     const existingIds = new Set(body.tools.map((t) => t && t.id));
+    for (const extra of EXTRA_CATALOG_TOOLS) {
+      if (!existingIds.has(extra.id)) { body.tools.push({ ...extra }); existingIds.add(extra.id); }
+    }
     for (const svc of DONE_FOR_YOU_SERVICES) {
-      if (!existingIds.has(svc.id)) body.tools.push({ ...svc });
+      if (!existingIds.has(svc.id)) { body.tools.push({ ...svc }); existingIds.add(svc.id); }
     }
     body.done_for_you_services = DONE_FOR_YOU_SERVICES.map((s) => ({ ...s }));
     body.counts = {
@@ -172,6 +175,42 @@ async function finalizeJson(response, { path, method, opened }) {
   body = scrubLegacyStrings(body);
   return new Response(JSON.stringify(body, null, 2), { status: response.status, headers });
 }
+
+const EXTRA_CATALOG_TOOLS = [
+  {
+    id: "calc-lemon-squeezy-vs-paddle-dodo",
+    name: "Lemon Squeezy vs Paddle vs Dodo Payments Fee Calculator",
+    channel: "free_web_calculator",
+    url: "https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/",
+    status: "live",
+    price_usd: 0,
+    pricing: "Free, 100% client-side",
+    description: "Compare Lemon Squeezy, Paddle, and Dodo Payments merchant-of-record fees per order, net payout, and annual fee gap ahead of the March 31, 2027 Lemon Squeezy shutdown.",
+  },
+  {
+    id: "calc-shopify-net-profit-fees",
+    name: "Shopify Net Profit & Fee Calculator",
+    channel: "free_web_calculator",
+    url: "https://marginlumen.com/tools/shopify-net-profit-fee-calculator/",
+    status: "live",
+    price_usd: 0,
+    pricing: "Free, 100% client-side",
+    description: "Calculate true Shopify net profit per order and per month after COGS, shipping, payment/FX fees, plan, apps, returns, ads, and discount sensitivity.",
+  },
+  {
+    id: "kit-lemon-squeezy-migration-pro-29",
+    name: "Lemon Squeezy Migration Pro Kit ($29)",
+    channel: "gumroad_digital_kit",
+    url: "https://marginlumen.com/migrate/lemon-squeezy/",
+    checkout_url: "https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29",
+    booking_mode: "instant_card_checkout",
+    status: "live",
+    price_usd: 29,
+    pricing: "$29 USD one-time digital kit on Gumroad",
+    refund_policy: "https://marginlumen.com/refund/",
+    description: "Self-serve Lemon Squeezy to Paddle / Dodo Payments / Creem migration kit with repo scanner, webhook normalizer, and dual-track license-key bridge.",
+  },
+];
 
 const DONE_FOR_YOU_SERVICES = [
   {
@@ -224,15 +263,15 @@ const DONE_FOR_YOU_SERVICES = [
     name: "Shopify True Net Margin + 3-Competitor Pricing Snapshot",
     channel: "done_for_you_service",
     url: "https://marginlumen.com/services/#shopify-margin",
-    checkout_url: null,
+    checkout_url: "https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149",
     contact_email: "support@marginlumen.com",
-    booking_mode: "email_scope_confirmation",
+    booking_mode: "instant_card_checkout",
     status: "live",
     price_usd: 149,
-    pricing: "$149 USD fixed (48h turnaround, email support@marginlumen.com)",
+    pricing: "$149 USD fixed (48h turnaround, instant card checkout on Gumroad)",
     turnaround_sla: "48h",
     refund_policy: "https://marginlumen.com/refund/",
-    description: "SKU-level true net margin model plus live 3-competitor pricing & app-stack benchmark.",
+    description: "Zero-OAuth — no permanent Shopify app permissions required; export a CSV to uncover Q4 margin leaks, SKU-level true net margin, and a 3-competitor pricing benchmark.",
   },
   {
     id: "svc-aeo-geo-audit-149",

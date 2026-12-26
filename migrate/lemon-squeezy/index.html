@@ -97,6 +97,17 @@ table.sample-table th{background:#eef2ff}
 .flag-warn{color:#92400e;font-weight:600}
 .migrate-note{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:18px 22px;margin-top:22px}
 .migrate-note p{margin:6px 0 0;color:#7c2d12}
+
+/* Wave-6 CRO Zero-Risk & Artifact Preview */
+.zero-risk{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14px;line-height:1.5}
+.zero-risk strong{color:#064e3b}
+.sample-details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#f8fafc}
+.sample-details summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.sample-details pre{margin:10px 0 0;background:#0b1020;color:#e5e7eb;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.45}
+
+html,body{overflow-x:clip}
+.grid>*,.card,.sample-details{min-width:0;max-width:100%}
+pre{max-width:100%;overflow-x:auto}
 </style>
 <script type="application/ld+json">
 {
@@ -257,8 +268,10 @@ table.sample-table th{background:#eef2ff}
       <div class="btns">
         <a class="btn primary" href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener">Get the $29 Self-Serve Pro Kit</a>
         <a class="btn" href="#packages">Done-for-you packages ($299–$799)</a>
-        <a class="btn" href="#timeline">How the migration runs</a>
+        <a class="btn" href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/">Calculate your fee savings (free)</a>
+        <a class="btn" href="/services/#sample-report">Preview sample deliverable</a>
       </div>
+      <div class="zero-risk"><strong>Zero-risk guarantee:</strong> Inspect our MIT open-source migration code on GitHub first, or request a free 1-repo scope pre-check before paying a dollar — 100% refund if we miss the 48h delivery window or if the job is outside scope.</div>
       <div class="trust">
         <span>Fixed price: $299 / $599 / $799</span>
         <span>Pay only after scope confirmation</span>
@@ -320,6 +333,24 @@ table.sample-table th{background:#eef2ff}
 +if (normalized.type === "billing.paid") {
 +  await activatePlan(normalized.customerEmail, normalized.subscriptionId);
 +}</code></pre>
+          <details class="sample-details">
+            <summary>Inspect sample repo-scanner output (JSON) &amp; $29 Pro Kit file manifest</summary>
+            <pre><code>{
+  "_notice": "Illustrative scanner output included in the $29 Migration Pro Kit &amp; $299+ PR packages",
+  "repo": "example-saas-app",
+  "lemon_squeezy_refs_found": 14,
+  "risk_areas": [
+    { "file": "src/api/webhooks/lemonsqueezy.ts", "issue": "HMAC x-signature header check", "target_adapter": "paddle-v2 / dodo-standard-webhooks" },
+    { "file": "src/lib/license.ts", "issue": "POST /v1/licenses/validate calls LS live API", "target_adapter": "sqlite-dual-track-bridge" }
+  ],
+  "pro_kit_29_files": [
+    "01-repo-scanner.mjs",
+    "02-webhook-normalizer-paddle-dodo-creem.ts",
+    "03-sqlite-dual-track-license-bridge.ts",
+    "04-zero-downtime-cutover-runbook.md"
+  ]
+}</code></pre>
+          </details>
         </article>
       </div>
     </div>

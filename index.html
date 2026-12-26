@@ -73,6 +73,16 @@ pre{background:#060b16;border:1px solid #1e293b;border-radius:10px;padding:14px 
 footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
 @media (max-width:640px){.nav{flex-wrap:wrap;padding:10px 0}.nav nav{gap:4px 14px;justify-content:flex-start}.nav nav a{font-size:14px}.hero{padding:44px 0 28px}.agents{padding:22px}}
+
+/* Wave-6 CRO Top Banner & Calculator Routing */
+.top-banner{background:#0f172a;color:#f8fafc;border-bottom:1px solid #1e293b;font-size:14px}
+.top-banner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 20px}
+.top-banner strong{color:#5eead4}
+.top-banner a{color:#93c5fd;font-weight:700;text-decoration:underline}
+.top-banner a:hover{color:#fff}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.guarantee-strip{margin-top:16px;padding:14px 18px;border-radius:12px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:14.5px}
+.guarantee-strip strong{color:#064e3b}
 </style>
 <script type="application/ld+json">
 {
@@ -113,57 +123,97 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
   </div>
 </header>
 
+<div class="top-banner" role="region" aria-label="Lemon Squeezy 2027 deadline notice">
+  <div class="wrap">
+    <span><strong>Still on Lemon Squeezy?</strong> Payments stop March 31, 2027. Keep customer license keys working with the <strong>$29 Migration Pro Kit</strong>.</span>
+    <span><a href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener">Get the $29 Kit →</a> · <a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/">Compare fees free</a> · <a href="/migrate/lemon-squeezy/">Migration guide</a></span>
+  </div>
+</div>
 <main>
   <div class="hero">
     <div class="wrap">
       <h1>Know what every order really earns you.</h1>
-      <p class="lead">Free landed-cost, tariff and margin calculators for Shopify and cross-border sellers, plus a Chrome extension that shows how any Shopify store is built and priced. The calculators run in your browser. No sign-up, no subscription. Want the full SKU-by-SKU breakdown done for you? Our fixed-price services deliver it in 24–48 hours.</p>
+      <p class="lead">Free profit and fee calculators for Shopify and SaaS sellers — 100% client-side, no sign-up. Need your SKU-by-SKU profit leaks found for you? Get a <strong>Zero-OAuth Shopify Margin Audit</strong> in 48h for $149 (export a CSV — no permanent app permissions).</p>
       <div class="btns">
-        <a class="btn primary" href="/tariff-calculator/">Calculate my landed cost — free</a>
-        <a class="btn" href="/services/#shopify-margin">Get a $149 Margin Audit</a>
-        <a class="btn" href="https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79" rel="noopener">Pay &amp; Start Now ($79)</a>
+        <a class="btn primary" href="/tools/shopify-net-profit-fee-calculator/">Check my Shopify profit — free</a>
+        <a class="btn" href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Get the $149 Zero-OAuth Margin Audit →</a>
+        <a class="btn" href="/services/#sample-report">Preview sample report</a>
       </div>
       <div class="trust">
-        <span>Runs in your browser — your numbers aren't uploaded</span>
-        <span>No account for any free tool</span>
-        <span>Pay once for Pro — no subscription</span>
-        <span>Open privacy policy for each extension</span>
-        <span>Built by Kent (@0xnut6)</span>
+        <span>Zero-OAuth — CSV only, no permanent Shopify app access</span>
+        <span>Built &amp; delivered by Kent Chiang (@0xnut6)</span>
+        <span>Free 1-store / 1-SKU pre-check before paying</span>
+        <span>100% refund if we miss 48h or find zero margin leaks</span>
       </div>
     </div>
   </div>
 
   <section id="done-for-you">
     <div class="wrap">
-      <h2>Rather have it done for you?</h2>
-      <p class="sub">Fixed-price, done-for-you audits and fixes, delivered by email in 24–48 hours. The $79 n8n fix and the <a href="https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99" rel="noopener">$99 lead-list audit</a> have direct card checkout; every package can start with a free scope check by email. 100% money-back if we miss the delivery window.</p>
-      <div class="grid">
+      <h2>Start with a free calculator, then fix the leak</h2>
+      <p class="sub">Run your own numbers in 30 seconds (nothing leaves your browser), or jump straight to instant card checkout on Gumroad — every paid audit includes an optional free 1-store / 1-SKU pre-check before you pay.</p>
+      <div class="calc-grid">
         <article class="card">
-          <span class="tag live">$149 · 48h</span>
-          <h3>Shopify true net margin + 3-competitor snapshot</h3>
-          <p>SKU-level net margin sheet, a price benchmark against up to 3 competitors, and a ranked list of profit leaks.</p>
-          <div class="links"><a href="/services/#shopify-margin">Get a $149 Margin Audit →</a></div>
+          <span class="tag live">Free calculator → $149 Zero-OAuth Audit</span>
+          <h3>Shopify Net Profit &amp; Fee Calculator</h3>
+          <p>See true net profit per order, effective fee rate, break-even ROAS, and how a 10%–30% promo code hits your monthly bottom line.</p>
+          <div class="links">
+            <a href="/tools/shopify-net-profit-fee-calculator/">Open Shopify Profit Calculator →</a> ·
+            <a href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Pay &amp; Start $149 Audit</a>
+          </div>
         </article>
         <article class="card">
-          <span class="tag live">$79 · 24h</span>
-          <h3>n8n workflow fix or 2-app automation</h3>
-          <p>Fix one broken n8n workflow or build one new flow connecting up to 2 apps, with a tested JSON export and walkthrough.</p>
-          <div class="links"><a href="https://nutty230.gumroad.com/l/marginlumen-n8n-fix-79" rel="noopener">Pay &amp; Start Now ($79) →</a> · <a href="/services/#n8n">Package details</a></div>
+          <span class="tag live">Free calculator → $29 Migration Kit</span>
+          <h3>Lemon Squeezy vs Paddle vs Dodo Fee Calculator</h3>
+          <p>Compare exact per-order and annual merchant-of-record fees ahead of Lemon Squeezy's March 31, 2027 shutdown.</p>
+          <div class="links">
+            <a href="/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/">Open Fee Calculator →</a> ·
+            <a href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener">Get $29 Migration Pro Kit</a>
+          </div>
+        </article>
+      </div>
+
+      <h2 style="margin-top:32px">Done-for-you audits &amp; self-serve kits</h2>
+      <p class="sub">Instant card checkout on Gumroad for the $149 Shopify Audit, $29 Lemon Squeezy Migration Kit, and $99 Lead DNS Audit — or email <a href="mailto:support@marginlumen.com">support@marginlumen.com</a> for a free pre-check first.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag live">$149 · 48h · Zero-OAuth</span>
+          <h3>Shopify True Net Margin + 3-Competitor Snapshot</h3>
+          <p><strong>Zero-OAuth — no permanent Shopify app permissions required; just export a CSV to uncover Q4 margin leaks.</strong> Includes SKU-level net margin sheet, 3-competitor benchmark, and ranked profit-leak action plan.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/marginlumen-shopify-profit-audit-149" rel="noopener">Pay &amp; Start $149 Audit →</a> ·
+            <a href="/services/#sample-report">Preview sample report</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag live">$29 Kit · $299+ PR</span>
+          <h3>Lemon Squeezy Migration (Deadline March 31, 2027)</h3>
+          <p>Move checkout, webhooks, subscriptions, and legacy license keys to Paddle, Dodo Payments, or Creem. Grab the $29 self-serve kit or book a 48h sandbox-tested pull request.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/lemon-squeezy-migration-pro-29" rel="noopener">Get $29 Migration Pro Kit →</a> ·
+            <a href="/migrate/lemon-squeezy/">See $299+ PR packages</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag live">$99 · 24h</span>
+          <h3>1,000-Lead Email DNS/MX/SPF/DMARC Hygiene Audit</h3>
+          <p>Passive DNS &amp; mail-authentication hygiene, disposable domain flagging, and bounce-risk scoring for up to 1,000 leads before your next campaign.</p>
+          <div class="links">
+            <a href="https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99" rel="noopener">Pay &amp; Start $99 Audit →</a> ·
+            <a href="/services/#lead-hygiene">Details</a>
+          </div>
         </article>
         <article class="card">
           <span class="tag live">$149 · 24h</span>
-          <h3>AEO / GEO AI-search visibility audit</h3>
+          <h3>AEO / GEO AI-Search Visibility Audit</h3>
           <p>See whether AI crawlers can read your site and where AI answers cite competitors instead of you, with a prioritized fix list.</p>
           <div class="links"><a href="/services/#aeo-geo">See the $149 AI-search audit →</a></div>
         </article>
-        <article class="card">
-          <span class="tag live">From $299</span>
-          <h3>Lemon Squeezy migration (deadline March 31, 2027)</h3>
-          <p>Move checkout, webhooks, subscriptions and license-key checks to Paddle, Dodo Payments or Creem with a tested pull request.</p>
-          <div class="links"><a href="/migrate/lemon-squeezy/">See migration packages →</a></div>
-        </article>
       </div>
-      <p style="margin-top:16px"><a href="/services/">See all fixed-price packages and sample deliverables →</a> · <a href="https://nutty230.gumroad.com/l/marginlumen-lead-dns-clean-99" rel="noopener">Pay &amp; Start Now ($99) — 1,000-lead email DNS/MX audit →</a></p>
+      <div class="guarantee-strip">
+        <strong>Zero-Risk Guarantee:</strong> Request a free 1-store / 1-SKU pre-check before you pay — and if we miss the 24–48h delivery window or find zero actionable margin leaks in your paid audit, you get a <strong>100% full refund</strong>. <a href="/refund/">Read refund policy →</a>
+      </div>
+      <p style="margin-top:14px"><a href="/services/">See all fixed-price services →</a> · <a href="/services/#sample-report">Inspect redacted sample report (HTML / JSON / Markdown) →</a></p>
     </div>
   </section>
 
@@ -295,7 +345,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
       <p class="sub">Manifest V3 extensions that work only when you click them (activeTab), keep data in your browser, and contact outside services only for what you ask for.</p>
       <div class="grid">
         <article class="card">
-          <span class="tag soon">Chrome Web Store review pending</span>
+          <span class="tag live">Direct ZIP + Pro License ($19)</span>
           <h3>ShopSpy Profit &amp; Catalog Inspector</h3>
           <p>Detects Shopify stores, themes and apps (22 detected by fingerprint), summarizes the public product catalog, and calculates unit net profit and break-even ROAS. Pro adds full-catalog CSV export, a 0% / 15% / 25% discount profit table and a competitor watchlist.</p>
           <div class="links">
@@ -304,7 +354,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-bet
           </div>
         </article>
         <article class="card">
-          <span class="tag soon">Chrome Web Store review pending</span>
+          <span class="tag live">Direct ZIP + Pro License ($19)</span>
           <h3>CleanClip for Notion &amp; Markdown</h3>
           <p>Clips the rendered page you are reading, including pages behind a login, into clean Markdown or a Notion database entry, with live preview, property editor and an offline retry queue. Markdown export is free; Pro removes the 10-a-day Notion save limit.</p>
           <div class="links">
